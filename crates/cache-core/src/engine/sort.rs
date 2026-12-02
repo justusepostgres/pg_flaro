@@ -6,6 +6,22 @@ use crate::{
     value::{Collection, Value},
 };
 
+type Accesses = Option<std::collections::HashMap<Vec<u8>, Option<super::access::Access>>>;
+
+fn lookup_key<'a>(
+    engine: &'a Engine,
+    key: &[u8],
+    now: i64,
+    accesses: &mut Accesses,
+) -> Option<&'a Entry> {
+    if let Some(accesses) = accesses {
+        if !accesses.contains_key(key) {
+            accesses.insert(key.to_vec(), engine.access_checkpoint(key));
+        }
+    }
+    engine.lookup_key(key, now)
+}
+
 pub(crate) struct Options<'a> {
     pub(crate) by: Option<&'a [u8]>,
     pub(crate) get: Vec<&'a [u8]>,
@@ -21,6 +37,12 @@ fn cstr(v: &[u8]) -> &[u8] {
     v.split(|b| *b == 0).next().unwrap_or_default()
 }
 pub(crate) fn options<'a>(a: &[&'a [u8]]) -> Result<Options<'a>, Reply> {
+    options_with_access(a, true)
+}
+pub(crate) fn options_with_access<'a>(
+    a: &[&'a [u8]],
+    unrestricted_read: bool,
+) -> Result<Options<'a>, Reply> {
     if a.len() < 2 {
         return Err(ARITY);
     }
@@ -55,11 +77,21 @@ pub(crate) fn options<'a>(a: &[&'a [u8]]) -> Result<Options<'a>, Reply> {
             i += 2;
         } else if eq(flag, b"BY") && i + 1 < a.len() {
             i += 1;
+            if cstr(a[i]).contains(&b'*') && !unrestricted_read {
+                return Err(Reply::Error(
+                    "ERR BY option of SORT denied due to insufficient ACL permissions.",
+                ));
+            }
             o.by = Some(a[i]);
             // Redis preserves dontsort if an earlier BY was constant.
             o.nosort |= !cstr(a[i]).contains(&b'*');
         } else if eq(flag, b"GET") && i + 1 < a.len() {
             i += 1;
+            if !unrestricted_read {
+                return Err(Reply::Error(
+                    "ERR GET option of SORT denied due to insufficient ACL permissions.",
+                ));
+            }
             o.get.push(a[i]);
         } else if eq(flag, b"STORE") && !eq(a[0], b"SORT_RO") && i + 1 < a.len() {
             i += 1;
@@ -71,7 +103,13 @@ pub(crate) fn options<'a>(a: &[&'a [u8]]) -> Result<Options<'a>, Reply> {
     }
     Ok(o)
 }
-fn lookup(engine: &Engine, pattern: &[u8], member: &Bytes, now: i64) -> Option<Bytes> {
+fn lookup(
+    engine: &Engine,
+    pattern: &[u8],
+    member: &Bytes,
+    now: i64,
+    accesses: &mut Accesses,
+) -> Option<Bytes> {
     if cstr(pattern) == b"#" {
         return Some(member.clone());
     }
@@ -85,12 +123,19 @@ fn lookup(engine: &Engine, pattern: &[u8], member: &Bytes, now: i64) -> Option<B
     let mut key = pattern[..star].to_vec();
     key.extend_from_slice(member);
     key.extend_from_slice(&pattern[star + 1..end]);
-    let entry = engine.get(&key, now)?;
+    let entry = lookup_key(engine, &key, now, accesses)?;
     if let Some(field) = field {
         let Collection::Hash(hash) = entry.value.collection()? else {
             return None;
         };
-        hash.get(&pattern[field + 2..]).cloned()
+        let field = &pattern[field + 2..];
+        if hash
+            .expiration(field)
+            .is_some_and(|deadline| deadline <= now)
+        {
+            return None;
+        }
+        hash.get(field).cloned()
     } else if let Value::String(value) = &entry.value {
         Some(value.clone())
     } else {
@@ -122,39 +167,47 @@ pub(super) fn execute(
         Ok(o) => o,
         Err(e) => return e,
     };
-    let mut members: Vec<Bytes> = match engine.get(a[1], now).map(|e| &e.value) {
-        None => vec![],
-        Some(v) => match v.collection() {
-            Some(Collection::List(v)) => {
-                let mut members: Vec<_> = v.iter().cloned().collect();
-                if o.nosort && o.desc {
-                    members.reverse();
+    let mut accesses = o.store.map(|destination| {
+        std::collections::HashMap::from([(
+            destination.to_vec(),
+            engine.access_checkpoint(destination),
+        )])
+    });
+    let mut members: Vec<Bytes> =
+        match lookup_key(engine, a[1], now, &mut accesses).map(|e| &e.value) {
+            None => vec![],
+            Some(v) => match v.collection() {
+                Some(Collection::List(v)) => {
+                    let mut members: Vec<_> = v.iter().cloned().collect();
+                    if o.nosort && o.desc {
+                        members.reverse();
+                    }
+                    members
                 }
-                members
-            }
-            Some(Collection::Set(v)) => {
-                if o.nosort && o.store.is_some() {
-                    o.nosort = false;
-                    o.alpha = true;
-                    o.by = None;
+                Some(Collection::Set(v)) => {
+                    if o.nosort && o.store.is_some() {
+                        o.nosort = false;
+                        o.alpha = true;
+                        o.by = None;
+                    }
+                    v.iter().cloned().collect()
                 }
-                v.iter().cloned().collect()
-            }
-            Some(Collection::ZSet(v)) => {
-                let mut members: Vec<_> = v.order.iter().map(|(_, m)| m.clone()).collect();
-                if o.nosort && o.desc {
-                    members.reverse();
+                Some(Collection::ZSet(v)) => {
+                    let mut members: Vec<_> = v.order.iter().map(|(_, m)| m.clone()).collect();
+                    if o.nosort && o.desc {
+                        members.reverse();
+                    }
+                    members
                 }
-                members
-            }
-            _ => return WRONGTYPE,
-        },
-    };
+                _ => return WRONGTYPE,
+            },
+        };
     if !o.nosort {
         let mut weighted = Vec::with_capacity(members.len());
+        let mut conversion_error = None;
         for member in members {
             let weight = match o.by {
-                Some(p) => lookup(engine, p, &member, now),
+                Some(p) => lookup(engine, p, &member, now, &mut accesses),
                 None => Some(member.clone()),
             };
             let score = if o.alpha {
@@ -162,10 +215,17 @@ pub(super) fn execute(
             } else {
                 match weight.as_ref().map_or(Ok(0.0), |v| number(v)) {
                     Ok(v) => v,
-                    Err(e) => return e,
+                    Err(e) => {
+                        conversion_error = Some(e);
+                        0.0
+                    }
                 }
             };
             weighted.push((member, weight, score));
+        }
+        // Redis loads every BY score before reporting conversion failure.
+        if let Some(error) = conversion_error {
+            return error;
         }
         weighted.sort_by(|a, b| {
             let cmp = if o.alpha {
@@ -195,7 +255,7 @@ pub(super) fn execute(
         } else {
             o.get
                 .iter()
-                .map(|p| lookup(engine, p, &member, now))
+                .map(|p| lookup(engine, p, &member, now, &mut accesses))
                 .collect()
         };
         for value in values {
@@ -224,11 +284,20 @@ pub(super) fn execute(
                 expires_at_ms: None,
             })
         };
-        engine.apply_typed(
+        if entry.is_some() {
+            lookup_key(engine, destination, now, &mut accesses);
+        }
+        let reply = engine.apply_typed(
             vec![(destination.to_vec(), entry)],
             Reply::Integer(count as i64),
             submit,
-        )
+        );
+        if matches!(reply, Reply::Error(_) | Reply::OwnedError(_)) {
+            for (key, access) in accesses.expect("STORE tracks accesses") {
+                engine.restore_access(&key, access);
+            }
+        }
+        reply
     } else {
         Reply::Array(
             result

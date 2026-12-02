@@ -157,7 +157,16 @@ pub(crate) fn execute(
     if let Err(error) = list::validate(spec.0, a) {
         return Some(error);
     }
-    let old = engine.get(a[1], now).cloned();
+    if let Err(error) = hash::validate(spec.0, a) {
+        return Some(error);
+    }
+    let access_before = (matches!(spec.2, 1..=4) && spec.3).then(|| engine.access_checkpoint(a[1]));
+    let old = if matches!(spec.2, 1..=4) {
+        engine.lookup_key(a[1], now)
+    } else {
+        engine.get(a[1], now)
+    }
+    .cloned();
     if old.as_ref().is_some_and(|e| e.value.kind() != spec.2) {
         return Some(WRONGTYPE);
     }
@@ -166,7 +175,12 @@ pub(crate) fn execute(
         .and_then(|e| e.value.collection())
         .map_or_else(|| Cow::Owned(Collection::empty(spec.2)), Cow::Borrowed);
     let result = match spec.2 {
-        1 => hash::run(spec.0, a, &mut data),
+        1 => hash::run(
+            spec.0,
+            a,
+            &mut data,
+            engine.expiration_paused.then_some(now),
+        ),
         2 => list::run(spec.0, a, &mut data),
         3 => set::run(spec.0, a, &mut data),
         4 => zset::run(spec.0, a, &mut data),
@@ -187,7 +201,13 @@ pub(crate) fn execute(
                     Err(_) => return Some(Reply::Error("ERR collection exceeds maximum size")),
                 }
             };
-            engine.apply_typed(vec![(a[1].to_vec(), entry)], reply, submit)
+            let reply = engine.apply_typed(vec![(a[1].to_vec(), entry)], reply, submit);
+            if matches!(reply, Reply::Error(_) | Reply::OwnedError(_)) {
+                if let Some(checkpoint) = access_before {
+                    engine.restore_access(a[1], checkpoint);
+                }
+            }
+            reply
         }
     })
 }

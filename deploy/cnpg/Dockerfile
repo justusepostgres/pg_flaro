@@ -13,6 +13,7 @@ ENV PATH="/root/.cargo/bin:${PATH}"
 WORKDIR /src
 COPY Cargo.toml Cargo.lock Makefile ./
 COPY crates ./crates
+COPY vendor ./vendor
 RUN make install FEATURES=journal-prototype \
     PG_CONFIG=/usr/lib/postgresql/17/bin/pg_config DESTDIR=/stage
 

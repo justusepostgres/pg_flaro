@@ -192,13 +192,114 @@ redis-cli -h 127.0.0.1 -p 6380 PGCACHE.STATS
 ```
 
 Use RESP2 or RESP3 clients and database 0. `HELLO` supports protocol negotiation,
-SETNAME, and the default nopass user; it reports Flaro’s own product/version.
-`CLIENT ID`, `GETNAME`, `SETNAME`, `SETINFO`, and `UNBLOCK` are supported. Standalone `AUTH`
-and configurable authentication are not implemented. The listener defaults to
-`127.0.0.1`; set `pg_cache.listen_address` to an explicit IP (restart required)
-for private remote access. PostgreSQL's `pg_hba.conf` does not authenticate RESP
-connections. Any process that can reach the port can read/write the cache.
-TLS, Redis ACLs and multi-tenancy are not implemented. See
+SETNAME and AUTH; it reports Flaro's own product/version.
+`CLIENT HELP`, `ID`, `INFO`, `LIST`, `KILL`, `PAUSE`, `UNPAUSE`, `GETNAME`, `SETNAME`, `SETINFO`, `REPLY ON/OFF/SKIP`, `NO-TOUCH ON/OFF`, `NO-EVICT ON/OFF`, and `UNBLOCK` are supported.
+`CLIENT HELP` returns Redis 8.2.11's reference text, including descriptions of
+client features still pending here; use `COMMAND INFO` to discover implemented
+commands. HELP also works inside transactions, Lua scripts and Functions.
+`CLIENT NO-TOUCH ON` suppresses access-clock updates from that connection,
+including its Lua reads and commands inside EXEC. Explicit `TOUCH` still updates
+access metadata. `OFF` or `RESET` restores normal tracking. This is resident-only
+metadata; `OBJECT IDLETIME` inspects it without touching the key. LFU policy
+configuration remains pending; `OBJECT FREQ` returns the native policy error.
+
+`CLIENT NO-EVICT ON/OFF` maintains the connection's exemption flag, visible as
+`e` in CLIENT INFO/LIST and cleared by RESET. `CONFIG GET/SET maxmemory-clients`
+controls client-memory pressure eviction: zero disables it, byte values accept
+Redis memory suffixes, and percentages use the configured cache memory budget.
+The effective nonzero limit is at least 128 KiB. Eligible clients are evicted
+from the largest memory bucket first, in FIFO order within a bucket.
+NO-EVICT protects against this pressure eviction, but does not bypass explicit
+CLIENT KILL or the existing output-size limits. Accounting measures this
+implementation's allocations, so exact eviction thresholds differ from Redis.
+`CONFIG HELP` returns Redis's reference text, including pending subcommands;
+use `COMMAND INFO` to discover implemented commands. It also works in Lua and EXEC.
+Settings are volatile and scoped to one server; EXEC publishes changes only
+after persistence admission. `CONFIG GET/SET maxclients` changes connection admission without closing existing
+clients when the cap is lowered. Its default is 128. Multi-parameter SET is atomic;
+invalid values leave all settings unchanged. NUL-suffixed parameter names are
+rejected consistently; Redis 8.2 can accept them depending on a hash-bucket
+collision because its name comparison is not binary-safe. The extension requires the requested
+connection count plus 32 reserved descriptors to fit the process's current open-file
+limit; it does not raise PostgreSQL's process-wide resource limits.
+`CONFIG GET/SET timeout` controls idle connection expiry in whole seconds; zero
+(the default) disables it. Socket reads and successful writes refresh activity.
+Blocking commands and CLIENT PAUSE waits are exempt, while NO-EVICT is not.
+`CONFIG GET/SET tcp-keepalive` tunes newly accepted connections only. The default
+is 300 seconds; zero leaves keepalive disabled on new sockets. On Linux and macOS,
+the server requests three probes spaced by one-third of the idle interval
+(minimum one second). Kernel socket tuning is best-effort, as in Redis.
+`CONFIG RESETSTAT` resets the implemented INFO cumulative statistics while
+preserving live connections, configuration, and CPU time. Inside EXEC, later INFO
+commands observe the reset and publication waits for successful persistence
+admission. Other CONFIG parameters, including runtime changes to `maxmemory`,
+and CONFIG REWRITE remain pending.
+
+`INFO` currently implements the Server, Clients, Memory, Stats, CPU, Cluster, and Keyspace sections, including
+section selection, DEFAULT/ALL/EVERYTHING, RESP3 verbatim text, Lua and EXEC.
+Server reports `redis_mode`, `arch_bits`, `process_id`, `run_id`, `tcp_port`,
+`server_time_usec`, and uptime in seconds/days. Identity and uptime survive
+statistics resets; a serving-worker restart creates a new run ID. Uptime uses
+a monotonic clock. Cluster reports `cluster_enabled`, including
+inside Lua and transactions. Other reported fields are `connected_clients`, `maxclients`, `blocked_clients`,
+`used_memory_dataset`, `maxmemory`, `maxmemory_policy`, `total_connections_received`,
+`total_commands_processed`, `rejected_connections`, `evicted_clients`, `total_net_input_bytes`, and
+`total_net_output_bytes`. Network totals count bytes actually read or written on
+accepted client sockets, including incomplete requests. Dataset memory is the engine's
+resident allocation estimate, not process RSS. Other INFO fields and sections
+remain pending. Keyspace reports resident `db0` keys, keys with expiration,
+and hashes with expiring fields (`subexpiry`). Its `avg_ttl` is the current mean
+of nonnegative resident key TTLs, rather than Redis's sampled moving estimate.
+Our `subexpiry` drops a hash immediately when its last field deadline is cleared;
+Redis can retain a stale expiration-bucket entry until maintenance removes it.
+These two diagnostic fields are not exact Redis matches.
+Keyspace inspection scans resident keys only when that section is requested.
+CPU fields use OS process and child-process accounting in seconds; Linux also
+reports the executing RESP thread under Redis's `*_main_thread` field names.
+In PostgreSQL, process totals describe the hosting worker process.
+Connection counters are volatile and scoped to one RESP worker.
+
+`CLIENT PAUSE timeout [WRITE|ALL]` delays command execution on the local shard;
+`UNPAUSE` clears it. Queued transaction writes still finish when PAUSE runs inside
+EXEC. Pause state is volatile, and transaction pause changes become visible only
+after persistence admission succeeds. Expired keys remain logically absent while
+physical expiration cleanup is paused. Paused clients currently use the existing
+one-millisecond deferred retry loop.
+`CLIENT LIST` reports local connections in creation order, with `TYPE` and `ID`
+filters. ID queries preserve requested order and duplicates. RESP3 uses a `txt`
+verbatim reply; connection memory figures are implementation-specific estimates.
+`CLIENT KILL` supports legacy addresses and ID/TYPE/USER/ADDR/LADDR/SKIPME/MAXAGE
+filters for local connections. Peers close immediately; self-kills close after
+their reply. EXEC continues later commands but suppresses their replies after a
+self-kill, matching Redis. Connection termination cannot be rolled back if
+PostgreSQL persistence admission fails; such transactions return the error
+without automatic replay.
+`ACL SETUSER` and `ACL DELUSER` manage users, password hashes, command/category
+permissions, key patterns and selectors. ACL changes commit synchronously to a
+private WAL-logged PostgreSQL catalog; mixed ACL/Function/data EXEC changes commit
+in one transaction. Deleted users' existing connections are closed.
+The initial default user is enabled with no password and unrestricted permissions.
+Configure it before allowing remote access. The listener defaults to `127.0.0.1`;
+set `pg_cache.listen_address` to an explicit IP (restart required) for private
+remote access. PostgreSQL's `pg_hba.conf` does not authenticate RESP connections.
+TLS, external ACL files, channel-pattern policies and Redis multi-database isolation
+are not implemented. ACL policy is local to each shard; configure each node.
+`ACL LOG` retains 128 recent events per worker, returns ten by default, and supports
+count limits and RESET. RESET preserves the next entry ID; worker restart clears
+the log and restarts IDs. Logs are not written to PostgreSQL. Command/key failures
+and failed credential checks are recorded without passwords; client memory totals
+are implementation-specific estimates. Configure permissions with `+acl|log`
+or the applicable administrative category. The command is unavailable inside Lua
+and Functions.
+Registered extension-only `PGCACHE.*` commands support explicit ACL grants and
+revocation, including durable recovery. Native `+@all` and category grants do not
+implicitly grant extension commands. The exact initial default ACL catalog retains
+its bootstrap access. `PGCACHE.IMPORT` also enforces write-key permissions. `ACL HELP` retains native Redis
+text; its file-management descriptions and CONFIG REWRITE guidance in LOAD/SAVE
+errors do not enable external ACL files or CONFIG REWRITE here.
+`ACL WHOAMI`, `ACL USERS`, and `ACL CAT [category]` support inspection of the
+current profile and executable command categories. `ACL GENPASS [bits]` generates
+OS-backed random hexadecimal passwords (256 bits by default, up to 4096 bits). See
 [CNPG deployment](deploy/cnpg/README.md) for the private Service example and test
 status. With redis-py use `protocol=2` or `protocol=3`. Default `pipeline()`
 transactions are supported for implemented commands; `pipeline(transaction=False)`
@@ -238,17 +339,29 @@ unsupported. `RESET` restores RESP2.
 | `WATCH`, `UNWATCH` | Optimistic transaction guards; admitted writes and expiration invalidate watched keys; EXEC returns null on conflict |
 | `MULTI`, `EXEC`, `DISCARD` | Bounded transaction queues, runtime-error replies, atomic persistence admission; same-slot cluster transactions |
 | `RESET`, `TIME` | Reset implemented connection state while retaining client/library identity; server seconds and microseconds |
-| `CLIENT ID`, `CLIENT SETNAME`, `CLIENT GETNAME`, `CLIENT SETINFO`, `CLIENT UNBLOCK` | Connection identity and metadata; cancel a local blocked client with `TIMEOUT` (default) or `ERROR` |
+| `AUTH` | Redis default/nopass behavior, including transaction and busy-script handling; no configurable password enforcement |
+| `ACL HELP` | Native help text, also callable from Lua and Functions; help text does not imply every listed feature is implemented |
+| `ACL LOAD`, `ACL SAVE` | Native no-ACL-file-configured error; ACL mutations already persist to PostgreSQL without SAVE |
+| `ACL SETUSER`, `ACL DELUSER` | Durable user/rule management, transactional updates and deleted-user connection revocation |
+| `ACL WHOAMI`, `ACL USERS`, `ACL CAT` | Authenticated username, users, and command categories; category membership includes only supported commands |
+| `ACL LIST` | User configuration lines in binary username order, including hashes and selectors |
+| `ACL LOG [count\|RESET]` | Recent ACL failures with Redis-compatible grouping and RESP2/RESP3 records; 128-entry, process-local log |
+| `ACL GETUSER` | Flags, password hashes, command rules, keys and selectors; missing users return null |
+| `ACL DRYRUN` | Checks a user’s permissions for a supported command without executing it; denials identify the command or key |
+| `ACL GENPASS` | OS-backed random hexadecimal password generation, with Redis bit-length validation and rounding |
+| `CLIENT HELP`, `CLIENT ID`, `CLIENT INFO`, `CLIENT LIST`, `CLIENT KILL`, `CLIENT PAUSE`, `CLIENT UNPAUSE`, `CLIENT SETNAME`, `CLIENT GETNAME`, `CLIENT SETINFO`, `CLIENT REPLY`, `CLIENT NO-TOUCH`, `CLIENT NO-EVICT`, `CLIENT UNBLOCK` | Native help, connection identity, diagnostics/termination, local WRITE/ALL command pauses, per-connection access suppression, metadata and reply control; cancel a local collection waiter with `TIMEOUT` (default) or `ERROR` |
 | `GET`, `MGET` | Missing/expired keys return null bulk strings |
 | `SET` | `NX`/`XX`, `GET`, `KEEPTTL`, `EX`/`PX`/`EXAT`/`PXAT`; overwrites clear TTL unless preserved or replaced |
 | `GETEX` | Return a string and optionally set its expiration or `PERSIST` |
 | `SETEX`, `PSETEX` | Atomic value replacement with a positive seconds/milliseconds TTL |
 | `MSET` | Atomic within the cache, including on memory/backlog rejection |
 | `DEL`, `UNLINK`, `EXISTS` | Multiple keys; Redis duplicate-key counting behavior; `UNLINK` reclaims removed values on a worker after admission/transaction commit |
-| `RANDOMKEY` | Random live key or null; currently scans the local shard |
+| `RANDOMKEY` | Indexed random live-key selection on the local shard, with lazy cleanup of expired samples |
 | `DUMP`, `RESTORE` | Native Redis value interchange, including compact/compressed encodings and hash field deadlines; `REPLACE` and `ABSTTL`; access/eviction metadata and full Redis size limits remain incomplete |
+| `FLUSHDB`, `FLUSHALL` | Database 0; optional `SYNC`/`ASYNC`, atomic write-behind admission and WATCH invalidation; Function libraries and cached scripts survive |
 | `KEYS`, `DBSIZE` | Binary glob key enumeration and resident key count; `KEYS` uses the existing reply-size limit |
-| `TOUCH` | Count existing key arguments, including duplicates; eviction/access metadata remains unsupported |
+| `OBJECT IDLETIME`, `OBJECT FREQ`, `OBJECT REFCOUNT`, `OBJECT HELP` | Non-touching resident access inspection; missing keys return null; FREQ reports the native policy error under the current LRU default. REFCOUNT reports resident ownership; HELP mirrors native text; ENCODING remains unsupported. |
+| `TOUCH` | Count and update resident access metadata for existing key arguments, including duplicates; overrides `CLIENT NO-TOUCH`; `OBJECT IDLETIME` inspection is supported; eviction policy configuration remains pending |
 | `GETDEL`, `GETSET` | Return the previous string and atomically delete or replace it |
 | `SETNX`, `MSETNX` | Set only if all target keys are absent; multi-key writes are atomic |
 | `GETRANGE`, `SUBSTR`, `SETRANGE` | Byte ranges, negative read indexes, zero-filled write gaps |
@@ -269,23 +382,79 @@ unsupported. `RESET` restores RESP2.
 | `PFADD`, `PFCOUNT`, `PFMERGE`, `PFDEBUG`, `PFSELFTEST` | Redis-format HyperLogLog strings, cached cardinality, multi-key union, TTL-preserving writes |
 | `TYPE` | `none`, `string`, `hash`, `list`, `set`, or `zset` |
 | Hash/list/set/sorted-set commands | [Supported collection commands, persistence and limits](docs/data-types.md) |
+| `SCRIPT LOAD`, `SCRIPT EXISTS`, `SCRIPT FLUSH` | Lua 5.1 syntax validation and per-node ephemeral cache; SYNC/ASYNC flush |
+| `EVAL`, `EVALSHA`, `EVAL_RO`, `EVALSHA_RO` | Lua 5.1 execution over supported commands, binary KEYS/ARGV, read-only scripts and atomic write-behind admission; limits below |
+| `FUNCTION LOAD`, `DELETE`, `FLUSH`, `DUMP`, `RESTORE`, `LIST`, `KILL`, `HELP`, `STATS` | Lua libraries with PostgreSQL persistence, Redis-compatible dump payloads, discovery, cancellation and running-call statistics |
+| `FCALL`, `FCALL_RO` | Registered Lua function execution, including inside `MULTI`/`EXEC` |
 | `SELECT 0` | Only database 0 |
 | `PGCACHE.STATS` | Extension-specific persistence counters |
 | `COMMAND`, `COMMAND COUNT`, `COMMAND INFO`, `COMMAND LIST`, `COMMAND GETKEYS`, `COMMAND GETKEYSANDFLAGS`, `COMMAND DOCS`, `COMMAND HELP` | Supported command metadata and key discovery; LIST filters by PATTERN, ACLCAT or MODULE |
+| `INFO [section ...]` | Implemented Server, Clients, Memory, Stats, CPU, Cluster and Keyspace fields; RESP2/RESP3, Lua and EXEC |
+| `CONFIG GET`, `CONFIG SET`, `CONFIG HELP` | Volatile `maxmemory-clients`, `maxclients`, `timeout`, and `tcp-keepalive` settings; atomic multi-parameter SET and transaction admission |
 | `CLUSTER`, `ASKING`, `MIGRATE`, `PGCACHE.MIGRATION` | Opt-in [cluster subset and online resharding](docs/redis-cluster.md) |
 
 Streams and Pub/Sub are intentionally outside the compatibility target.
-Other commands/options return errors. Lua, Redis replication and cluster-bus protocols,
+Other commands/options return errors. Full Function coverage, Redis replication and cluster-bus protocols,
 Sentinel and eviction remain unsupported.
 Malformed/unsupported syntax errors are not all byte-for-byte Redis matches.
 
 ## Limits and remaining work
 
-- String accounting includes key/value lengths plus 128 bytes per entry. Collections
-  also account for decoded payloads and estimated item overhead. This is not
+- String accounting includes twice the key length, the value length and 288 bytes
+  per entry, including key indexes. Collections also account for decoded payloads,
+  member indexes and estimated item overhead. This is not
   an exact RSS limit; hash-table capacity, allocations, socket buffers, pending
   writes, and PostgreSQL memory add overhead.
-- Maximum command frame: 1 MiB; array headers accept up to Redis's 2,147,483,647 argument count, with completed requests constrained by the frame limit; maximum clients: 128.
+- The script cache has a separate 8-MiB accounting cap. Loading validates Lua in
+  a temporary compiler with a 16-MiB memory limit; it does not execute code or
+  persist scripts. A shared owner-thread Lua VM caches compiled scripts and has a
+  16-MiB memory limit. Network executions enter BUSY mode after five seconds:
+  other clients can connect and issue `SCRIPT KILL`, including for Lua inside EXEC.
+  Kill succeeds before a write command, returns UNKILLABLE after a write command,
+  and returns NOTBUSY when idle. These executions have no hard instruction or time
+  cutoff; native parsing/library calls are not interrupted mid-call. Internal
+  executions without network servicing retain bounded execution limits.
+  Killed-script errors include the script SHA and source location. Serviced
+  execution uses Redis's per-coroutine kill hooks: after `coroutine.resume`
+  catches a child kill, the parent can finish or issue commands before its own
+  hook runs. Post-kill writes still require persistence admission.
+  `SCRIPT DEBUG`,
+  replication scripting APIs and cluster mutations
+  inside scripts remain unsupported. Read-only CLUSTER commands work in scripts
+  and transactions. Script errors preserve earlier successful
+  writes. Persistence admission failure rolls back data and returns MISCONF;
+  scripts are never implicitly retried because Lua library state is not rolled back.
+- Flush commands clear the local node's database 0. Cluster-aware clients must
+  broadcast to flush every shard. `ASYNC` releases removed values on a worker;
+  preparing per-key persistence deletions still takes O(N) time and is subject to
+  the atomic persistence batch limit. `SYNC` controls reclamation, not WAL durability:
+  both modes use the configured write-behind guarantees. A pending key transfer
+  rejects a flush with TRYAGAIN until migration recovery completes.
+- Function libraries use a separate owner-thread Lua runtime. Library changes
+  commit synchronously to a WAL-logged PostgreSQL catalog. An `EXEC` that changes
+  libraries and keys commits both together after earlier data writes have drained.
+  Data-only Function calls retain write-behind persistence. A rejected commit
+  restores the catalog and keys without replaying Lua callbacks; uncertain commit
+  acknowledgement stops the server so recovery can reload authoritative state.
+  Long-running Functions use `FUNCTION KILL`; attempted writes make them unkillable.
+  Live two-node checks cover native Function routing/migration fixtures, redis-py
+  cluster pipelines, EXEC and per-node crash recovery in RESP2 and RESP3.
+- Lua exposes `redis.acl_check_cmd` for the authenticated user's current policy.
+  It validates native Redis command identities and arities without executing them,
+  including in read-only scripts. It checks permission, not whether this extension
+  implements the command. Loaded-module commands are not supported by this probe.
+  Lua command execution enforces the same user policy and key selectors.
+- Lua supports Redis 8.2's deprecated `redis.replicate_commands()` no-op, which
+  always returns true, including after writes. With the debugger inactive,
+  `redis.debug()` returns no values and `redis.breakpoint()` returns false;
+  both accept arbitrary arguments. Interactive `SCRIPT DEBUG` remains unsupported.
+- Lua exposes `redis.log` and `LOG_DEBUG/VERBOSE/NOTICE/WARNING`. Notice and
+  warning messages go to the PostgreSQL process stderr log; debug and verbose
+  messages are filtered at the default notice threshold. Log messages have a
+  1-MiB assembly limit. CONFIG-based verbosity changes remain unsupported.
+  `redis.REDIS_VERSION` and `REDIS_VERSION_NUM` report the pinned API target
+  (8.2.11), not a claim that every Redis feature is implemented.
+- Maximum command frame: 1 MiB; array headers accept up to Redis's 2,147,483,647 argument count, with completed requests constrained by the frame limit; default maximum clients: 128, adjustable with `CONFIG SET maxclients`. Excess connections receive Redis's connection-limit error before closing; the limit includes the connection executing a long-running script.
   Slow clients are disconnected when queued responses exceed 2 MiB. Large `MGET`
   responses are rejected before copying values if they would exceed the limit.
 - Pending mutations: direct mode permits 16 MiB by payload accounting. Journal

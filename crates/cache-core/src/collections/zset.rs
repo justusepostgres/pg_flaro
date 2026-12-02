@@ -10,9 +10,15 @@ pub(super) fn format(n: f64) -> Vec<u8> {
 }
 fn bound(v: &[u8]) -> Result<(f64, bool)> {
     if let Some(rest) = v.strip_prefix(b"(") {
-        Ok((score(rest)?, true))
+        Ok((
+            score(rest).map_err(|_| Reply::Error("ERR min or max is not a float"))?,
+            true,
+        ))
     } else {
-        Ok((score(v)?, false))
+        Ok((
+            score(v).map_err(|_| Reply::Error("ERR min or max is not a float"))?,
+            false,
+        ))
     }
 }
 fn in_range(s: f64, lo: (f64, bool), hi: (f64, bool)) -> bool {
@@ -193,32 +199,69 @@ pub(super) fn run(cmd: &str, a: &[&[u8]], data: &mut Cow<'_, Collection>) -> Res
         _ => unreachable!(),
     }
 }
-fn add(cmd: &str, a: &[&[u8]], z: &mut SortedSet) -> Result<(Reply, bool)> {
+struct AddOptions {
+    nx: bool,
+    xx: bool,
+    gt: bool,
+    lt: bool,
+    ch: bool,
+    incr: bool,
+    start: usize,
+}
+fn add_options(cmd: &str, a: &[&[u8]]) -> Result<AddOptions> {
     let (mut nx, mut xx, mut gt, mut lt, mut ch, mut incr) =
         (false, false, false, false, false, cmd == "zincrby");
     let mut i = 2;
-    if cmd == "zadd" {
-        while i < a.len() {
-            match a[i].to_ascii_uppercase().as_slice() {
-                b"NX" => nx = true,
-                b"XX" => xx = true,
-                b"GT" => gt = true,
-                b"LT" => lt = true,
-                b"CH" => ch = true,
-                b"INCR" => incr = true,
-                _ => break,
-            }
-            i += 1;
+    while i < a.len() {
+        match a[i].to_ascii_uppercase().as_slice() {
+            b"NX" => nx = true,
+            b"XX" => xx = true,
+            b"GT" => gt = true,
+            b"LT" => lt = true,
+            b"CH" => ch = true,
+            b"INCR" => incr = true,
+            _ => break,
         }
+        i += 1;
     }
-    if nx && (xx || gt || lt)
-        || gt && lt
-        || i == a.len()
-        || !(a.len() - i).is_multiple_of(2)
-        || incr && a.len() - i != 2
-    {
+    if i == a.len() || !(a.len() - i).is_multiple_of(2) {
         return Err(SYNTAX);
     }
+    if nx && xx {
+        return Err(Reply::Error(
+            "ERR XX and NX options at the same time are not compatible",
+        ));
+    }
+    if nx && (gt || lt) || gt && lt {
+        return Err(Reply::Error(
+            "ERR GT, LT, and/or NX options at the same time are not compatible",
+        ));
+    }
+    if incr && a.len() - i != 2 {
+        return Err(Reply::Error(
+            "ERR INCR option supports a single increment-element pair",
+        ));
+    }
+    Ok(AddOptions {
+        nx,
+        xx,
+        gt,
+        lt,
+        ch,
+        incr,
+        start: i,
+    })
+}
+fn add(cmd: &str, a: &[&[u8]], z: &mut SortedSet) -> Result<(Reply, bool)> {
+    let AddOptions {
+        nx,
+        xx,
+        gt,
+        lt,
+        ch,
+        incr,
+        start: i,
+    } = add_options(cmd, a)?;
     let mut added = 0;
     let mut changed = 0;
     let mut result = Reply::Bulk(None);
@@ -333,6 +376,42 @@ fn select_range(cmd: &str, a: &[&[u8]], z: &SortedSet) -> Result<(Selected, bool
 }
 
 pub(super) fn validate(cmd: &str, a: &[&[u8]]) -> Result<()> {
+    match cmd {
+        "zadd" | "zincrby" => {
+            let options = add_options(cmd, a)?;
+            for pair in a[options.start..].chunks_exact(2) {
+                score(pair[0])?;
+            }
+        }
+        "zcount" | "zremrangebyscore" => {
+            bound(a[2])?;
+            bound(a[3])?;
+        }
+        "zlexcount" | "zremrangebylex" => {
+            lex_bound(a[2])?;
+            lex_bound(a[3])?;
+        }
+        "zremrangebyrank" => {
+            integer(a[2])?;
+            integer(a[3])?;
+        }
+        "zrange" | "zrevrange" | "zrangebyscore" | "zrevrangebyscore" | "zrangebylex"
+        | "zrevrangebylex" => {
+            select_range(cmd, a, &SortedSet::default())?;
+        }
+        "zpopmin" | "zpopmax" => {
+            if a.len() > 3 {
+                return Err(SYNTAX);
+            }
+            if a.len() == 3 {
+                integer(a[2])
+                    .ok()
+                    .filter(|n| *n >= 0)
+                    .ok_or(Reply::Error("ERR value is out of range, must be positive"))?;
+            }
+        }
+        _ => {}
+    }
     if matches!(cmd, "zrank" | "zrevrank") {
         if a.len() > 4 {
             return Err(Reply::Error("ERR wrong number of arguments"));
@@ -388,16 +467,19 @@ fn store_inner(
     submit: &mut impl FnMut(Mutations) -> bool,
 ) -> Result<Reply> {
     let empty = SortedSet::default();
-    let source = match engine.get(a[2], now) {
+    // Validate before source lookup, including missing and wrong-type keys.
+    let mut args = vec![a[0]];
+    args.extend_from_slice(&a[2..]);
+    select_range("zrangestore", &args, &empty)?;
+    let source_access = engine.access_checkpoint(a[2]);
+    let destination_access = engine.access_checkpoint(a[1]);
+    let source = match engine.lookup_key(a[2], now) {
         None => &empty,
         Some(entry) => match entry.value.collection() {
             Some(Collection::ZSet(set)) => set,
             _ => return Err(WRONGTYPE),
         },
     };
-    // Range parsing uses the same positions as ZRANGE after removing destination.
-    let mut args = vec![a[0]];
-    args.extend_from_slice(&a[2..]);
     let (selected, _) = select_range("zrangestore", &args, source)?;
     let count = selected.len();
     let entry = if selected.is_empty() {
@@ -416,16 +498,79 @@ fn store_inner(
     if entry.is_none() && engine.get(a[1], now).is_none() {
         return Ok(Reply::Integer(0));
     }
-    Ok(engine.apply_typed(
+    if entry.is_some() {
+        engine.lookup_key(a[1], now);
+    }
+    let reply = engine.apply_typed(
         vec![(a[1].to_vec(), entry)],
         Reply::Integer(count as i64),
         submit,
-    ))
+    );
+    if matches!(reply, Reply::Error(_) | Reply::OwnedError(_)) {
+        engine.restore_access(a[2], source_access);
+        engine.restore_access(a[1], destination_access);
+    }
+    Ok(reply)
 }
 
 #[cfg(test)]
 mod rank_tests {
     use super::*;
+    #[test]
+    fn invalid_range_and_pop_arguments_precede_key_type_checks() {
+        let cases: &[(&[&[u8]], &str)] = &[
+            (
+                &[b"ZCOUNT", b"key", b"bad", b"2"],
+                "ERR min or max is not a float",
+            ),
+            (
+                &[b"ZRANGEBYSCORE", b"key", b"bad", b"2"],
+                "ERR min or max is not a float",
+            ),
+            (
+                &[b"ZREMRANGEBYSCORE", b"key", b"bad", b"2"],
+                "ERR min or max is not a float",
+            ),
+            (
+                &[b"ZLEXCOUNT", b"key", b"bad", b"+"],
+                "ERR min or max not valid string range item",
+            ),
+            (
+                &[b"ZREMRANGEBYLEX", b"key", b"bad", b"+"],
+                "ERR min or max not valid string range item",
+            ),
+            (
+                &[b"ZREMRANGEBYRANK", b"key", b"bad", b"2"],
+                "ERR value is not an integer or out of range",
+            ),
+            (
+                &[b"ZRANGE", b"key", b"bad", b"-1"],
+                "ERR value is not an integer or out of range",
+            ),
+            (
+                &[b"ZPOPMIN", b"key", b"bad"],
+                "ERR value is out of range, must be positive",
+            ),
+            (
+                &[b"ZPOPMAX", b"key", b"-1"],
+                "ERR value is out of range, must be positive",
+            ),
+        ];
+        for setup in [false, true] {
+            let mut engine = Engine::new(65536);
+            if setup {
+                engine.execute(&[b"SET", b"key", b"wrong-type"], 0, |_| true);
+            }
+            for (args, error) in cases {
+                assert_eq!(
+                    engine.execute(args, 1, |_| panic!("invalid command submitted a mutation")),
+                    Reply::Error(error),
+                    "{args:?}"
+                );
+            }
+        }
+    }
+
     #[test]
     fn lex_removal_is_atomic_and_preserves_ttl() {
         let mut engine = Engine::new(65536);

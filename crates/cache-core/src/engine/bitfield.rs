@@ -141,7 +141,8 @@ fn run(
     if ro && required.is_some() {
         return Reply::Error("ERR BITFIELD_RO only supports the GET subcommand");
     }
-    let old = engine.get(args[1], now);
+    let access_before = engine.access_checkpoint(args[1]);
+    let old = engine.lookup_key(args[1], now);
     if old.is_some_and(|e| e.value.kind() != 0) {
         return WRONGTYPE;
     }
@@ -245,10 +246,11 @@ fn run(
     if required.is_none() || (old.is_some() && value == original) {
         return reply;
     }
-    match engine.put(args[1], &value, expiry, submit) {
+    let reply = match engine.put(args[1], &value, expiry, submit) {
         Reply::Simple("OK") => reply,
         error => error,
-    }
+    };
+    super::strings::restore_on_error(engine, args[1], access_before, reply)
 }
 
 #[cfg(test)]

@@ -1,5 +1,5 @@
 //! Bounded, binary-safe RESP2 command framing. Incomplete input is not an error.
-mod inline;
+pub(crate) mod inline;
 pub(crate) mod number;
 pub(crate) mod resp3;
 pub const MAX_FRAME: usize = 1024 * 1024;
@@ -132,6 +132,17 @@ pub enum Reply {
     OwnedSimple(String),
     Error(&'static str),
     OwnedError(String),
+    /// Binary-safe, CR/LF-free text produced by Lua reply conversion.
+    BinarySimple(Vec<u8>),
+    BinaryError(Vec<u8>),
+    Boolean(bool),
+    /// Canonical Redis double text, retained losslessly across encoders.
+    Double(String),
+    BigNumber(Vec<u8>),
+    Verbatim {
+        format: [u8; 3],
+        text: Vec<u8>,
+    },
     Integer(i64),
     Bulk(Option<Vec<u8>>),
     Array(Vec<Reply>),
@@ -176,6 +187,19 @@ impl Reply {
                 out.extend_from_slice(itoa::Buffer::new().format(*n).as_bytes());
                 out.extend_from_slice(b"\r\n");
             }
+            Self::BinarySimple(s) | Self::BinaryError(s) => {
+                out.push(if matches!(self, Self::BinarySimple(_)) {
+                    b'+'
+                } else {
+                    b'-'
+                });
+                out.extend_from_slice(s);
+                out.extend_from_slice(b"\r\n");
+            }
+            Self::Boolean(value) => Self::Integer(i64::from(*value)).encode(out),
+            Self::Double(value) => bulk(Some(value.as_bytes()), out),
+            Self::BigNumber(value) => bulk(Some(value), out),
+            Self::Verbatim { text, .. } => bulk(Some(text), out),
             Self::Bulk(b) => bulk(b.as_deref(), out),
             Self::NullArray => out.extend_from_slice(b"*-1\r\n"),
             Self::Map(pairs) => {

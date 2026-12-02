@@ -1,17 +1,43 @@
 //! Redis Cluster client routing. PostgreSQL owns replication; no Redis cluster bus.
+mod client_help;
 mod command_categories;
 mod command_docs;
 mod command_help;
 mod command_info;
+mod config_help;
+mod migration_keys;
+pub(crate) use command_info::busy_allowed;
+#[allow(unused_imports)]
+pub(crate) use command_info::may_replicate;
 mod commands;
 mod key_flags;
+mod read_commands;
 mod static_key_flags;
-pub(crate) use commands::{command, command_keys, validate_command};
+pub(crate) use commands::{command, command_keys, key_access, validate_command};
+pub(crate) use commands::{probe_identity, validate_script_command};
 mod migration;
 mod topology;
 use crate::{engine::Engine, protocol::Reply};
 use std::{io, sync::mpsc, time::Duration};
 pub use topology::{Config, Topology};
+
+pub(crate) fn config_help_reply() -> Reply {
+    Reply::Array(
+        config_help::HELP
+            .iter()
+            .map(|line| Reply::Simple(line))
+            .collect(),
+    )
+}
+
+pub(crate) fn client_help_reply() -> Reply {
+    Reply::Array(
+        client_help::HELP
+            .iter()
+            .map(|line| Reply::Simple(line))
+            .collect(),
+    )
+}
 
 pub const SLOTS: usize = 16384;
 const CRC16: [u16; 256] = {
@@ -79,6 +105,15 @@ impl Cluster {
         self.topology = topology;
         Ok(())
     }
+    pub(crate) fn flush_guard(&self, args: &[&[u8]]) -> Option<Reply> {
+        (self.topology.pending.is_some()
+            && args.first().is_some_and(|name| {
+                name.eq_ignore_ascii_case(b"FLUSHDB") || name.eq_ignore_ascii_case(b"FLUSHALL")
+            }))
+        .then_some(Reply::Error(
+            "TRYAGAIN Resume pending key transfer before flushing the database",
+        ))
+    }
     pub(crate) fn route(
         &self,
         args: &[&[u8]],
@@ -93,6 +128,9 @@ impl Cluster {
             if let Some(error) = crate::engine::sort::cluster_patterns(args) {
                 return Some(error);
             }
+        }
+        if let Some(error) = self.flush_guard(args) {
+            return Some(error);
         }
         let keys = commands::keys(args)?;
         self.route_keys(keys, asking, engine, now)
@@ -255,6 +293,19 @@ mod routing_tests {
         );
     }
     #[test]
+    fn object_inspection_routes_to_the_key_owner() {
+        let (tx, _) = mpsc::sync_channel(1);
+        let c = Cluster::new(topology(), tx);
+        let engine = Engine::new(4096);
+        for sub in [b"IDLETIME".as_slice(), b"FREQ", b"REFCOUNT"] {
+            assert!(
+                matches!(c.route(&[b"OBJECT", sub, b"{foo}key"], false, &engine, 0), Some(Reply::OwnedError(message)) if message.starts_with("MOVED 12182 "))
+            );
+        }
+        assert!(c.route(&[b"OBJECT", b"HELP"], false, &engine, 0).is_none());
+    }
+
+    #[test]
     fn migration_routes_multikey_and_fences_uncertain_transfers() {
         let (tx, _) = mpsc::sync_channel(1);
         let mut c = Cluster::new(topology(), tx);
@@ -279,12 +330,31 @@ mod routing_tests {
         );
         c.topology.epoch = 1;
         c.topology.pending = Some(super::topology::Transfer {
+            copy: false,
             token: 1,
             slot: 5061,
             target: 1,
             key: b"{bar}one".to_vec(),
         });
         assert!(Topology::restore(c.topology.config.clone(), &c.topology.json()).is_ok());
+        // Existing persisted intents predate COPY and must retain move semantics.
+        let mut legacy: serde_json::Value = serde_json::from_str(&c.topology.json()).unwrap();
+        legacy["pending"].as_object_mut().unwrap().remove("copy");
+        assert!(
+            !Topology::restore(c.topology.config.clone(), &legacy.to_string())
+                .unwrap()
+                .pending
+                .unwrap()
+                .copy
+        );
+        legacy["pending"]["copy"] = true.into();
+        assert!(
+            Topology::restore(c.topology.config.clone(), &legacy.to_string())
+                .unwrap()
+                .pending
+                .unwrap()
+                .copy
+        );
         assert!(
             matches!(c.route(&[b"GET", b"{bar}one"], false, &e, 0), Some(Reply::Error(s)) if s.starts_with("TRYAGAIN"))
         );

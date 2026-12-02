@@ -2,7 +2,7 @@
 mod decode;
 mod legacy;
 mod packed;
-mod read;
+pub(super) mod read;
 mod restore;
 #[cfg(test)]
 mod tests;
@@ -27,7 +27,7 @@ pub(super) fn execute(
     }
     Some(if args.len() != 2 {
         Reply::Error("ERR wrong number of arguments for 'dump' command")
-    } else if let Some(entry) = engine.get(args[1], now) {
+    } else if let Some(entry) = engine.lookup_key(args[1], now) {
         let payload = dump(&entry.value);
         if payload.len() > 2 * crate::protocol::MAX_FRAME - 32 {
             Reply::Error("ERR response exceeds configured limit")
@@ -53,14 +53,14 @@ fn length(out: &mut Vec<u8>, value: u64) {
     }
 }
 
-fn string(out: &mut Vec<u8>, value: &[u8]) {
+pub(super) fn string(out: &mut Vec<u8>, value: &[u8]) {
     // Raw strings are valid for all binary and integer-looking values. Redis may
     // choose integer/LZF encodings, but RESTORE accepts this representation too.
     length(out, value.len() as u64);
     out.extend_from_slice(value);
 }
 
-fn checksum(bytes: &[u8]) -> u64 {
+pub(super) fn checksum(bytes: &[u8]) -> u64 {
     static TABLE: OnceLock<[u64; 256]> = OnceLock::new();
     let table = TABLE.get_or_init(|| {
         std::array::from_fn(|i| {

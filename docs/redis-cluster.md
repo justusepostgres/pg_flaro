@@ -83,14 +83,39 @@ Discovery and administration:
   from Redis 8.2.11 and does not prove all options or complexity guarantees are
   implemented; broader option/version audits remain pending.
 - `CLUSTER SLOTS`, `SHARDS`, `NODES`, `MYID`, `INFO`, `KEYSLOT`.
-- `CLUSTER COUNTKEYSINSLOT slot`, `GETKEYSINSLOT slot count` (maximum count 1024;
-  reduce it if the bounded reply would exceed 1 MiB).
+- `CLUSTER COUNTKEYSINSLOT slot`, `GETKEYSINSLOT slot count` (nonnegative signed
+  64-bit counts; reduce the count if the bounded reply would exceed 1 MiB).
+  These and the read-only cluster commands above also work from Lua and EXEC.
+  INFO and NODES use RESP3 verbatim-string replies. Topology mutations from Lua
+  and EXEC remain unsupported.
 - `CLUSTER SETSLOT slot IMPORTING source-id`, `MIGRATING target-id`, `NODE owner-id`.
-  Finalizing a source slot with live keys is rejected. `STABLE` is a no-op only
-  when there is no active migration; cancellation is deliberately unsupported.
-- `MIGRATE host port key 0 timeout [REPLACE]`: one key at a time, timeout 1–30,000 ms,
-  and only to the configured migration target. `COPY`, `AUTH`, `AUTH2`, and `KEYS`
-  variants are not supported. The internal transfer format is Flaro-specific,
+  Finalizing a source slot with live keys is rejected. `STABLE` durably clears the local importing/migrating marker without changing
+  slot ownership or moving keys back. It is a no-op if no marker exists. An
+  unfinished key transfer must be resumed before changing slot state, including
+  `STABLE`; cancellation never discards the durable transfer recovery record.
+- `MIGRATE host port key 0 timeout [COPY] [REPLACE] [KEYS key ...]`: use an
+  empty key argument for KEYS batches. All keys must share a hash slot, and
+  transfers require the configured migration target. Timeout is in signed 64-bit
+  milliseconds (zero or negative selects Redis's 1,000 ms default). Absent source keys return `NOKEY`
+  before destination checks; pending uncertain transfers still complete their
+  recovery fence before returning `NOKEY`. Stable remote slots redirect with
+  `MOVED`, while open importing/migrating slots execute MIGRATE locally. For timeouts above 30 seconds,
+  the resharding CLI relies on the server transfer deadline rather than imposing
+  its own socket read timeout. `COPY` retains the source value and TTL; its mode is persisted
+  with an unfinished transfer and must match on retries. Complete pending COPY
+  transfers before downgrading to a version that does not understand this mode.
+  A complete destination rejection is returned as Redis's target-instance error;
+  a fresh rejected transfer releases its source fence. An already uncertain
+  transfer keeps its fence until successful recovery.
+  Batches preserve duplicate keys and continue after definite per-key errors.
+  Uncertain delivery stops the batch; retries recover the pending key first.
+  Keys transfer serially with per-key durable intents. Redis pipelines its batch
+  transport; batch performance parity remains unverified.
+  `AUTH password` and `AUTH2 username password` authenticate each destination
+  connection before an import or recovery-fence request is sent. Credentials are
+  not stored in transfer intents; supply them again when retrying. `COMMAND GETKEYS` and
+  `GETKEYSANDFLAGS` understand those Redis argument forms, including authentication
+  operands, and ACL key checks use the same discovery. The internal transfer format is Flaro-specific,
   not Redis RDB/DUMP/RESTORE; migration to/from Redis servers is unsupported.
 - `PGCACHE.MIGRATION`: null when no transfer is pending; otherwise
   `[slot, binary-key, target-node-id]` for recovery tooling.
@@ -115,9 +140,13 @@ cache.set("{customer:42}name", "Ada")
 cache.mget("{customer:42}name", "{customer:42}email")
 ```
 
-The listener still has no AUTH, TLS, or ACLs. Its reachable clients can administer
-slots and call the internal `PGCACHE.IMPORT` and `PGCACHE.FINISH` endpoints. Keep it private to trusted
-applications and operators; PostgreSQL connection authentication does not cover RESP.
+The RESP listener supports AUTH and ACLs; PostgreSQL connection authentication
+does not cover RESP. TLS remains unsupported. A destination migration user needs explicit `+pgcache.import` and
+`+pgcache.finish` grants, plus write-key permissions for imported keys (for example,
+`%W~{tenant}:*`). These grants survive recovery and can be revoked. Native `+@all`
+does not implicitly grant extension commands; the exact initial default profile
+retains bootstrap access. The resharding CLI supports per-shard credentials as
+described below.
 
 ## Move a slot online
 
@@ -129,6 +158,31 @@ python scripts/reshard.py --config cluster.json \
   --source 1111111111111111111111111111111111111111 \
   --target 3333333333333333333333333333333333333333 --slot 5061
 ```
+
+For authenticated shards, add `--credentials-file credentials.json`. This separate
+JSON object maps node IDs to credentials; omitted nodes use anonymous connections:
+
+```json
+{
+  "1111111111111111111111111111111111111111": {
+    "username": "slot-operator",
+    "password": "source-secret"
+  },
+  "3333333333333333333333333333333333333333": {
+    "password": "destination-default-user-secret"
+  }
+}
+```
+
+An entry with a username uses AUTH2 for destination transfers; a password-only
+entry uses AUTH. The same node credentials authenticate the controller connections.
+The destination credentials are supplied again on pending-transfer recovery. Keep
+this file private; the tool does not place passwords in command-line arguments or
+bootstrap configuration. Credentials are sent over the RESP connection without
+TLS. Operator users need the cluster discovery/slot-management commands, MIGRATE,
+explicit `+pgcache.migration`, `+pgcache.import`, `+pgcache.finish` permissions and
+key access for the slot being moved. Authentication and endpoint identity are
+checked on all nodes before topology is changed.
 
 The tool marks the destination importing, marks the source migrating, drains keys,
 then publishes the destination as owner on the destination, source, and remaining
@@ -220,3 +274,19 @@ addresses are normalized by node; reply/error types, slots and message text rema
 part of the comparison. RESP2/direct and RESP3/journal reference comparisons have
 passed. This does not establish Redis bus, replica, election, native migration
 payload, administrative-transaction or all failure-schedule compatibility.
+
+
+Function cluster checks:
+
+```sh
+PGRX_PG_CONFIG_PATH=/path/to/pg_config python scripts/function_cluster_integration.py --protocol 2
+PGRX_PG_CONFIG_PATH=/path/to/pg_config python scripts/function_cluster_integration.py --protocol 3 --journal
+```
+
+Both profiles passed 87 Redis 8.2.11 Function wire fixtures through two real
+PostgreSQL-backed listeners. They cover script key-policy flags, nonlocal access,
+cluster metadata calls, MOVED/ASK/ASKING, and migration errors. Additional checks
+exercise redis-py FCALL/FCALL_RO routing and pipelines, same-slot EXEC, independent
+node-local Function catalogs and crash recovery. Libraries must be installed on
+each primary; key resharding does not deploy libraries. These tests do not establish
+Redis cluster-bus, automatic election or replication compatibility.

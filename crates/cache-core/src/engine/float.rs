@@ -63,7 +63,8 @@ fn run(
             _ => return Err(INVALID),
         }
     }
-    let old = engine.get(a[1], now);
+    let access_before = engine.access_checkpoint(a[1]);
+    let old = engine.lookup_key(a[1], now);
     if old.is_some_and(|entry| entry.value.kind() != if hash { 1 } else { 0 }) {
         return Err(WRONGTYPE);
     }
@@ -101,16 +102,22 @@ fn run(
     let reply = Reply::Bulk(Some(value.clone()));
     let expiry = old.and_then(|entry| entry.expires_at_ms);
     if !hash {
-        return Ok(match engine.put(a[1], &value, expiry, submit) {
+        let reply = match engine.put(a[1], &value, expiry, submit) {
             Reply::Simple("OK") => reply,
             error => error,
-        });
+        };
+        return Ok(super::strings::restore_on_error(
+            engine,
+            a[1],
+            access_before,
+            reply,
+        ));
     }
     let mut fields = fields.cloned().unwrap_or_default();
     fields.insert_preserving_expiry(a[2].into(), value.into());
     let value = Value::from_collection(Collection::Hash(fields))
         .map_err(|_| Reply::Error("ERR collection exceeds maximum size"))?;
-    Ok(engine.apply_typed(
+    let reply = engine.apply_typed(
         vec![(
             a[1].to_vec(),
             Some(Entry {
@@ -120,6 +127,12 @@ fn run(
         )],
         reply,
         submit,
+    );
+    Ok(super::strings::restore_on_error(
+        engine,
+        a[1],
+        access_before,
+        reply,
     ))
 }
 

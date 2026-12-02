@@ -128,7 +128,8 @@ fn run(
     } else {
         None
     };
-    let old = engine.get(args[1], now);
+    let access_before = engine.access_checkpoint(args[1]);
+    let old = engine.lookup_key(args[1], now);
     if !is_set && old.is_none() {
         return Reply::Bulk(None);
     }
@@ -141,6 +142,9 @@ fn run(
         Reply::Simple("OK")
     };
     if is_set {
+        if options.get {
+            engine.lookup_key(args[1], now);
+        }
         if options.condition.is_some_and(|nx| nx == old.is_some()) {
             return if options.get {
                 reply
@@ -153,10 +157,11 @@ fn run(
         } else {
             expiry
         };
-        return match engine.put(args[1], args[2], expiry, submit) {
+        let reply = match engine.put(args[1], args[2], expiry, submit) {
             Reply::Simple("OK") => reply,
             error => error,
         };
+        return super::strings::restore_on_error(engine, args[1], access_before, reply);
     }
     let expiry = match deadline(&options, now, false) {
         Ok(t) => t,
@@ -173,7 +178,22 @@ fn run(
         entry.expires_at_ms = expiry;
         Some(entry)
     };
-    engine.apply_typed(vec![(args[1].to_vec(), entry)], reply, submit)
+    let reply = engine.apply_typed(vec![(args[1].to_vec(), entry)], reply, submit);
+    super::strings::restore_on_error(engine, args[1], access_before, reply)
+}
+
+pub(super) fn set_value(
+    engine: &mut Engine,
+    key: &[u8],
+    value: &[u8],
+    expiry: Option<i64>,
+    now: i64,
+    submit: &mut impl FnMut(Mutations) -> bool,
+) -> Reply {
+    let access_before = engine.access_checkpoint(key);
+    engine.lookup_key(key, now);
+    let reply = engine.put(key, value, expiry, submit);
+    super::strings::restore_on_error(engine, key, access_before, reply)
 }
 
 #[cfg(test)]

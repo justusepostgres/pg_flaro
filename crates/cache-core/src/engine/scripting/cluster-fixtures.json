@@ -1,0 +1,1221 @@
+{
+  "redis_version": "8.2.11",
+  "moving_slot": 4292,
+  "cases": [
+    {
+      "command": [
+        "EVAL",
+        "redis.call('GET',ARGV[1]);redis.call('GET',ARGV[2]);return 42",
+        0,
+        "key-0",
+        "key-1"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a34320d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "redis.call('GET',ARGV[1]);redis.call('GET',ARGV[2]);return 42",
+        0,
+        "key-0",
+        "key-2"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522053637269707420617474656d7074656420746f206163636573732061206e6f6e206c6f63616c206b657920696e206120636c7573746572206e6f6465207363726970743a20353230336435333165663630363231326634306232363632333761393833343433303962333131662c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "#!lua\nredis.call('GET',ARGV[1]);redis.call('GET',ARGV[2]);return 42",
+        0,
+        "key-0",
+        "key-1"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522053637269707420617474656d7074656420746f20616363657373206b657973207468617420646f206e6f74206861736820746f207468652073616d6520736c6f74207363726970743a20636565383538326464663938633461316635656164623165363037313832646262323534386466332c206f6e2040757365725f7363726970743a322e0d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "#!lua\nredis.call('GET',ARGV[1]);redis.call('GET',ARGV[2]);return 42",
+        0,
+        "key-0",
+        "key-2"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522053637269707420617474656d7074656420746f206163636573732061206e6f6e206c6f63616c206b657920696e206120636c7573746572206e6f6465207363726970743a20636565383538326464663938633461316635656164623165363037313832646262323534386466332c206f6e2040757365725f7363726970743a322e0d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "#!lua flags=allow-cross-slot-keys\nredis.call('GET',ARGV[1]);redis.call('GET',ARGV[2]);return 42",
+        0,
+        "key-0",
+        "key-1"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a34320d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "#!lua flags=allow-cross-slot-keys\nredis.call('GET',ARGV[1]);redis.call('GET',ARGV[2]);return 42",
+        0,
+        "key-0",
+        "key-2"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522053637269707420617474656d7074656420746f206163636573732061206e6f6e206c6f63616c206b657920696e206120636c7573746572206e6f6465207363726970743a20346435353139343062373236613830363666333937336130356530636436306330646237396562622c206f6e2040757365725f7363726970743a322e0d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "#!lua\nreturn redis.call('GET',ARGV[1])",
+        1,
+        "key-0",
+        "key-1"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522053637269707420617474656d7074656420746f20616363657373206b657973207468617420646f206e6f74206861736820746f207468652073616d6520736c6f74207363726970743a20636337366562356339363064663339623131613164613462366562373033636531393032396234332c206f6e2040757365725f7363726970743a322e0d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "return redis.call('MGET',ARGV[1],ARGV[2])",
+        0,
+        "key-0",
+        "key-1"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d45525220436f6d6d616e6420276d6765742720696e2073637269707420617474656d7074656420746f20616363657373206b657973207468617420646f6e2774206861736820746f207468652073616d6520736c6f74207363726970743a20333638396465303738623236326462373134613864626435326163363435346361333632613434382c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "return redis.call('SET',ARGV[1],'value')",
+        0,
+        "key-2"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e207363726970743a20336135626636373936616338613932323163343639663533646265333866333436386564616534642c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "invalid syntax!",
+        1,
+        "key-2"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4d4f564544203132343232203132372e302e302e313a363338310d0a"
+    },
+    {
+      "command": [
+        "EVALSHA",
+        "invalid-sha",
+        1,
+        "key-2"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4d4f564544203132343232203132372e302e302e313a363338310d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "#!lua flags=allow-cross-slot-keys\nreturn 1",
+        2,
+        "key-0",
+        "key-1"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d43524f5353534c4f54204b65797320696e207265717565737420646f6e2774206861736820746f207468652073616d6520736c6f740d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "#!lua flags=no-cluster\nreturn 1",
+        1,
+        "key-0"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522043616e206e6f742072756e20736372697074206f6e20636c75737465722c20276e6f2d636c75737465722720666c6167206973207365742e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','KEYSLOT','0')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a31333930370d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','KEYSLOT','16383')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a31353135380d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','KEYSLOT','16384')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a333032350d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','KEYSLOT','-1')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a353833320d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','KEYSLOT','bad')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a383439380d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','KEYSLOT','01')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a393139310d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','KEYSLOT','+1')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a31353437300d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','COUNTKEYSINSLOT','0')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a300d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','COUNTKEYSINSLOT','16383')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a300d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','COUNTKEYSINSLOT','16384')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d45525220496e76616c696420736c6f74207363726970743a20633638663931316631396561656437353737656433656430373366303931623432363561343834332c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','COUNTKEYSINSLOT','-1')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d45525220496e76616c696420736c6f74207363726970743a20636163356234396436303066343939386436396664343536646132353565383264303239333434652c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','COUNTKEYSINSLOT','bad')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20366434353663316132636336303063373331656664323730636138316136333530376663393538662c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','COUNTKEYSINSLOT','01')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20373562393934653965643735333336643434613465363366396466666137663336333237643062362c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','COUNTKEYSINSLOT','+1')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20376238363937653834613339393237626530666136636662643239643730386639343338393265362c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','GETKEYSINSLOT','0', '9223372036854775807')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','GETKEYSINSLOT','16383', '9223372036854775807')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','GETKEYSINSLOT','16384', '9223372036854775807')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d45525220496e76616c696420736c6f74206f72206e756d626572206f66206b657973207363726970743a20663738633261353734393766326133346662646136333636626164633039303239316666356164302c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','GETKEYSINSLOT','-1', '9223372036854775807')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d45525220496e76616c696420736c6f74206f72206e756d626572206f66206b657973207363726970743a20393834303033643335346234356533303734643333623439386634396164316136393865333436622c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','GETKEYSINSLOT','bad', '9223372036854775807')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20333539386462313466616431356463393634346636353565366332336331646262653265646366622c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','GETKEYSINSLOT','01', '9223372036854775807')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20613432656538303464343966393264313462663635336634366631633533623639643265313539302c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','GETKEYSINSLOT','+1', '9223372036854775807')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20636137656431666634633165623735343937323735663939333931353433626461633436333463632c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);local r=redis.call('CLUSTER','MYID');return #r",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a34300d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);local r=redis.call('CLUSTER','NODES');local n=0;for _ in string.gmatch(r,'[^\\n]+') do n=n+1 end;return n",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a320d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);local r=redis.call('CLUSTER','INFO');return string.match(r,'cluster_known_nodes:(%d+)')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "24310d0a320d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);local r=redis.call('CLUSTER','SLOTS');return #r",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a320d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);local r=redis.call('CLUSTER','SHARDS');return #r",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a320d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','0');table.sort(r);return r",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','1');table.sort(r);return r",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "wire": "2a310d0a24350d0a6b65792d300d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','1025');table.sort(r);return r",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "wire": "2a310d0a24350d0a6b65792d300d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','-1');table.sort(r);return r",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "wire": "2d45525220496e76616c696420736c6f74206f72206e756d626572206f66206b657973207363726970743a20346335373733323933653434646536653064396331343630646363373039623132343333333266392c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','bad');table.sort(r);return r",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20663532386434626261646566366461353433653032363135356337343764626363373735336437652c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','01');table.sort(r);return r",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20316138313430393236356239643565643930373633396561303835306166346661366565336362612c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('CLUSTER','COUNTKEYSINSLOT','4292')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "wire": "3a310d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','KEYSLOT','0')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a31333930370d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','KEYSLOT','16383')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a31353135380d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','KEYSLOT','16384')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a333032350d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','KEYSLOT','-1')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a353833320d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','KEYSLOT','bad')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a383439380d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','KEYSLOT','01')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a393139310d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','KEYSLOT','+1')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a31353437300d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','COUNTKEYSINSLOT','0')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a300d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','COUNTKEYSINSLOT','16383')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a300d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','COUNTKEYSINSLOT','16384')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d45525220496e76616c696420736c6f74207363726970743a20623633366137653039666463306139663064353539363863323637323430363162333061376630312c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','COUNTKEYSINSLOT','-1')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d45525220496e76616c696420736c6f74207363726970743a20323336373963633638656130626664646131383235663836383532656632306138326661653864332c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','COUNTKEYSINSLOT','bad')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20376337323063383661376337633036376538326237626638396161393136336466383764636137662c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','COUNTKEYSINSLOT','01')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20323961303739636631616363336565646538663265616332613662303635363638663265663039622c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','COUNTKEYSINSLOT','+1')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20333733613435393961373230626366396331376339623262333339356335316534326366666534622c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','GETKEYSINSLOT','0', '9223372036854775807')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','GETKEYSINSLOT','16383', '9223372036854775807')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','GETKEYSINSLOT','16384', '9223372036854775807')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d45525220496e76616c696420736c6f74206f72206e756d626572206f66206b657973207363726970743a20623865373034333266356533663435663462333438363335663263316335623731383337613035352c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','GETKEYSINSLOT','-1', '9223372036854775807')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d45525220496e76616c696420736c6f74206f72206e756d626572206f66206b657973207363726970743a20656461356336613238353363353931336361373965373233373035313162626261656137613132662c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','GETKEYSINSLOT','bad', '9223372036854775807')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20646531366236353434613037303062646138323332333932346433396532363732636238336633302c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','GETKEYSINSLOT','01', '9223372036854775807')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20623430316365613165613333383133613137336138663338343363663936333465323438346165342c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','GETKEYSINSLOT','+1', '9223372036854775807')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20353030396331343634343633323438343764636366356164626564313861373832333765623666652c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);local r=redis.call('CLUSTER','MYID');return #r",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a34300d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);local r=redis.call('CLUSTER','NODES');assert(r.verbatim_string.format=='txt');r=r.verbatim_string.string;local n=0;for _ in string.gmatch(r,'[^\\n]+') do n=n+1 end;return n",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a320d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);local r=redis.call('CLUSTER','INFO');assert(r.verbatim_string.format=='txt');r=r.verbatim_string.string;return string.match(r,'cluster_known_nodes:(%d+)')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "24310d0a320d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);local r=redis.call('CLUSTER','SLOTS');return #r",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a320d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);local r=redis.call('CLUSTER','SHARDS');return #r",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "wire": "3a320d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','0');table.sort(r);return r",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','1');table.sort(r);return r",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "wire": "2a310d0a24350d0a6b65792d300d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','1025');table.sort(r);return r",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "wire": "2a310d0a24350d0a6b65792d300d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','-1');table.sort(r);return r",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "wire": "2d45525220496e76616c696420736c6f74206f72206e756d626572206f66206b657973207363726970743a20346362663636616237386136366131656134346463616131623063373563373235393739356430622c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','bad');table.sort(r);return r",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20633666373132666533643839646263313434643865346435616339633735376265363139333039352c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','01');table.sort(r);return r",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20633361366637343261663831323238316237376462643636653263313864653533346232333166382c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('CLUSTER','COUNTKEYSINSLOT','4292')",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "wire": "3a310d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "return 1",
+        1,
+        "{key-0}:b"
+      ],
+      "phase": "migration",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "{key-0}:a",
+          "present"
+        ]
+      ],
+      "wire": "2d41534b2034323932203132372e302e302e313a363338310d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "return redis.call('GET',ARGV[1])",
+        0,
+        "{key-0}:b"
+      ],
+      "phase": "migration",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "{key-0}:a",
+          "present"
+        ]
+      ],
+      "wire": "2d4552522053637269707420617474656d7074656420746f206163636573732061206e6f6e206c6f63616c206b657920696e206120636c7573746572206e6f6465207363726970743a20323933326334376233376239313163666263623962623161343361343162366562316161396535382c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "return redis.call('MGET',ARGV[1],ARGV[2])",
+        0,
+        "{key-0}:a",
+        "{key-0}:b"
+      ],
+      "phase": "migration",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "{key-0}:a",
+          "present"
+        ]
+      ],
+      "wire": "2d45525220556e61626c6520746f206578656375746520636f6d6d616e6420276d6765742720696e20736372697074206265636175736520756e6465636c61726564206b657973207765726520616363657373656420647572696e6720726568617368696e67206f662074686520736c6f74207363726970743a20333638396465303738623236326462373134613864626435326163363435346361333632613434382c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "return redis.call('GET',KEYS[1])",
+        1,
+        "{key-0}:a"
+      ],
+      "phase": "migration",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "{key-0}:a",
+          "present"
+        ]
+      ],
+      "wire": "24370d0a70726573656e740d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "return redis.call('SET',ARGV[1],'imported')",
+        0,
+        "{key-0}:a"
+      ],
+      "phase": "migration",
+      "node": 1,
+      "asking": false,
+      "initial": [],
+      "wire": "2d4552522053637269707420617474656d7074656420746f206163636573732061206e6f6e206c6f63616c206b657920696e206120636c7573746572206e6f6465207363726970743a20643330393739306665303266383436643165373530303065353863396430363230306332343137362c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "return 1",
+        2,
+        "{key-0}:a",
+        "{key-0}:b"
+      ],
+      "phase": "migration",
+      "node": 1,
+      "asking": false,
+      "initial": [
+        [
+          "{key-0}:a",
+          "present"
+        ]
+      ],
+      "wire": "2d4d4f5645442034323932203132372e302e302e313a363338300d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "return redis.call('MGET',ARGV[1],ARGV[2])",
+        0,
+        "{key-0}:a",
+        "{key-0}:b"
+      ],
+      "phase": "migration",
+      "node": 1,
+      "asking": false,
+      "initial": [
+        [
+          "{key-0}:a",
+          "present"
+        ]
+      ],
+      "wire": "2d4552522053637269707420617474656d7074656420746f206163636573732061206e6f6e206c6f63616c206b657920696e206120636c7573746572206e6f6465207363726970743a20333638396465303738623236326462373134613864626435326163363435346361333632613434382c206f6e2040757365725f7363726970743a312e0d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "return redis.call('SET',ARGV[1],'imported')",
+        0,
+        "{key-0}:a"
+      ],
+      "phase": "migration",
+      "node": 1,
+      "asking": true,
+      "initial": [],
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "return 1",
+        2,
+        "{key-0}:a",
+        "{key-0}:b"
+      ],
+      "phase": "migration",
+      "node": 1,
+      "asking": true,
+      "initial": [
+        [
+          "{key-0}:a",
+          "present"
+        ]
+      ],
+      "wire": "2d545259414741494e204d756c7469706c65206b657973207265717565737420647572696e6720726568617368696e67206f6620736c6f740d0a"
+    },
+    {
+      "command": [
+        "EVAL",
+        "return redis.call('MGET',ARGV[1],ARGV[2])",
+        0,
+        "{key-0}:a",
+        "{key-0}:b"
+      ],
+      "phase": "migration",
+      "node": 1,
+      "asking": true,
+      "initial": [
+        [
+          "{key-0}:a",
+          "present"
+        ]
+      ],
+      "wire": "2d45525220556e61626c6520746f206578656375746520636f6d6d616e6420276d6765742720696e20736372697074206265636175736520756e6465636c61726564206b657973207765726520616363657373656420647572696e6720726568617368696e67206f662074686520736c6f74207363726970743a20333638396465303738623236326462373134613864626435326163363435346361333632613434382c206f6e2040757365725f7363726970743a312e0d0a"
+    }
+  ]
+}

@@ -10,6 +10,7 @@ use std::{
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Hash {
     fields: HashMap<Bytes, Bytes>,
+    pub(crate) scan: super::scan_index::ScanIndex,
     expirations: HashMap<Bytes, i64>,
     deadlines: BTreeSet<(i64, Bytes)>,
 }
@@ -21,21 +22,24 @@ impl Deref for Hash {
 }
 impl FromIterator<(Bytes, Bytes)> for Hash {
     fn from_iter<T: IntoIterator<Item = (Bytes, Bytes)>>(values: T) -> Self {
-        Self {
-            fields: values.into_iter().collect(),
-            expirations: HashMap::new(),
-            deadlines: BTreeSet::new(),
+        let mut hash = Self::default();
+        for (field, value) in values {
+            hash.insert(field, value);
         }
+        hash
     }
 }
 impl Hash {
     /// Replacing a field with HSET clears its field expiration.
     pub fn insert(&mut self, field: Bytes, value: Bytes) -> Option<Bytes> {
         self.clear_expiration(&field);
-        self.fields.insert(field, value)
+        self.insert_preserving_expiry(field, value)
     }
     /// Numeric increments preserve existing field expiration.
     pub fn insert_preserving_expiry(&mut self, field: Bytes, value: Bytes) -> Option<Bytes> {
+        if !self.fields.contains_key(&field) {
+            self.scan.insert(field.clone());
+        }
         self.fields.insert(field, value)
     }
     pub fn remove<Q>(&mut self, field: &Q) -> Option<Bytes>
@@ -44,7 +48,10 @@ impl Hash {
         Q: ?Sized + HashKey + Eq,
     {
         self.clear_expiration(field);
-        self.fields.remove(field)
+        self.fields.remove_entry(field).map(|(stored, value)| {
+            self.scan.remove(&stored);
+            value
+        })
     }
     pub fn expiration(&self, field: &[u8]) -> Option<i64> {
         self.expirations.get(field).copied()
@@ -92,7 +99,7 @@ impl Hash {
         {
             let (_, field) = self.deadlines.pop_first().unwrap();
             self.expirations.remove(&field);
-            self.fields.remove(&field);
+            self.remove(&field);
             changed = true;
         }
         changed

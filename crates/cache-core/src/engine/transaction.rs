@@ -10,10 +10,34 @@ use std::collections::HashMap;
 
 pub(super) struct Undo {
     pub(super) unlinked: Vec<Entry>,
-    originals: HashMap<Bytes, (Option<Entry>, Option<super::watch::Version>)>,
+    pub(super) script_garbage: Vec<super::scripting::Cache>,
+    scripts: super::scripting::Cache,
+    originals: HashMap<
+        Bytes,
+        (
+            Option<super::access::Resident>,
+            Option<super::watch::Version>,
+        ),
+    >,
     used: usize,
     next_expiry: Option<i64>,
     hash_expirations: im::OrdSet<(i64, Bytes)>,
+    key_index: super::key_index::KeyIndex,
+    accesses: std::cell::RefCell<HashMap<Bytes, super::access::Access>>,
+}
+impl Undo {
+    pub(super) fn record_access(&self, key: &Bytes, resident: &super::access::Resident) {
+        let mut accesses = self.accesses.borrow_mut();
+        if accesses.contains_key(key) {
+            return;
+        }
+        let original = match self.originals.get(key) {
+            Some((None, _)) => return, // Created in this transaction; rollback removes it.
+            Some((Some(original), _)) => original.access.get(),
+            None => resident.access.get(),
+        };
+        accesses.insert(key.clone(), original);
+    }
 }
 
 /// Restores both cache data and watch versions on rejection or unwinding.
@@ -35,9 +59,16 @@ impl Drop for Rollback<'_> {
                 self.0.watches.remove(key.as_ref());
             }
         }
+        for (key, access) in undo.accesses.into_inner() {
+            if let Some(resident) = self.0.entries.get(&key) {
+                resident.access.set(access);
+            }
+        }
+        self.0.scripts = undo.scripts;
         self.0.used = undo.used;
         self.0.next_expiry = undo.next_expiry;
         self.0.hash_expirations = undo.hash_expirations;
+        self.0.key_index = undo.key_index;
     }
 }
 
@@ -72,7 +103,27 @@ impl Engine {
     pub fn transact(
         &mut self,
         run: impl FnOnce(&mut Engine, &mut dyn FnMut(Mutations) -> bool) -> Vec<Reply>,
+        submit: impl FnMut(Mutations) -> bool,
+    ) -> Result<Vec<Reply>, Reply> {
+        self.transact_mode(run, submit, false)
+    }
+
+    /// Also admit an empty data batch so metadata-only changes can participate
+    /// in the same commit decision. Ordinary read-only transactions retain the
+    /// zero-admission behavior of `transact`.
+    pub(crate) fn transact_with_final_admission(
+        &mut self,
+        run: impl FnOnce(&mut Engine, &mut dyn FnMut(Mutations) -> bool) -> Vec<Reply>,
+        submit: impl FnMut(Mutations) -> bool,
+    ) -> Result<Vec<Reply>, Reply> {
+        self.transact_mode(run, submit, true)
+    }
+
+    fn transact_mode(
+        &mut self,
+        run: impl FnOnce(&mut Engine, &mut dyn FnMut(Mutations) -> bool) -> Vec<Reply>,
         mut submit: impl FnMut(Mutations) -> bool,
+        always_admit: bool,
     ) -> Result<Vec<Reply>, Reply> {
         if self.undo.is_some() {
             return Err(Reply::Error(
@@ -81,10 +132,14 @@ impl Engine {
         }
         self.undo = Some(Undo {
             unlinked: Vec::new(),
+            script_garbage: Vec::new(),
+            scripts: self.scripts.clone(),
             originals: HashMap::new(),
+            accesses: Default::default(),
             used: self.used,
             next_expiry: self.next_expiry,
             hash_expirations: self.hash_expirations.clone(),
+            key_index: self.key_index.clone(),
         });
         let guard = Rollback(self);
         let mut changes = HashMap::<Bytes, Option<Entry>>::new();
@@ -104,7 +159,7 @@ impl Engine {
             }
             true
         });
-        if !changes.is_empty() {
+        if always_admit || !changes.is_empty() {
             // Persistence stores final values, but blocked consumers need the
             // order in which collection keys first became ready within this EXEC.
             let mut mutations: Mutations = ready_collections
@@ -126,9 +181,11 @@ impl Engine {
         // Drop implementation is now a no-op; rejected/unwinding paths restore it.
         let mut undo = guard.0.undo.take().unwrap();
         let unlinked = std::mem::take(&mut undo.unlinked);
+        let scripts = std::mem::take(&mut undo.script_garbage);
         // Release rollback references before the worker can free unlinked values.
         drop(undo);
         super::lazyfree::reclaim(unlinked);
+        super::scripting::reclaim(scripts);
         Ok(replies)
     }
 }

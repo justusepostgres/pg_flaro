@@ -28,7 +28,8 @@ fn run(
     if count == i64::MIN || (pop && count < 0) {
         return Err(Reply::Error("ERR value is out of range"));
     }
-    let Some(old) = engine.get(a[1], now) else {
+    let access_before = pop.then(|| engine.access_checkpoint(a[1]));
+    let Some(old) = engine.lookup_key(a[1], now) else {
         return Ok(if counted {
             Reply::Array(vec![])
         } else {
@@ -72,7 +73,13 @@ fn run(
             expires_at_ms: old.expires_at_ms,
         })
     };
-    Ok(engine.apply_typed(vec![(a[1].to_vec(), entry)], reply, submit))
+    let reply = engine.apply_typed(vec![(a[1].to_vec(), entry)], reply, submit);
+    if matches!(reply, Reply::Error(_) | Reply::OwnedError(_)) {
+        if let Some(checkpoint) = access_before {
+            engine.restore_access(a[1], checkpoint);
+        }
+    }
+    Ok(reply)
 }
 
 fn sample<T: Copy>(mut members: Vec<T>, count: usize, repeat: bool) -> Vec<T> {
@@ -111,7 +118,7 @@ fn fields(engine: &Engine, a: &[&[u8]], now: i64) -> Result<Reply> {
     if paired && !(-i64::MAX / 2..=i64::MAX / 2).contains(&count) {
         return Err(Reply::Error("ERR value is out of range"));
     }
-    let Some(entry) = engine.get(a[1], now) else {
+    let Some(entry) = engine.lookup_key(a[1], now) else {
         return Ok(if counted {
             Reply::Array(vec![])
         } else {

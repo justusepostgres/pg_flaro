@@ -1,0 +1,1854 @@
+{
+  "redis_version": "8.2.11",
+  "setup": [
+    [
+      "SET",
+      "str",
+      "value"
+    ],
+    [
+      "SET",
+      "binary",
+      "a\u0000b"
+    ],
+    [
+      "SET",
+      "number",
+      "9007199254740993"
+    ],
+    [
+      "SET",
+      "lcs-a",
+      "ohmytext"
+    ],
+    [
+      "SET",
+      "lcs-b",
+      "mynewtext"
+    ],
+    [
+      "HSET",
+      "hash",
+      "field",
+      "value"
+    ],
+    [
+      "SADD",
+      "set",
+      "member"
+    ],
+    [
+      "ZADD",
+      "zset",
+      "1.25",
+      "member"
+    ],
+    [
+      "RPUSH",
+      "list",
+      "a",
+      "b"
+    ],
+    [
+      "GEOADD",
+      "geo",
+      "13.361389",
+      "38.115556",
+      "Palermo"
+    ]
+  ],
+  "cases": [
+    {
+      "command": [
+        "GET",
+        "missing"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "command": [
+        "GET",
+        "binary"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "24330d0a6100620d0a"
+    },
+    {
+      "command": [
+        "INCR",
+        "number"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "3a393030373139393235343734303939340d0a"
+    },
+    {
+      "command": [
+        "SET",
+        "new",
+        "value"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "command": [
+        "MGET",
+        "str",
+        "missing",
+        "binary"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a330d0a24350d0a76616c75650d0a242d310d0a24330d0a6100620d0a"
+    },
+    {
+      "command": [
+        "LRANGE",
+        "list",
+        "0",
+        "-1"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a24310d0a610d0a24310d0a620d0a"
+    },
+    {
+      "command": [
+        "HGETALL",
+        "hash"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a24350d0a6669656c640d0a24350d0a76616c75650d0a"
+    },
+    {
+      "command": [
+        "HGETALL",
+        "absent"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "SMEMBERS",
+        "set"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "SMEMBERS",
+        "absent"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "SUNION",
+        "set"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "SINTER",
+        "set"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "SDIFF",
+        "set"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "SPOP",
+        "set",
+        "1"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "ZSCORE",
+        "zset",
+        "member"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZSCORE",
+        "zset",
+        "missing"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "command": [
+        "ZINCRBY",
+        "zset",
+        "0.5",
+        "member"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "24340d0a312e37350d0a"
+    },
+    {
+      "command": [
+        "ZADD",
+        "zset",
+        "INCR",
+        "0.5",
+        "member"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "24340d0a312e37350d0a"
+    },
+    {
+      "command": [
+        "ZMSCORE",
+        "zset",
+        "member",
+        "missing",
+        "member"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a330d0a24340d0a312e32350d0a242d310d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZRANGE",
+        "zset",
+        "0",
+        "-1",
+        "WITHSCORES"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZREVRANGE",
+        "zset",
+        "0",
+        "-1",
+        "WITHSCORES"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZRANGEBYSCORE",
+        "zset",
+        "-inf",
+        "+inf",
+        "WITHSCORES"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZREVRANGEBYSCORE",
+        "zset",
+        "+inf",
+        "-inf",
+        "WITHSCORES"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZUNION",
+        "1",
+        "zset",
+        "WITHSCORES"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZINTER",
+        "1",
+        "zset",
+        "WITHSCORES"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZDIFF",
+        "1",
+        "zset",
+        "WITHSCORES"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZRANK",
+        "zset",
+        "member",
+        "WITHSCORE"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a3a300d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZREVRANK",
+        "zset",
+        "member",
+        "WITHSCORE"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a3a300d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "HRANDFIELD",
+        "hash",
+        "1",
+        "WITHVALUES"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a24350d0a6669656c640d0a24350d0a76616c75650d0a"
+    },
+    {
+      "command": [
+        "ZRANDMEMBER",
+        "zset",
+        "1",
+        "WITHSCORES"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZPOPMIN",
+        "zset"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZPOPMAX",
+        "zset",
+        "1"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZMPOP",
+        "1",
+        "zset",
+        "MIN"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a24340d0a7a7365740d0a2a310d0a2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "BZMPOP",
+        "0",
+        "1",
+        "zset",
+        "MAX"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a24340d0a7a7365740d0a2a310d0a2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "BZPOPMIN",
+        "zset",
+        "0"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a330d0a24340d0a7a7365740d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "BZPOPMAX",
+        "zset",
+        "0"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a330d0a24340d0a7a7365740d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "BLPOP",
+        "missing",
+        "0"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "command": [
+        "GEOPOS",
+        "geo",
+        "Palermo",
+        "missing"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a2a320d0a2431380d0a31332e3336313338393333383937303138340d0a2431360d0a33382e313135353536333935343936330d0a242d310d0a"
+    },
+    {
+      "command": [
+        "GEOSEARCH",
+        "geo",
+        "FROMMEMBER",
+        "Palermo",
+        "BYRADIUS",
+        "100",
+        "km",
+        "WITHCOORD",
+        "WITHDIST",
+        "WITHHASH"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a310d0a2a340d0a24370d0a50616c65726d6f0d0a24360d0a302e303030300d0a3a333437393039393935363233303639380d0a2a320d0a2431380d0a31332e3336313338393333383937303138340d0a2431360d0a33382e313135353536333935343936330d0a"
+    },
+    {
+      "command": [
+        "GEORADIUS",
+        "geo",
+        "13.361389",
+        "38.115556",
+        "100",
+        "km",
+        "WITHCOORD"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a310d0a2a320d0a24370d0a50616c65726d6f0d0a2a320d0a2431380d0a31332e3336313338393333383937303138340d0a2431360d0a33382e313135353536333935343936330d0a"
+    },
+    {
+      "command": [
+        "LCS",
+        "lcs-a",
+        "lcs-b",
+        "IDX",
+        "WITHMATCHLEN"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a340d0a24370d0a6d6174636865730d0a2a320d0a2a330d0a2a320d0a3a340d0a3a370d0a2a320d0a3a350d0a3a380d0a3a340d0a2a330d0a2a320d0a3a320d0a3a330d0a2a320d0a3a300d0a3a310d0a3a320d0a24330d0a6c656e0d0a3a360d0a"
+    },
+    {
+      "command": [
+        "HGET",
+        "str",
+        "field"
+      ],
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2d57524f4e4754595045204f7065726174696f6e20616761696e73742061206b657920686f6c64696e67207468652077726f6e67206b696e64206f662076616c75650d0a"
+    },
+    {
+      "command": [
+        "GET",
+        "missing"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "command": [
+        "GET",
+        "binary"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "24330d0a6100620d0a"
+    },
+    {
+      "command": [
+        "INCR",
+        "number"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "3a393030373139393235343734303939340d0a"
+    },
+    {
+      "command": [
+        "SET",
+        "new",
+        "value"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "command": [
+        "MGET",
+        "str",
+        "missing",
+        "binary"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a24350d0a76616c75650d0a"
+    },
+    {
+      "command": [
+        "LRANGE",
+        "list",
+        "0",
+        "-1"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a320d0a24310d0a610d0a24310d0a620d0a"
+    },
+    {
+      "command": [
+        "HGETALL",
+        "hash"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a320d0a24350d0a6669656c640d0a24350d0a76616c75650d0a"
+    },
+    {
+      "command": [
+        "HGETALL",
+        "absent"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "SMEMBERS",
+        "set"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "SMEMBERS",
+        "absent"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "SUNION",
+        "set"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "SINTER",
+        "set"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "SDIFF",
+        "set"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "SPOP",
+        "set",
+        "1"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "ZSCORE",
+        "zset",
+        "member"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZSCORE",
+        "zset",
+        "missing"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "command": [
+        "ZINCRBY",
+        "zset",
+        "0.5",
+        "member"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "24340d0a312e37350d0a"
+    },
+    {
+      "command": [
+        "ZADD",
+        "zset",
+        "INCR",
+        "0.5",
+        "member"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "24340d0a312e37350d0a"
+    },
+    {
+      "command": [
+        "ZMSCORE",
+        "zset",
+        "member",
+        "missing",
+        "member"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZRANGE",
+        "zset",
+        "0",
+        "-1",
+        "WITHSCORES"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZREVRANGE",
+        "zset",
+        "0",
+        "-1",
+        "WITHSCORES"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZRANGEBYSCORE",
+        "zset",
+        "-inf",
+        "+inf",
+        "WITHSCORES"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZREVRANGEBYSCORE",
+        "zset",
+        "+inf",
+        "-inf",
+        "WITHSCORES"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZUNION",
+        "1",
+        "zset",
+        "WITHSCORES"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZINTER",
+        "1",
+        "zset",
+        "WITHSCORES"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZDIFF",
+        "1",
+        "zset",
+        "WITHSCORES"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZRANK",
+        "zset",
+        "member",
+        "WITHSCORE"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a320d0a3a300d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZREVRANK",
+        "zset",
+        "member",
+        "WITHSCORE"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a320d0a3a300d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "HRANDFIELD",
+        "hash",
+        "1",
+        "WITHVALUES"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a2a320d0a24350d0a6669656c640d0a24350d0a76616c75650d0a"
+    },
+    {
+      "command": [
+        "ZRANDMEMBER",
+        "zset",
+        "1",
+        "WITHSCORES"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZPOPMIN",
+        "zset"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZPOPMAX",
+        "zset",
+        "1"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZMPOP",
+        "1",
+        "zset",
+        "MIN"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a320d0a24340d0a7a7365740d0a2a310d0a2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "BZMPOP",
+        "0",
+        "1",
+        "zset",
+        "MAX"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a320d0a24340d0a7a7365740d0a2a310d0a2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "BZPOPMIN",
+        "zset",
+        "0"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a330d0a24340d0a7a7365740d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "BZPOPMAX",
+        "zset",
+        "0"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a330d0a24340d0a7a7365740d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "BLPOP",
+        "missing",
+        "0"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "command": [
+        "GEOPOS",
+        "geo",
+        "Palermo",
+        "missing"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a2a320d0a2431380d0a31332e3336313338393333383937303138340d0a2431360d0a33382e313135353536333935343936330d0a"
+    },
+    {
+      "command": [
+        "GEOSEARCH",
+        "geo",
+        "FROMMEMBER",
+        "Palermo",
+        "BYRADIUS",
+        "100",
+        "km",
+        "WITHCOORD",
+        "WITHDIST",
+        "WITHHASH"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a2a340d0a24370d0a50616c65726d6f0d0a24360d0a302e303030300d0a3a333437393039393935363233303639380d0a2a320d0a2431380d0a31332e3336313338393333383937303138340d0a2431360d0a33382e313135353536333935343936330d0a"
+    },
+    {
+      "command": [
+        "GEORADIUS",
+        "geo",
+        "13.361389",
+        "38.115556",
+        "100",
+        "km",
+        "WITHCOORD"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a2a320d0a24370d0a50616c65726d6f0d0a2a320d0a2431380d0a31332e3336313338393333383937303138340d0a2431360d0a33382e313135353536333935343936330d0a"
+    },
+    {
+      "command": [
+        "LCS",
+        "lcs-a",
+        "lcs-b",
+        "IDX",
+        "WITHMATCHLEN"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a340d0a24330d0a6c656e0d0a3a360d0a24370d0a6d6174636865730d0a2a320d0a2a330d0a2a320d0a3a340d0a3a370d0a2a320d0a3a350d0a3a380d0a3a340d0a2a330d0a2a320d0a3a320d0a3a330d0a2a320d0a3a300d0a3a310d0a3a320d0a"
+    },
+    {
+      "command": [
+        "HGET",
+        "str",
+        "field"
+      ],
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2d57524f4e4754595045204f7065726174696f6e20616761696e73742061206b657920686f6c64696e67207468652077726f6e67206b696e64206f662076616c75650d0a"
+    },
+    {
+      "command": [
+        "GET",
+        "missing"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "command": [
+        "GET",
+        "binary"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "24330d0a6100620d0a"
+    },
+    {
+      "command": [
+        "INCR",
+        "number"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "3a393030373139393235343734303939340d0a"
+    },
+    {
+      "command": [
+        "SET",
+        "new",
+        "value"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "command": [
+        "MGET",
+        "str",
+        "missing",
+        "binary"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a330d0a24350d0a76616c75650d0a5f0d0a24330d0a6100620d0a"
+    },
+    {
+      "command": [
+        "LRANGE",
+        "list",
+        "0",
+        "-1"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a320d0a24310d0a610d0a24310d0a620d0a"
+    },
+    {
+      "command": [
+        "HGETALL",
+        "hash"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a320d0a24350d0a6669656c640d0a24350d0a76616c75650d0a"
+    },
+    {
+      "command": [
+        "HGETALL",
+        "absent"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "SMEMBERS",
+        "set"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "SMEMBERS",
+        "absent"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "SUNION",
+        "set"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "SINTER",
+        "set"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "SDIFF",
+        "set"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "SPOP",
+        "set",
+        "1"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "ZSCORE",
+        "zset",
+        "member"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZSCORE",
+        "zset",
+        "missing"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "command": [
+        "ZINCRBY",
+        "zset",
+        "0.5",
+        "member"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "24340d0a312e37350d0a"
+    },
+    {
+      "command": [
+        "ZADD",
+        "zset",
+        "INCR",
+        "0.5",
+        "member"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "24340d0a312e37350d0a"
+    },
+    {
+      "command": [
+        "ZMSCORE",
+        "zset",
+        "member",
+        "missing",
+        "member"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a330d0a24340d0a312e32350d0a5f0d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZRANGE",
+        "zset",
+        "0",
+        "-1",
+        "WITHSCORES"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZREVRANGE",
+        "zset",
+        "0",
+        "-1",
+        "WITHSCORES"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZRANGEBYSCORE",
+        "zset",
+        "-inf",
+        "+inf",
+        "WITHSCORES"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZREVRANGEBYSCORE",
+        "zset",
+        "+inf",
+        "-inf",
+        "WITHSCORES"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZUNION",
+        "1",
+        "zset",
+        "WITHSCORES"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZINTER",
+        "1",
+        "zset",
+        "WITHSCORES"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZDIFF",
+        "1",
+        "zset",
+        "WITHSCORES"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZRANK",
+        "zset",
+        "member",
+        "WITHSCORE"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a320d0a3a300d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZREVRANK",
+        "zset",
+        "member",
+        "WITHSCORE"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a320d0a3a300d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "HRANDFIELD",
+        "hash",
+        "1",
+        "WITHVALUES"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a320d0a24350d0a6669656c640d0a24350d0a76616c75650d0a"
+    },
+    {
+      "command": [
+        "ZRANDMEMBER",
+        "zset",
+        "1",
+        "WITHSCORES"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZPOPMIN",
+        "zset"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZPOPMAX",
+        "zset",
+        "1"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "ZMPOP",
+        "1",
+        "zset",
+        "MIN"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a320d0a24340d0a7a7365740d0a2a310d0a2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "BZMPOP",
+        "0",
+        "1",
+        "zset",
+        "MAX"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a320d0a24340d0a7a7365740d0a2a310d0a2a320d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "BZPOPMIN",
+        "zset",
+        "0"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a330d0a24340d0a7a7365740d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "BZPOPMAX",
+        "zset",
+        "0"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a330d0a24340d0a7a7365740d0a24360d0a6d656d6265720d0a24340d0a312e32350d0a"
+    },
+    {
+      "command": [
+        "BLPOP",
+        "missing",
+        "0"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "command": [
+        "GEOPOS",
+        "geo",
+        "Palermo",
+        "missing"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a320d0a2a320d0a2431380d0a31332e3336313338393333383937303138340d0a2431360d0a33382e313135353536333935343936330d0a5f0d0a"
+    },
+    {
+      "command": [
+        "GEOSEARCH",
+        "geo",
+        "FROMMEMBER",
+        "Palermo",
+        "BYRADIUS",
+        "100",
+        "km",
+        "WITHCOORD",
+        "WITHDIST",
+        "WITHHASH"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a310d0a2a340d0a24370d0a50616c65726d6f0d0a24360d0a302e303030300d0a3a333437393039393935363233303639380d0a2a320d0a2431380d0a31332e3336313338393333383937303138340d0a2431360d0a33382e313135353536333935343936330d0a"
+    },
+    {
+      "command": [
+        "GEORADIUS",
+        "geo",
+        "13.361389",
+        "38.115556",
+        "100",
+        "km",
+        "WITHCOORD"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a310d0a2a320d0a24370d0a50616c65726d6f0d0a2a320d0a2431380d0a31332e3336313338393333383937303138340d0a2431360d0a33382e313135353536333935343936330d0a"
+    },
+    {
+      "command": [
+        "LCS",
+        "lcs-a",
+        "lcs-b",
+        "IDX",
+        "WITHMATCHLEN"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a340d0a24370d0a6d6174636865730d0a2a320d0a2a330d0a2a320d0a3a340d0a3a370d0a2a320d0a3a350d0a3a380d0a3a340d0a2a330d0a2a320d0a3a320d0a3a330d0a2a320d0a3a300d0a3a310d0a3a320d0a24330d0a6c656e0d0a3a360d0a"
+    },
+    {
+      "command": [
+        "HGET",
+        "str",
+        "field"
+      ],
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2d57524f4e4754595045204f7065726174696f6e20616761696e73742061206b657920686f6c64696e67207468652077726f6e67206b696e64206f662076616c75650d0a"
+    },
+    {
+      "command": [
+        "GET",
+        "missing"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "command": [
+        "GET",
+        "binary"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "24330d0a6100620d0a"
+    },
+    {
+      "command": [
+        "INCR",
+        "number"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "3a393030373139393235343734303939340d0a"
+    },
+    {
+      "command": [
+        "SET",
+        "new",
+        "value"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "command": [
+        "MGET",
+        "str",
+        "missing",
+        "binary"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a24350d0a76616c75650d0a"
+    },
+    {
+      "command": [
+        "LRANGE",
+        "list",
+        "0",
+        "-1"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a320d0a24310d0a610d0a24310d0a620d0a"
+    },
+    {
+      "command": [
+        "HGETALL",
+        "hash"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "25310d0a24350d0a6669656c640d0a24350d0a76616c75650d0a"
+    },
+    {
+      "command": [
+        "HGETALL",
+        "absent"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "25300d0a"
+    },
+    {
+      "command": [
+        "SMEMBERS",
+        "set"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "7e310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "SMEMBERS",
+        "absent"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "7e300d0a"
+    },
+    {
+      "command": [
+        "SUNION",
+        "set"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "7e310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "SINTER",
+        "set"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "7e310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "SDIFF",
+        "set"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "7e310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "SPOP",
+        "set",
+        "1"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "7e310d0a24360d0a6d656d6265720d0a"
+    },
+    {
+      "command": [
+        "ZSCORE",
+        "zset",
+        "member"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2c312e32350d0a"
+    },
+    {
+      "command": [
+        "ZSCORE",
+        "zset",
+        "missing"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "command": [
+        "ZINCRBY",
+        "zset",
+        "0.5",
+        "member"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2c312e37350d0a"
+    },
+    {
+      "command": [
+        "ZADD",
+        "zset",
+        "INCR",
+        "0.5",
+        "member"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2c312e37350d0a"
+    },
+    {
+      "command": [
+        "ZMSCORE",
+        "zset",
+        "member",
+        "missing",
+        "member"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a2c312e32350d0a"
+    },
+    {
+      "command": [
+        "ZRANGE",
+        "zset",
+        "0",
+        "-1",
+        "WITHSCORES"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a2a320d0a24360d0a6d656d6265720d0a2c312e32350d0a"
+    },
+    {
+      "command": [
+        "ZREVRANGE",
+        "zset",
+        "0",
+        "-1",
+        "WITHSCORES"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a2a320d0a24360d0a6d656d6265720d0a2c312e32350d0a"
+    },
+    {
+      "command": [
+        "ZRANGEBYSCORE",
+        "zset",
+        "-inf",
+        "+inf",
+        "WITHSCORES"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a2a320d0a24360d0a6d656d6265720d0a2c312e32350d0a"
+    },
+    {
+      "command": [
+        "ZREVRANGEBYSCORE",
+        "zset",
+        "+inf",
+        "-inf",
+        "WITHSCORES"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a2a320d0a24360d0a6d656d6265720d0a2c312e32350d0a"
+    },
+    {
+      "command": [
+        "ZUNION",
+        "1",
+        "zset",
+        "WITHSCORES"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a2a320d0a24360d0a6d656d6265720d0a2c312e32350d0a"
+    },
+    {
+      "command": [
+        "ZINTER",
+        "1",
+        "zset",
+        "WITHSCORES"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a2a320d0a24360d0a6d656d6265720d0a2c312e32350d0a"
+    },
+    {
+      "command": [
+        "ZDIFF",
+        "1",
+        "zset",
+        "WITHSCORES"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a2a320d0a24360d0a6d656d6265720d0a2c312e32350d0a"
+    },
+    {
+      "command": [
+        "ZRANK",
+        "zset",
+        "member",
+        "WITHSCORE"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a320d0a3a300d0a2c312e32350d0a"
+    },
+    {
+      "command": [
+        "ZREVRANK",
+        "zset",
+        "member",
+        "WITHSCORE"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a320d0a3a300d0a2c312e32350d0a"
+    },
+    {
+      "command": [
+        "HRANDFIELD",
+        "hash",
+        "1",
+        "WITHVALUES"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a2a320d0a24350d0a6669656c640d0a24350d0a76616c75650d0a"
+    },
+    {
+      "command": [
+        "ZRANDMEMBER",
+        "zset",
+        "1",
+        "WITHSCORES"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a2a320d0a24360d0a6d656d6265720d0a2c312e32350d0a"
+    },
+    {
+      "command": [
+        "ZPOPMIN",
+        "zset"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a320d0a24360d0a6d656d6265720d0a2c312e32350d0a"
+    },
+    {
+      "command": [
+        "ZPOPMAX",
+        "zset",
+        "1"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a2a320d0a24360d0a6d656d6265720d0a2c312e32350d0a"
+    },
+    {
+      "command": [
+        "ZMPOP",
+        "1",
+        "zset",
+        "MIN"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a320d0a24340d0a7a7365740d0a2a310d0a2a320d0a24360d0a6d656d6265720d0a2c312e32350d0a"
+    },
+    {
+      "command": [
+        "BZMPOP",
+        "0",
+        "1",
+        "zset",
+        "MAX"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a320d0a24340d0a7a7365740d0a2a310d0a2a320d0a24360d0a6d656d6265720d0a2c312e32350d0a"
+    },
+    {
+      "command": [
+        "BZPOPMIN",
+        "zset",
+        "0"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a330d0a24340d0a7a7365740d0a24360d0a6d656d6265720d0a2c312e32350d0a"
+    },
+    {
+      "command": [
+        "BZPOPMAX",
+        "zset",
+        "0"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a330d0a24340d0a7a7365740d0a24360d0a6d656d6265720d0a2c312e32350d0a"
+    },
+    {
+      "command": [
+        "BLPOP",
+        "missing",
+        "0"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "command": [
+        "GEOPOS",
+        "geo",
+        "Palermo",
+        "missing"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a2a320d0a2c31332e3336313338393333383937303138340d0a2c33382e313135353536333935343936330d0a"
+    },
+    {
+      "command": [
+        "GEOSEARCH",
+        "geo",
+        "FROMMEMBER",
+        "Palermo",
+        "BYRADIUS",
+        "100",
+        "km",
+        "WITHCOORD",
+        "WITHDIST",
+        "WITHHASH"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a2a340d0a24370d0a50616c65726d6f0d0a24360d0a302e303030300d0a3a333437393039393935363233303639380d0a2a320d0a2c31332e3336313338393333383937303138340d0a2c33382e313135353536333935343936330d0a"
+    },
+    {
+      "command": [
+        "GEORADIUS",
+        "geo",
+        "13.361389",
+        "38.115556",
+        "100",
+        "km",
+        "WITHCOORD"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a2a320d0a24370d0a50616c65726d6f0d0a2a320d0a2c31332e3336313338393333383937303138340d0a2c33382e313135353536333935343936330d0a"
+    },
+    {
+      "command": [
+        "LCS",
+        "lcs-a",
+        "lcs-b",
+        "IDX",
+        "WITHMATCHLEN"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "25320d0a24330d0a6c656e0d0a3a360d0a24370d0a6d6174636865730d0a2a320d0a2a330d0a2a320d0a3a340d0a3a370d0a2a320d0a3a350d0a3a380d0a3a340d0a2a330d0a2a320d0a3a320d0a3a330d0a2a320d0a3a300d0a3a310d0a3a320d0a"
+    },
+    {
+      "command": [
+        "HGET",
+        "str",
+        "field"
+      ],
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2d57524f4e4754595045204f7065726174696f6e20616761696e73742061206b657920686f6c64696e67207468652077726f6e67206b696e64206f662076616c75650d0a"
+    }
+  ]
+}

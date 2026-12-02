@@ -6,10 +6,7 @@ use crate::{
     protocol::{Reply, MAX_FRAME},
     value::Collection,
 };
-use std::{
-    collections::{hash_map::DefaultHasher, BTreeMap},
-    hash::{Hash, Hasher},
-};
+use std::collections::BTreeMap;
 
 enum Value<'a> {
     Bytes(&'a [u8]),
@@ -21,12 +18,26 @@ struct Row<'a> {
     kind: &'static str,
 }
 
-fn hash(key: &[u8]) -> u64 {
-    // Unlike HashMap's randomized iteration order, this is unchanged by resize,
-    // insertions and deletions, so continuously present keys cannot be skipped.
-    let mut state = DefaultHasher::new();
-    key.hash(&mut state);
-    state.finish()
+pub(super) fn hash(key: &[u8]) -> u64 {
+    crate::value::scan_index::hash(key)
+}
+fn select_indexed<'a>(
+    order: impl Iterator<Item = &'a (u64, super::Bytes)>,
+    count: usize,
+    mut row: impl FnMut(&'a super::Bytes) -> Option<Row<'a>>,
+) -> BTreeMap<u64, Vec<Row<'a>>> {
+    let mut selected = BTreeMap::new();
+    for (hash, key) in order {
+        if selected.len() == count + 1 && !selected.contains_key(hash) {
+            break;
+        }
+        // Empty groups still advance the cursor, including expired key groups.
+        let group: &mut Vec<Row<'a>> = selected.entry(*hash).or_default();
+        if let Some(row) = row(key) {
+            group.push(row);
+        }
+    }
+    selected
 }
 fn response(cursor: u64, rows: Vec<Reply>) -> Reply {
     Reply::Array(vec![
@@ -68,7 +79,7 @@ pub(super) fn execute(engine: &Engine, args: &[&[u8]], now: i64) -> Option<Reply
     };
     Some(run(engine, args, now, kind).unwrap_or_else(|error| error))
 }
-fn run<'a>(engine: &'a Engine, args: &[&[u8]], now: i64, kind: u8) -> Result<Reply, Reply> {
+fn run(engine: &Engine, args: &[&[u8]], now: i64, kind: u8) -> Result<Reply, Reply> {
     let index = if kind == 0 { 1 } else { 2 };
     if args.len() <= index {
         return Err(ARITY);
@@ -77,7 +88,7 @@ fn run<'a>(engine: &'a Engine, args: &[&[u8]], now: i64, kind: u8) -> Result<Rep
     // Redis validates the cursor first, but missing collection keys return the
     // empty result before option validation, and wrong types precede options.
     let collection = if kind != 0 {
-        let Some(entry) = engine.get(args[1], now) else {
+        let Some(entry) = engine.lookup_key(args[1], now) else {
             return Ok(response(0, vec![]));
         };
         if entry.value.kind() != kind {
@@ -117,67 +128,44 @@ fn run<'a>(engine: &'a Engine, args: &[&[u8]], now: i64, kind: u8) -> Result<Rep
             return Err(SYNTAX);
         }
     }
-    // Keep the smallest count+1 hash groups at/after the cursor. Grouping hash
-    // collisions ensures no continuously present key is dropped at a boundary.
-    // This bounded-memory implementation still examines the whole source per
-    // call; a persistent index is needed for Redis's scan complexity target.
-    let mut selected: BTreeMap<u64, Vec<Row<'_>>> = BTreeMap::new();
-    let mut select = |row: Row<'a>| {
-        let h = hash(row.key);
-        if h < cursor {
-            return;
-        }
-        if selected.len() == count + 1
-            && selected.last_key_value().is_some_and(|(&last, _)| h > last)
-        {
-            return;
-        }
-        selected.entry(h).or_default().push(row);
-        if selected.len() > count + 1 {
-            selected.pop_last();
-        }
-    };
-    match collection {
-        Some(Collection::Hash(values)) => {
-            for (key, value) in values.iter() {
-                select(Row {
-                    key,
-                    value: (!no_values).then_some(Value::Bytes(value)),
-                    kind: "hash",
-                });
+    // Range over stable hash groups, keeping collisions together at boundaries.
+    let selected = match collection {
+        Some(Collection::Hash(values)) => select_indexed(values.scan.range(cursor), count, |key| {
+            if values
+                .expiration(key)
+                .is_some_and(|deadline| deadline <= now)
+            {
+                return None;
             }
-        }
-        Some(Collection::Set(values)) => {
-            for key in values {
-                select(Row {
-                    key,
-                    value: None,
-                    kind: "set",
-                });
-            }
-        }
-        Some(Collection::ZSet(values)) => {
-            for (key, value) in &values.scores {
-                select(Row {
-                    key,
-                    value: Some(Value::Score(value.0)),
-                    kind: "zset",
-                });
-            }
-        }
-        None => {
-            for (key, entry) in &engine.entries {
-                if entry.expires_at_ms.is_none_or(|t| t > now) {
-                    select(Row {
-                        key,
-                        value: None,
-                        kind: entry.value.type_name(),
-                    });
-                }
-            }
-        }
+            Some(Row {
+                key,
+                value: (!no_values).then(|| Value::Bytes(values.get(key).unwrap())),
+                kind: "hash",
+            })
+        }),
+        Some(Collection::Set(values)) => select_indexed(values.scan.range(cursor), count, |key| {
+            Some(Row {
+                key,
+                value: None,
+                kind: "set",
+            })
+        }),
+        Some(Collection::ZSet(values)) => select_indexed(values.scan.range(cursor), count, |key| {
+            Some(Row {
+                key,
+                value: Some(Value::Score(values.scores.get(key).unwrap().0)),
+                kind: "zset",
+            })
+        }),
+        None => select_indexed(engine.key_index.scan(cursor), count, |key| {
+            engine.get(key, now).map(|entry| Row {
+                key,
+                value: None,
+                kind: entry.value.type_name(),
+            })
+        }),
         _ => unreachable!(),
-    }
+    };
     let mut rows = Vec::new();
     let mut bytes = 64;
     for (visited, (h, group)) in selected.into_iter().enumerate() {
@@ -226,6 +214,161 @@ mod tests {
     use super::*;
     use std::collections::HashSet;
 
+    #[test]
+    fn member_page_bounds_work_and_keeps_collision_groups_whole() {
+        let entries: Vec<_> = (0..10_000)
+            .map(|n| (n / 2, super::super::Bytes::from(n.to_string().into_bytes())))
+            .collect();
+        let visited = std::cell::Cell::new(0);
+        let selected = select_indexed(
+            entries.iter().inspect(|_| visited.set(visited.get() + 1)),
+            3,
+            |key| {
+                Some(Row {
+                    key,
+                    value: None,
+                    kind: "set",
+                })
+            },
+        );
+        assert_eq!(visited.get(), 9);
+        assert_eq!(selected.len(), 4);
+        assert!(selected.values().all(|group| group.len() == 2));
+    }
+    #[test]
+    fn collection_indexes_track_mutations_and_roundtrip_storage() {
+        use crate::value::{Hash as Fields, Set, SortedSet, Value as Stored};
+        let mut hash = Fields::default();
+        let mut set = Set::default();
+        let mut zset = SortedSet::default();
+        for n in 0..200 {
+            let key: super::super::Bytes = format!("member:{n}").into_bytes().into();
+            hash.insert(key.clone(), b"v".as_slice().into());
+            set.insert(key.clone());
+            zset.insert(key, n as f64);
+        }
+        let old = (hash.clone(), set.clone(), zset.clone());
+        for n in 0..200 {
+            let key = format!("member:{n}");
+            if n % 3 == 0 {
+                hash.remove(key.as_bytes());
+                set.remove(key.as_bytes());
+                zset.remove(key.as_bytes());
+            } else {
+                hash.insert(key.as_bytes().into(), b"new".as_slice().into());
+                zset.insert(key.as_bytes().into(), -(n as f64));
+            }
+        }
+        set.retain(|key| !key.ends_with(b"5"));
+        hash.set_expiration(b"member:1", Some(1));
+        hash.remove_expired(1);
+        for data in [
+            Collection::Hash(hash),
+            Collection::Set(set),
+            Collection::ZSet(zset),
+            Collection::Hash(old.0),
+            Collection::Set(old.1),
+            Collection::ZSet(old.2),
+        ] {
+            let (actual, expected): (HashSet<_>, HashSet<_>) = match &data {
+                Collection::Hash(h) => (
+                    h.scan.range(0).map(|(_, k)| k.clone()).collect(),
+                    h.keys().cloned().collect(),
+                ),
+                Collection::Set(s) => (
+                    s.scan.range(0).map(|(_, k)| k.clone()).collect(),
+                    s.iter().cloned().collect(),
+                ),
+                Collection::ZSet(z) => (
+                    z.scan.range(0).map(|(_, k)| k.clone()).collect(),
+                    z.scores.keys().cloned().collect(),
+                ),
+                _ => unreachable!(),
+            };
+            assert_eq!(actual, expected);
+            let value = Stored::from_collection(data).unwrap();
+            assert_eq!(
+                Stored::from_stored(value.kind(), value.as_ref()).unwrap(),
+                value
+            );
+        }
+    }
+    #[test]
+    fn keyspace_page_visits_only_its_index_range() {
+        let mut engine = Engine::new(8 << 20);
+        for n in 0..10_000 {
+            engine.execute(&[b"SET", format!("key:{n}").as_bytes(), b"v"], 0, |_| true);
+        }
+        let Reply::Array(page) =
+            engine.execute(&[b"SCAN", b"0", b"COUNT", b"7"], 0, |_| panic!("read only"))
+        else {
+            panic!("page")
+        };
+        assert_eq!(engine.key_index.scan_visits.get(), 9);
+        let Reply::Array(keys) = &page[1] else {
+            panic!("keys")
+        };
+        assert_eq!(keys.len(), 7);
+        let Reply::Bulk(Some(cursor)) = &page[0] else {
+            panic!("cursor")
+        };
+        assert_ne!(cursor, b"0");
+        let Reply::Array(page) = engine.execute(
+            &[b"SCAN", cursor, b"COUNT", b"7", b"MATCH", b"absent:*"],
+            0,
+            |_| panic!("read only"),
+        ) else {
+            panic!("page")
+        };
+        assert_eq!(engine.key_index.scan_visits.get(), 9);
+        assert_eq!(page[1], Reply::Array(vec![]));
+        assert_ne!(page[0], Reply::Bulk(Some(b"0".to_vec())));
+    }
+    #[test]
+    fn empty_expired_pages_still_reach_later_live_keys() {
+        let mut engine = Engine::new(1 << 20);
+        let mut keys: Vec<_> = (0..20).map(|n| format!("key:{n}").into_bytes()).collect();
+        keys.sort_by_key(|key| hash(key));
+        for key in &keys {
+            engine.execute(&[b"SET", key, b"v"], 0, |_| true);
+        }
+        for key in &keys[..10] {
+            engine.execute(&[b"PEXPIREAT", key, b"1"], 0, |_| true);
+        }
+        let mut cursor = b"0".to_vec();
+        let mut seen = HashSet::new();
+        for page in 0..30 {
+            let Reply::Array(result) =
+                engine.execute(&[b"SCAN", &cursor, b"COUNT", b"3"], 2, |_| {
+                    panic!("read only")
+                })
+            else {
+                panic!("page")
+            };
+            let Reply::Bulk(Some(next)) = &result[0] else {
+                panic!("cursor")
+            };
+            let Reply::Array(values) = &result[1] else {
+                panic!("keys")
+            };
+            if page == 0 {
+                assert!(values.is_empty());
+                assert_ne!(next, b"0");
+            }
+            for value in values {
+                let Reply::Bulk(Some(key)) = value else {
+                    panic!("key")
+                };
+                seen.insert(key.clone());
+            }
+            cursor = next.clone();
+            if cursor == b"0" {
+                break;
+            }
+        }
+        assert_eq!(cursor, b"0");
+        assert_eq!(seen, keys[10..].iter().cloned().collect());
+    }
     #[test]
     fn scan_keeps_continuously_present_keys_across_mutations() {
         let mut engine = Engine::new(1_000_000);

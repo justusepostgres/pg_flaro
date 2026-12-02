@@ -1,0 +1,4805 @@
+{
+  "redis_version": "8.2.11",
+  "cases": [
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return {KEYS,ARGV}",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "667538fc7bc1737be485fe688c8f39e7ddc79782",
+      "client_resp": 2,
+      "wire": "2a320d0a2a310d0a24330d0a6b65790d0a2a310d0a24330d0a6172670d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "af0c2198de362cc55cf73d22a928eeea40a25ed9",
+      "client_resp": 2,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "fff92921f0255371e62fd5d642de6ff207d8977e",
+      "client_resp": 2,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=allow-oom\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "fd3ef28f2e62b65d3db096f894c069075c506c19",
+      "client_resp": 2,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=allow-stale,no-writes\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "db008b48d1d7911ab62b3cf5a15a88272662c692",
+      "client_resp": 2,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-cluster\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "1bb90c520ab53ee08d7ed2d86a496507283e8aab",
+      "client_resp": 2,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nreturn redis.pcall(\"SET\",\"k\",\"v\")",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "b860eff0f85e810f78b14970acd0604d772fbfbf",
+      "client_resp": 2,
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return {KEYS,ARGV}",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "667538fc7bc1737be485fe688c8f39e7ddc79782",
+      "client_resp": 2,
+      "wire": "2a320d0a2a310d0a24330d0a6b65790d0a2a310d0a24330d0a6172670d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "#!lua\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "af0c2198de362cc55cf73d22a928eeea40a25ed9",
+      "client_resp": 2,
+      "wire": "2d4552522043616e206e6f742065786563757465206120736372697074207769746820777269746520666c6167207573696e67202a5f726f20636f6d6d616e642e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "#!lua flags=no-writes\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "fff92921f0255371e62fd5d642de6ff207d8977e",
+      "client_resp": 2,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "#!lua flags=allow-oom\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "fd3ef28f2e62b65d3db096f894c069075c506c19",
+      "client_resp": 2,
+      "wire": "2d4552522043616e206e6f742065786563757465206120736372697074207769746820777269746520666c6167207573696e67202a5f726f20636f6d6d616e642e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "#!lua flags=allow-stale,no-writes\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "db008b48d1d7911ab62b3cf5a15a88272662c692",
+      "client_resp": 2,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "#!lua flags=no-cluster\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "1bb90c520ab53ee08d7ed2d86a496507283e8aab",
+      "client_resp": 2,
+      "wire": "2d4552522043616e206e6f742065786563757465206120736372697074207769746820777269746520666c6167207573696e67202a5f726f20636f6d6d616e642e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "#!lua flags=no-writes\nreturn redis.pcall(\"SET\",\"k\",\"v\")",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "b860eff0f85e810f78b14970acd0604d772fbfbf",
+      "client_resp": 2,
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "return 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA",
+        "1FA00E76656CC152AD327C13FE365858FD7BE306",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "return {KEYS,ARGV}"
+        ]
+      ],
+      "command": [
+        "EVALSHA",
+        "667538FC7BC1737BE485FE688C8F39E7DDC79782",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "667538fc7bc1737be485fe688c8f39e7ddc79782",
+      "client_resp": 2,
+      "wire": "2a320d0a2a310d0a24330d0a6b65790d0a2a310d0a24330d0a6172670d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA",
+        "AF0C2198DE362CC55CF73D22A928EEEA40A25ED9",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "af0c2198de362cc55cf73d22a928eeea40a25ed9",
+      "client_resp": 2,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=no-writes\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA",
+        "FFF92921F0255371E62FD5D642DE6FF207D8977E",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "fff92921f0255371e62fd5d642de6ff207d8977e",
+      "client_resp": 2,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=allow-oom\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA",
+        "FD3EF28F2E62B65D3DB096F894C069075C506C19",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "fd3ef28f2e62b65d3db096f894c069075c506c19",
+      "client_resp": 2,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=allow-stale,no-writes\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA",
+        "DB008B48D1D7911AB62B3CF5A15A88272662C692",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "db008b48d1d7911ab62b3cf5a15a88272662c692",
+      "client_resp": 2,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=no-cluster\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA",
+        "1BB90C520AB53EE08D7ED2D86A496507283E8AAB",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "1bb90c520ab53ee08d7ed2d86a496507283e8aab",
+      "client_resp": 2,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=no-writes\nreturn redis.pcall(\"SET\",\"k\",\"v\")"
+        ]
+      ],
+      "command": [
+        "EVALSHA",
+        "B860EFF0F85E810F78B14970ACD0604D772FBFBF",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "b860eff0f85e810f78b14970acd0604d772fbfbf",
+      "client_resp": 2,
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "return 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA_RO",
+        "1FA00E76656CC152AD327C13FE365858FD7BE306",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "return {KEYS,ARGV}"
+        ]
+      ],
+      "command": [
+        "EVALSHA_RO",
+        "667538FC7BC1737BE485FE688C8F39E7DDC79782",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "667538fc7bc1737be485fe688c8f39e7ddc79782",
+      "client_resp": 2,
+      "wire": "2a320d0a2a310d0a24330d0a6b65790d0a2a310d0a24330d0a6172670d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA_RO",
+        "AF0C2198DE362CC55CF73D22A928EEEA40A25ED9",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "af0c2198de362cc55cf73d22a928eeea40a25ed9",
+      "client_resp": 2,
+      "wire": "2d4552522043616e206e6f742065786563757465206120736372697074207769746820777269746520666c6167207573696e67202a5f726f20636f6d6d616e642e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=no-writes\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA_RO",
+        "FFF92921F0255371E62FD5D642DE6FF207D8977E",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "fff92921f0255371e62fd5d642de6ff207d8977e",
+      "client_resp": 2,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=allow-oom\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA_RO",
+        "FD3EF28F2E62B65D3DB096F894C069075C506C19",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "fd3ef28f2e62b65d3db096f894c069075c506c19",
+      "client_resp": 2,
+      "wire": "2d4552522043616e206e6f742065786563757465206120736372697074207769746820777269746520666c6167207573696e67202a5f726f20636f6d6d616e642e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=allow-stale,no-writes\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA_RO",
+        "DB008B48D1D7911AB62B3CF5A15A88272662C692",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "db008b48d1d7911ab62b3cf5a15a88272662c692",
+      "client_resp": 2,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=no-cluster\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA_RO",
+        "1BB90C520AB53EE08D7ED2D86A496507283E8AAB",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "1bb90c520ab53ee08d7ed2d86a496507283e8aab",
+      "client_resp": 2,
+      "wire": "2d4552522043616e206e6f742065786563757465206120736372697074207769746820777269746520666c6167207573696e67202a5f726f20636f6d6d616e642e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=no-writes\nreturn redis.pcall(\"SET\",\"k\",\"v\")"
+        ]
+      ],
+      "command": [
+        "EVALSHA_RO",
+        "B860EFF0F85E810F78B14970ACD0604D772FBFBF",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "b860eff0f85e810f78b14970acd0604d772fbfbf",
+      "client_resp": 2,
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        ""
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        "-1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d455252204e756d626572206f66206b6579732063616e2774206265206e656761746976650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        "+1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        "01"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        "-0"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        " 0"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        "0 "
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        "1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d455252204e756d626572206f66206b6579732063616e27742062652067726561746572207468616e206e756d626572206f6620617267730d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        "9223372036854775808"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        "0\u0000"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 2,
+      "wire": "2d4552522077726f6e67206e756d626572206f6620617267756d656e747320666f7220276576616c2720636f6d6d616e640d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        ""
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        "-1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d455252204e756d626572206f66206b6579732063616e2774206265206e656761746976650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        "+1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        "01"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        "-0"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        " 0"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        "0 "
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        "1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d455252204e756d626572206f66206b6579732063616e27742062652067726561746572207468616e206e756d626572206f6620617267730d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        "9223372036854775808"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        "0\u0000"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 2,
+      "wire": "2d4552522077726f6e67206e756d626572206f6620617267756d656e747320666f7220276576616c5f726f2720636f6d6d616e640d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        ""
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "-1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d455252204e756d626572206f66206b6579732063616e2774206265206e656761746976650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "+1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "01"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "-0"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        " 0"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "0 "
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d455252204e756d626572206f66206b6579732063616e27742062652067726561746572207468616e206e756d626572206f6620617267730d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "9223372036854775808"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "0\u0000"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "return 42"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 2,
+      "wire": "2d4552522077726f6e67206e756d626572206f6620617267756d656e747320666f7220276576616c7368612720636f6d6d616e640d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        ""
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "-1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d455252204e756d626572206f66206b6579732063616e2774206265206e656761746976650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "+1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "01"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "-0"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        " 0"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "0 "
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d455252204e756d626572206f66206b6579732063616e27742062652067726561746572207468616e206e756d626572206f6620617267730d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "9223372036854775808"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "0\u0000"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "return 42"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 2,
+      "wire": "2d4552522077726f6e67206e756d626572206f6620617267756d656e747320666f7220276576616c7368615f726f2720636f6d6d616e640d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "",
+        "0"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 2,
+      "wire": "2d4e4f534352495054204e6f206d61746368696e67207363726970742e20506c6561736520757365204556414c2e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "",
+        "bad"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 2,
+      "wire": "2d4e4f534352495054204e6f206d61746368696e67207363726970742e20506c6561736520757365204556414c2e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "0"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 2,
+      "wire": "2d4e4f534352495054204e6f206d61746368696e67207363726970742e20506c6561736520757365204556414c2e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bad"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 2,
+      "wire": "2d4e4f534352495054204e6f206d61746368696e67207363726970742e20506c6561736520757365204556414c2e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "0"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 2,
+      "wire": "2d4e4f534352495054204e6f206d61746368696e67207363726970742e20506c6561736520757365204556414c2e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bad"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 2,
+      "wire": "2d4e4f534352495054204e6f206d61746368696e67207363726970742e20506c6561736520757365204556414c2e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "gggggggggggggggggggggggggggggggggggggggg",
+        "0"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 2,
+      "wire": "2d4e4f534352495054204e6f206d61746368696e67207363726970742e20506c6561736520757365204556414c2e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "gggggggggggggggggggggggggggggggggggggggg",
+        "bad"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u0000",
+        "0"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 2,
+      "wire": "2d4e4f534352495054204e6f206d61746368696e67207363726970742e20506c6561736520757365204556414c2e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u0000",
+        "bad"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 2,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes",
+        "0"
+      ],
+      "sha": "a503438e7b7c4dcbb51fecea5162de4fb2510516",
+      "client_resp": 2,
+      "wire": "2d45525220496e76616c6964207363726970742073686562616e670d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!python\nreturn 1",
+        "0"
+      ],
+      "sha": "e17a6be2a4f42980a530755eaefeece7db6d4e72",
+      "client_resp": 2,
+      "wire": "2d45525220556e657870656374656420656e67696e6520696e207363726970742073686562616e673a202321707974686f6e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=unknown\nreturn 1",
+        "0"
+      ],
+      "sha": "e180fd93eb9d6ba6c8fa33942b8e8ce6d0f78d89",
+      "client_resp": 2,
+      "wire": "2d45525220556e657870656374656420666c616720696e207363726970742073686562616e673a20756e6b6e6f776e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(2);local t=redis.call('TIME');return {#t,type(t[1]),type(t[2]),tonumber(t[1])>0,tonumber(t[2])>=0 and tonumber(t[2])<1000000}",
+        "0"
+      ],
+      "sha": "12019edee0a4a8710112683e24241f96ddc701ee",
+      "client_resp": 2,
+      "wire": "2a350d0a3a320d0a24360d0a737472696e670d0a24360d0a737472696e670d0a3a310d0a3a310d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(2);return redis.call('COMMAND','INFO','GET')",
+        "0"
+      ],
+      "sha": "d71761f080f3dafc8c3b3ddb38f67bd9328fa3fc",
+      "client_resp": 2,
+      "wire": "2a310d0a2a31300d0a24330d0a6765740d0a3a320d0a2a320d0a2b726561646f6e6c790d0a2b666173740d0a3a310d0a3a310d0a3a310d0a2a330d0a2b40726561640d0a2b40737472696e670d0a2b40666173740d0a2a300d0a2a310d0a2a360d0a24350d0a666c6167730d0a2a320d0a2b524f0d0a2b6163636573730d0a2431320d0a626567696e5f7365617263680d0a2a340d0a24340d0a747970650d0a24350d0a696e6465780d0a24340d0a737065630d0a2a320d0a24350d0a696e6465780d0a3a310d0a24390d0a66696e645f6b6579730d0a2a340d0a24340d0a747970650d0a24350d0a72616e67650d0a24340d0a737065630d0a2a360d0a24370d0a6c6173746b65790d0a3a300d0a24370d0a6b6579737465700d0a3a310d0a24350d0a6c696d69740d0a3a300d0a2a300d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(2);return redis.call('COMMAND','GETKEYS','SET','key','value')",
+        "0"
+      ],
+      "sha": "62fada6c14de0fdc5a978d8b3870e1277e3f1399",
+      "client_resp": 2,
+      "wire": "2a310d0a24330d0a6b65790d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(2);return redis.call('COMMAND','GETKEYSANDFLAGS','MGET','one','two')",
+        "0"
+      ],
+      "sha": "5e81fe00b766d2d705d7906f3d1853c4ee6ddf1a",
+      "client_resp": 2,
+      "wire": "2a320d0a2a320d0a24330d0a6f6e650d0a2a320d0a2b524f0d0a2b6163636573730d0a2a320d0a24330d0a74776f0d0a2a320d0a2b524f0d0a2b6163636573730d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(2);return redis.call('COMMAND','DOCS','GET')",
+        "0"
+      ],
+      "sha": "c4d2fd6eae92290237c63bca586012ba0b641fd6",
+      "client_resp": 2,
+      "wire": "2a320d0a24330d0a6765740d0a2a31300d0a24370d0a73756d6d6172790d0a2433340d0a52657475726e732074686520737472696e672076616c7565206f662061206b65792e0d0a24350d0a73696e63650d0a24350d0a312e302e300d0a24350d0a67726f75700d0a24360d0a737472696e670d0a2431300d0a636f6d706c65786974790d0a24340d0a4f2831290d0a24390d0a617267756d656e74730d0a2a310d0a2a380d0a24340d0a6e616d650d0a24330d0a6b65790d0a24340d0a747970650d0a24330d0a6b65790d0a2431320d0a646973706c61795f746578740d0a24330d0a6b65790d0a2431340d0a6b65795f737065635f696e6465780d0a3a300d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(2);return redis.call('COMMAND','COUNT')>0",
+        "0"
+      ],
+      "sha": "87704bb424145083996d860584b2f1fe79a6d197",
+      "client_resp": 2,
+      "wire": "3a310d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(2);return redis.call('COMMAND','LIST','FILTERBY','PATTERN','g?t')",
+        "0"
+      ],
+      "sha": "093fbbdd0a5f2b90f8e478c896f841790b2f4955",
+      "client_resp": 2,
+      "wire": "2a310d0a24330d0a6765740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(2);return redis.pcall('COMMAND','not-a-subcommand')",
+        "0"
+      ],
+      "sha": "f968b1e4d35fb8142897b44090b3ccc80a651420",
+      "client_resp": 2,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() local t=redis.call('TIME');return {#t,type(t[1]),type(t[2]),tonumber(t[1])>0,tonumber(t[2])>=0 and tonumber(t[2])<1000000} end;return normalized(result())",
+        "0"
+      ],
+      "sha": "74bb71e3d1873d9b320c7c7026b0d82d54ad8a97",
+      "client_resp": 2,
+      "wire": "2a350d0a3a320d0a24360d0a737472696e670d0a24360d0a737472696e670d0a3a310d0a3a310d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','INFO','GET') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "d3b3fa17f49b8bc20059f40f2cfcec206d4a9cae",
+      "client_resp": 2,
+      "wire": "2a310d0a2a31300d0a24330d0a6765740d0a3a320d0a2a320d0a2b666173740d0a2b726561646f6e6c790d0a3a310d0a3a310d0a3a310d0a2a330d0a2b40666173740d0a2b40726561640d0a2b40737472696e670d0a2a300d0a2a310d0a2a330d0a2a320d0a2431320d0a626567696e5f7365617263680d0a2a320d0a2a320d0a24340d0a737065630d0a2a310d0a2a320d0a24350d0a696e6465780d0a3a310d0a2a320d0a24340d0a747970650d0a24350d0a696e6465780d0a2a320d0a24390d0a66696e645f6b6579730d0a2a320d0a2a320d0a24340d0a737065630d0a2a330d0a2a320d0a24370d0a6b6579737465700d0a3a310d0a2a320d0a24370d0a6c6173746b65790d0a3a300d0a2a320d0a24350d0a6c696d69740d0a3a300d0a2a320d0a24340d0a747970650d0a24350d0a72616e67650d0a2a320d0a24350d0a666c6167730d0a2a320d0a2b524f0d0a2b6163636573730d0a2a300d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','GETKEYS','SET','key','value') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "9cad381cad7d635556cd52cde29022a2894f2139",
+      "client_resp": 2,
+      "wire": "2a310d0a24330d0a6b65790d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','GETKEYSANDFLAGS','MGET','one','two') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "8719fd6767d233ad5241cf04f0cbaaeb68976b42",
+      "client_resp": 2,
+      "wire": "2a320d0a2a320d0a24330d0a6f6e650d0a2a320d0a2b524f0d0a2b6163636573730d0a2a320d0a24330d0a74776f0d0a2a320d0a2b524f0d0a2b6163636573730d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','DOCS','GET') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "7a9f90de8043f59e15715cc2d3dde189888923a9",
+      "client_resp": 2,
+      "wire": "2a310d0a2a320d0a24330d0a6765740d0a2a350d0a2a320d0a24390d0a617267756d656e74730d0a2a310d0a2a340d0a2a320d0a2431320d0a646973706c61795f746578740d0a24330d0a6b65790d0a2a320d0a2431340d0a6b65795f737065635f696e6465780d0a3a300d0a2a320d0a24340d0a6e616d650d0a24330d0a6b65790d0a2a320d0a24340d0a747970650d0a24330d0a6b65790d0a2a320d0a2431300d0a636f6d706c65786974790d0a24340d0a4f2831290d0a2a320d0a24350d0a67726f75700d0a24360d0a737472696e670d0a2a320d0a24350d0a73696e63650d0a24350d0a312e302e300d0a2a320d0a24370d0a73756d6d6172790d0a2433340d0a52657475726e732074686520737472696e672076616c7565206f662061206b65792e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','COUNT')>0 end;return normalized(result())",
+        "0"
+      ],
+      "sha": "19753ec1ebc6454b83e5379745ef24cff7496542",
+      "client_resp": 2,
+      "wire": "3a310d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','LIST','FILTERBY','PATTERN','g?t') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "5fd752bb32298d852bd3df483547604c820a8b47",
+      "client_resp": 2,
+      "wire": "2a310d0a24330d0a6765740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.pcall('COMMAND','not-a-subcommand') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "28aeafdd15a0aed32c08c5a446c03d4781ef01e5",
+      "client_resp": 2,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);local t=redis.call('TIME');return {#t,type(t[1]),type(t[2]),tonumber(t[1])>0,tonumber(t[2])>=0 and tonumber(t[2])<1000000}",
+        "0"
+      ],
+      "sha": "12019edee0a4a8710112683e24241f96ddc701ee",
+      "client_resp": 2,
+      "wire": "2a350d0a3a320d0a24360d0a737472696e670d0a24360d0a737472696e670d0a3a310d0a3a310d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('COMMAND','INFO','GET')",
+        "0"
+      ],
+      "sha": "d71761f080f3dafc8c3b3ddb38f67bd9328fa3fc",
+      "client_resp": 2,
+      "wire": "2a310d0a2a31300d0a24330d0a6765740d0a3a320d0a2a320d0a2b726561646f6e6c790d0a2b666173740d0a3a310d0a3a310d0a3a310d0a2a330d0a2b40726561640d0a2b40737472696e670d0a2b40666173740d0a2a300d0a2a310d0a2a360d0a24350d0a666c6167730d0a2a320d0a2b524f0d0a2b6163636573730d0a2431320d0a626567696e5f7365617263680d0a2a340d0a24340d0a747970650d0a24350d0a696e6465780d0a24340d0a737065630d0a2a320d0a24350d0a696e6465780d0a3a310d0a24390d0a66696e645f6b6579730d0a2a340d0a24340d0a747970650d0a24350d0a72616e67650d0a24340d0a737065630d0a2a360d0a24370d0a6c6173746b65790d0a3a300d0a24370d0a6b6579737465700d0a3a310d0a24350d0a6c696d69740d0a3a300d0a2a300d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('COMMAND','GETKEYS','SET','key','value')",
+        "0"
+      ],
+      "sha": "62fada6c14de0fdc5a978d8b3870e1277e3f1399",
+      "client_resp": 2,
+      "wire": "2a310d0a24330d0a6b65790d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('COMMAND','GETKEYSANDFLAGS','MGET','one','two')",
+        "0"
+      ],
+      "sha": "5e81fe00b766d2d705d7906f3d1853c4ee6ddf1a",
+      "client_resp": 2,
+      "wire": "2a320d0a2a320d0a24330d0a6f6e650d0a2a320d0a2b524f0d0a2b6163636573730d0a2a320d0a24330d0a74776f0d0a2a320d0a2b524f0d0a2b6163636573730d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('COMMAND','DOCS','GET')",
+        "0"
+      ],
+      "sha": "c4d2fd6eae92290237c63bca586012ba0b641fd6",
+      "client_resp": 2,
+      "wire": "2a320d0a24330d0a6765740d0a2a31300d0a24370d0a73756d6d6172790d0a2433340d0a52657475726e732074686520737472696e672076616c7565206f662061206b65792e0d0a24350d0a73696e63650d0a24350d0a312e302e300d0a24350d0a67726f75700d0a24360d0a737472696e670d0a2431300d0a636f6d706c65786974790d0a24340d0a4f2831290d0a24390d0a617267756d656e74730d0a2a310d0a2a380d0a24340d0a6e616d650d0a24330d0a6b65790d0a24340d0a747970650d0a24330d0a6b65790d0a2431320d0a646973706c61795f746578740d0a24330d0a6b65790d0a2431340d0a6b65795f737065635f696e6465780d0a3a300d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('COMMAND','COUNT')>0",
+        "0"
+      ],
+      "sha": "87704bb424145083996d860584b2f1fe79a6d197",
+      "client_resp": 2,
+      "wire": "3a310d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('COMMAND','LIST','FILTERBY','PATTERN','g?t')",
+        "0"
+      ],
+      "sha": "093fbbdd0a5f2b90f8e478c896f841790b2f4955",
+      "client_resp": 2,
+      "wire": "2a310d0a24330d0a6765740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.pcall('COMMAND','not-a-subcommand')",
+        "0"
+      ],
+      "sha": "f968b1e4d35fb8142897b44090b3ccc80a651420",
+      "client_resp": 2,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() local t=redis.call('TIME');return {#t,type(t[1]),type(t[2]),tonumber(t[1])>0,tonumber(t[2])>=0 and tonumber(t[2])<1000000} end;return normalized(result())",
+        "0"
+      ],
+      "sha": "74bb71e3d1873d9b320c7c7026b0d82d54ad8a97",
+      "client_resp": 2,
+      "wire": "2a350d0a3a320d0a24360d0a737472696e670d0a24360d0a737472696e670d0a3a310d0a3a310d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','INFO','GET') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "d3b3fa17f49b8bc20059f40f2cfcec206d4a9cae",
+      "client_resp": 2,
+      "wire": "2a310d0a2a31300d0a24330d0a6765740d0a3a320d0a2a320d0a2b666173740d0a2b726561646f6e6c790d0a3a310d0a3a310d0a3a310d0a2a330d0a2b40666173740d0a2b40726561640d0a2b40737472696e670d0a2a300d0a2a310d0a2a330d0a2a320d0a2431320d0a626567696e5f7365617263680d0a2a320d0a2a320d0a24340d0a737065630d0a2a310d0a2a320d0a24350d0a696e6465780d0a3a310d0a2a320d0a24340d0a747970650d0a24350d0a696e6465780d0a2a320d0a24390d0a66696e645f6b6579730d0a2a320d0a2a320d0a24340d0a737065630d0a2a330d0a2a320d0a24370d0a6b6579737465700d0a3a310d0a2a320d0a24370d0a6c6173746b65790d0a3a300d0a2a320d0a24350d0a6c696d69740d0a3a300d0a2a320d0a24340d0a747970650d0a24350d0a72616e67650d0a2a320d0a24350d0a666c6167730d0a2a320d0a2b524f0d0a2b6163636573730d0a2a300d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','GETKEYS','SET','key','value') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "9cad381cad7d635556cd52cde29022a2894f2139",
+      "client_resp": 2,
+      "wire": "2a310d0a24330d0a6b65790d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','GETKEYSANDFLAGS','MGET','one','two') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "8719fd6767d233ad5241cf04f0cbaaeb68976b42",
+      "client_resp": 2,
+      "wire": "2a320d0a2a320d0a24330d0a6f6e650d0a2a320d0a2b524f0d0a2b6163636573730d0a2a320d0a24330d0a74776f0d0a2a320d0a2b524f0d0a2b6163636573730d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','DOCS','GET') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "7a9f90de8043f59e15715cc2d3dde189888923a9",
+      "client_resp": 2,
+      "wire": "2a310d0a2a320d0a24330d0a6765740d0a2a350d0a2a320d0a24390d0a617267756d656e74730d0a2a310d0a2a340d0a2a320d0a2431320d0a646973706c61795f746578740d0a24330d0a6b65790d0a2a320d0a2431340d0a6b65795f737065635f696e6465780d0a3a300d0a2a320d0a24340d0a6e616d650d0a24330d0a6b65790d0a2a320d0a24340d0a747970650d0a24330d0a6b65790d0a2a320d0a2431300d0a636f6d706c65786974790d0a24340d0a4f2831290d0a2a320d0a24350d0a67726f75700d0a24360d0a737472696e670d0a2a320d0a24350d0a73696e63650d0a24350d0a312e302e300d0a2a320d0a24370d0a73756d6d6172790d0a2433340d0a52657475726e732074686520737472696e672076616c7565206f662061206b65792e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','COUNT')>0 end;return normalized(result())",
+        "0"
+      ],
+      "sha": "19753ec1ebc6454b83e5379745ef24cff7496542",
+      "client_resp": 2,
+      "wire": "3a310d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','LIST','FILTERBY','PATTERN','g?t') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "5fd752bb32298d852bd3df483547604c820a8b47",
+      "client_resp": 2,
+      "wire": "2a310d0a24330d0a6765740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.pcall('COMMAND','not-a-subcommand') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "28aeafdd15a0aed32c08c5a446c03d4781ef01e5",
+      "client_resp": 2,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return redis.call('GET')",
+        "0"
+      ],
+      "sha": "72273adc3c5955bf8543f1ad6ce893355b89617d",
+      "client_resp": 2,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d20736372697074207363726970743a20373232373361646333633539353562663835343366316164366365383933333535623839363137642c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nreturn redis.call('GET')",
+        "0"
+      ],
+      "sha": "4e7dd3df75d7e1a87c69fcc0097b29d9c866225b",
+      "client_resp": 2,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d20736372697074207363726970743a20346537646433646637356437653161383763363966636330303937623239643963383636323235622c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return redis.sha1hex()",
+        "0"
+      ],
+      "sha": "3c7ce947ae74a835cc575b6ee87fb27503cb7ba4",
+      "client_resp": 2,
+      "wire": "2d4552522077726f6e67206e756d626572206f6620617267756d656e7473207363726970743a20336337636539343761653734613833356363353735623665653837666232373530336362376261342c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nreturn redis.sha1hex()",
+        "0"
+      ],
+      "sha": "09052a5932abeb28f2248ad8c2beebcad25f99b9",
+      "client_resp": 2,
+      "wire": "2d4552522077726f6e67206e756d626572206f6620617267756d656e7473207363726970743a20303930353261353933326162656232386632323438616438633262656562636164323566393962392c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return redis.setresp(4)",
+        "0"
+      ],
+      "sha": "921c0a48021d97dfd5884aeea41875972c7804d9",
+      "client_resp": 2,
+      "wire": "2d45525220524553502076657273696f6e206d7573742062652032206f7220332e207363726970743a20393231633061343830323164393764666435383834616565613431383735393732633738303464392c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nreturn redis.setresp(4)",
+        "0"
+      ],
+      "sha": "04107b8b4655982fb6a725c270aac6e80fb6fa5a",
+      "client_resp": 2,
+      "wire": "2d45525220524553502076657273696f6e206d7573742062652032206f7220332e207363726970743a20303431303762386234363535393832666236613732356332373061616336653830666236666135612c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error('failure')",
+        "0"
+      ],
+      "sha": "e0f9ea48202b53921972726e2b3f566f42941b82",
+      "client_resp": 2,
+      "wire": "2d45525220757365725f7363726970743a313a206661696c757265207363726970743a20653066396561343832303262353339323139373237323665326233663536366634323934316238322c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror('failure')",
+        "0"
+      ],
+      "sha": "2e2a807ad9d663debdf413fffcd3982b687dd95b",
+      "client_resp": 2,
+      "wire": "2d45525220757365725f7363726970743a323a206661696c757265207363726970743a20326532613830376164396436363364656264663431336666666364333938326236383764643935622c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error('failure',0)",
+        "0"
+      ],
+      "sha": "ddce9e2021d8a9f1bb079b5eafb26f168eff5ca7",
+      "client_resp": 2,
+      "wire": "2d455252206661696c757265207363726970743a20646463653965323032316438613966316262303739623565616662323666313638656666356361372c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror('failure',0)",
+        "0"
+      ],
+      "sha": "8276f9e91711f7cdd8a2658f1e10c94bb1f9886e",
+      "client_resp": 2,
+      "wire": "2d455252206661696c757265207363726970743a20383237366639653931373131663763646438613236353866316531306339346262316639383836652c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "local x=1\nerror('failure')",
+        "0"
+      ],
+      "sha": "014edf523ac34b2bcaeaed041734e3e860129a8e",
+      "client_resp": 2,
+      "wire": "2d45525220757365725f7363726970743a323a206661696c757265207363726970743a20303134656466353233616333346232626361656165643034313733346533653836303132396138652c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nlocal x=1\nerror('failure')",
+        "0"
+      ],
+      "sha": "db31d0ec08d6015068738027a058066ae82a910c",
+      "client_resp": 2,
+      "wire": "2d45525220757365725f7363726970743a333a206661696c757265207363726970743a20646233316430656330386436303135303638373338303237613035383036366165383261393130632c206f6e2040757365725f7363726970743a332e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error(42)",
+        "0"
+      ],
+      "sha": "acc7142a53d840846449a0a8c6055f5a674809fd",
+      "client_resp": 2,
+      "wire": "2d45525220757365725f7363726970743a313a203432207363726970743a20616363373134326135336438343038343634343961306138633630353566356136373438303966642c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror(42)",
+        "0"
+      ],
+      "sha": "84c3b89d456ce26d41d5ed6ee1a7aefc59d4f260",
+      "client_resp": 2,
+      "wire": "2d45525220757365725f7363726970743a323a203432207363726970743a20383463336238396434353663653236643431643565643665653161376165666335396434663236302c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error(nil)",
+        "0"
+      ],
+      "sha": "c402aa49952c86c38f35fb311d54977d08f3bf01",
+      "client_resp": 2,
+      "wire": "2d455252206e696c207363726970743a20633430326161343939353263383663333866333566623331316435343937376430386633626630312c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror(nil)",
+        "0"
+      ],
+      "sha": "c44007b1711f5a8fa479af68516ba03eeb80df5c",
+      "client_resp": 2,
+      "wire": "2d455252206e696c207363726970743a20633434303037623137313166356138666134373961663638353136626130336565623830646635632c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error(false)",
+        "0"
+      ],
+      "sha": "cd88597c169df81a965d638cda3ccb1b59ac56c2",
+      "client_resp": 2,
+      "wire": "2d4552522066616c7365207363726970743a20636438383539376331363964663831613936356436333863646133636362316235396163353663322c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror(false)",
+        "0"
+      ],
+      "sha": "fe59d74b24f4f9af21eeeb1a146486ce62d704ce",
+      "client_resp": 2,
+      "wire": "2d4552522066616c7365207363726970743a20666535396437346232346634663961663231656565623161313436343836636536326437303463652c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error({})",
+        "0"
+      ],
+      "sha": "367bf7fe449ba40e54d99d9086aa3c2164008136",
+      "client_resp": 2,
+      "wire": "2d45525220756e6b6e6f776e206572726f72207363726970743a20333637626637666534343962613430653534643939643930383661613363323136343030383133362c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror({})",
+        "0"
+      ],
+      "sha": "dbc756755cf8b51bd79c4b8fb070cb1dea231450",
+      "client_resp": 2,
+      "wire": "2d45525220756e6b6e6f776e206572726f72207363726970743a20646263373536373535636638623531626437396334623866623037306362316465613233313435302c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error({err='WRONGTYPE custom'})",
+        "0"
+      ],
+      "sha": "7bddcc2ba0c4403283aea035288fc1ad43740ec9",
+      "client_resp": 2,
+      "wire": "2d57524f4e475459504520637573746f6d207363726970743a20376264646363326261306334343033323833616561303335323838666331616434333734306563392c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror({err='WRONGTYPE custom'})",
+        "0"
+      ],
+      "sha": "67db4b270b961f55aa141f417cfabfd2a71253e9",
+      "client_resp": 2,
+      "wire": "2d57524f4e475459504520637573746f6d207363726970743a20363764623462323730623936316635356161313431663431376366616266643261373132353365392c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error({err=42})",
+        "0"
+      ],
+      "sha": "f98692516e355ccbc8de2b8d03d02ade8d53cba4",
+      "client_resp": 2,
+      "wire": "2d3432207363726970743a20663938363932353136653335356363626338646532623864303364303261646538643533636261342c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror({err=42})",
+        "0"
+      ],
+      "sha": "37300055e5835fff13e45886218c608577e1bef6",
+      "client_resp": 2,
+      "wire": "2d3432207363726970743a20333733303030353565353833356666663133653435383836323138633630383537376531626566362c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error({err=false})",
+        "0"
+      ],
+      "sha": "c071e23dbed73358366c6e0fd541bcdaa318afed",
+      "client_resp": 2,
+      "wire": "2d45525220756e6b6e6f776e206572726f72207363726970743a20633037316532336462656437333335383336366336653066643534316263646161333138616665642c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror({err=false})",
+        "0"
+      ],
+      "sha": "209caff55ed1d1badcc5ef0a3761237f4fd1200a",
+      "client_resp": 2,
+      "wire": "2d45525220756e6b6e6f776e206572726f72207363726970743a20323039636166663535656431643162616463633565663061333736313233376634666431323030612c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error({err='ERR a\\r\\nb\\000ignored'})",
+        "0"
+      ],
+      "sha": "0758c71795f7977b770345d7b70df711d672015b",
+      "client_resp": 2,
+      "wire": "2d4552522061202062207363726970743a20303735386337313739356637393737623737303334356437623730646637313164363732303135622c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror({err='ERR a\\r\\nb\\000ignored'})",
+        "0"
+      ],
+      "sha": "36a5724864d52e1aac4d89b53d6cdade0adee377",
+      "client_resp": 2,
+      "wire": "2d4552522061202062207363726970743a20333661353732343836346435326531616163346438396235336436636461646530616465653337372c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "local function f() error('nested') end; f()",
+        "0"
+      ],
+      "sha": "15384ac89133767a14d129fa6493eeca069eab7d",
+      "client_resp": 2,
+      "wire": "2d45525220757365725f7363726970743a313a206e6573746564207363726970743a20313533383461633839313333373637613134643132396661363439336565636130363965616237642c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nlocal function f() error('nested') end; f()",
+        "0"
+      ],
+      "sha": "57367a72704e7a683b49afd248f5958933de6975",
+      "client_resp": 2,
+      "wire": "2d45525220757365725f7363726970743a323a206e6573746564207363726970743a20353733363761373237303465376136383362343961666432343866353935383933336465363937352c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "local function f() error('nested') end; return f()",
+        "0"
+      ],
+      "sha": "9fbd389ef08732cc91612d84ce8c47a8b2ce884b",
+      "client_resp": 2,
+      "wire": "2d45525220757365725f7363726970743a313a206e6573746564207363726970743a20396662643338396566303837333263633931363132643834636538633437613862326365383834622c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nlocal function f() error('nested') end; return f()",
+        "0"
+      ],
+      "sha": "192933e20c786aeb8002c09308a273c10e6d9737",
+      "client_resp": 2,
+      "wire": "2d45525220757365725f7363726970743a323a206e6573746564207363726970743a20313932393333653230633738366165623830303263303933303861323733633130653664393733372c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "loadstring(\"error('inner')\",'@pgcache_fake')()",
+        "0"
+      ],
+      "sha": "f92fa2c5ed76bf8a641273b3eb7d3f693f4ccd8c",
+      "client_resp": 2,
+      "wire": "2d45525220706763616368655f66616b653a313a20696e6e6572207363726970743a20663932666132633565643736626638613634313237336233656237643366363933663463636438632c206f6e2040706763616368655f66616b653a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nloadstring(\"error('inner')\",'@pgcache_fake')()",
+        "0"
+      ],
+      "sha": "dcfd2d8fd81d3217435d46ddcb9848669677ff5b",
+      "client_resp": 2,
+      "wire": "2d45525220706763616368655f66616b653a313a20696e6e6572207363726970743a20646366643264386664383164333231373433356434366464636239383438363639363737666635622c206f6e2040706763616368655f66616b653a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "loadstring(\"error('inner')\",'@global_guard')()",
+        "0"
+      ],
+      "sha": "7e6b0045942b00322c7e01c0663bcfae75d1c6b3",
+      "client_resp": 2,
+      "wire": "2d45525220676c6f62616c5f67756172643a313a20696e6e6572207363726970743a20376536623030343539343262303033323263376530316330363633626366616537356431633662332c206f6e2040676c6f62616c5f67756172643a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nloadstring(\"error('inner')\",'@global_guard')()",
+        "0"
+      ],
+      "sha": "98df0669cef17f468136cb627767e8ede348ad48",
+      "client_resp": 2,
+      "wire": "2d45525220676c6f62616c5f67756172643a313a20696e6e6572207363726970743a20393864663036363963656631376634363831333663623632373736376538656465333438616434382c206f6e2040676c6f62616c5f67756172643a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return missing_global",
+        "0"
+      ],
+      "sha": "e7fe388cfcff61296c2f43bd9e4f469752452b8e",
+      "client_resp": 2,
+      "wire": "2d45525220757365725f7363726970743a313a2053637269707420617474656d7074656420746f20616363657373206e6f6e6578697374656e7420676c6f62616c207661726961626c6520276d697373696e675f676c6f62616c27207363726970743a20653766653338386366636666363132393663326634336264396534663436393735323435326238652c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nreturn missing_global",
+        "0"
+      ],
+      "sha": "bbcb6e41417682430bad42f9b5d939a3142f848a",
+      "client_resp": 2,
+      "wire": "2d45525220757365725f7363726970743a323a2053637269707420617474656d7074656420746f20616363657373206e6f6e6578697374656e7420676c6f62616c207661726961626c6520276d697373696e675f676c6f62616c27207363726970743a20626263623665343134313736383234333062616434326639623564393339613331343266383438612c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return nil + 1",
+        "0"
+      ],
+      "sha": "d13bc48d895ba57f297c4db70c1d256548a54e2d",
+      "client_resp": 2,
+      "wire": "2d45525220757365725f7363726970743a313a20617474656d707420746f20706572666f726d2061726974686d65746963206f6e2061206e696c2076616c7565207363726970743a20643133626334386438393562613537663239376334646237306331643235363534386135346532642c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nreturn nil + 1",
+        "0"
+      ],
+      "sha": "fd324fde7d528cdfac681e1487525268f4b08efc",
+      "client_resp": 2,
+      "wire": "2d45525220757365725f7363726970743a323a20617474656d707420746f20706572666f726d2061726974686d65746963206f6e2061206e696c2076616c7565207363726970743a20666433323466646537643532386364666163363831653134383735323532363866346230386566632c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.call('GET')",
+        "0"
+      ],
+      "sha": "7b9e965c0c88e6d0073a6ab96bfa2cf7e2fb23c6",
+      "client_resp": 2,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d20736372697074207363726970743a20376239653936356330633838653664303037336136616239366266613263663765326662323363362c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nredis.call('GET')",
+        "0"
+      ],
+      "sha": "a96da9046bf534fd66e645ecd5e70d0846508303",
+      "client_resp": 2,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d20736372697074207363726970743a20613936646139303436626635333466643636653634356563643565373064303834363530383330332c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.call('SET','key','value');redis.call('LPUSH','key','x')",
+        "0"
+      ],
+      "sha": "b15529c3f66a69e89995ddb5f57b84640ef09376",
+      "client_resp": 2,
+      "wire": "2d57524f4e4754595045204f7065726174696f6e20616761696e73742061206b657920686f6c64696e67207468652077726f6e67206b696e64206f662076616c7565207363726970743a20623135353239633366363661363965383939393564646235663537623834363430656630393337362c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nredis.call('SET','key','value');redis.call('LPUSH','key','x')",
+        "0"
+      ],
+      "sha": "9133ff061fe0b2852e599d880e3112d8ab08a187",
+      "client_resp": 2,
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e207363726970743a20393133336666303631666530623238353265353939643838306533313132643861623038613138372c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.call('SET','key',{})",
+        "0"
+      ],
+      "sha": "1f798abb34758627bcdeedc876b3ad81acdd14cd",
+      "client_resp": 2,
+      "wire": "2d455252204c7561207265646973206c696220636f6d6d616e6420617267756d656e7473206d75737420626520737472696e6773206f7220696e746567657273207363726970743a20316637393861626233343735383632376263646565646338373662336164383161636464313463642c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nredis.call('SET','key',{})",
+        "0"
+      ],
+      "sha": "605a54a6abbdc89886c7d36547fc20f6746e9e6b",
+      "client_resp": 2,
+      "wire": "2d455252204c7561207265646973206c696220636f6d6d616e6420617267756d656e7473206d75737420626520737472696e6773206f7220696e746567657273207363726970743a20363035613534613661626264633839383836633764333635343766633230663637343665396536622c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.sha1hex()",
+        "0"
+      ],
+      "sha": "4562974a60de7645c6623504fc106fb195871b35",
+      "client_resp": 2,
+      "wire": "2d4552522077726f6e67206e756d626572206f6620617267756d656e7473207363726970743a20343536323937346136306465373634356336363233353034666331303666623139353837316233352c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nredis.sha1hex()",
+        "0"
+      ],
+      "sha": "284de54ee5f6103275be198363559fb016e1aab6",
+      "client_resp": 2,
+      "wire": "2d4552522077726f6e67206e756d626572206f6620617267756d656e7473207363726970743a20323834646535346565356636313033323735626531393833363335353966623031366531616162362c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(4)",
+        "0"
+      ],
+      "sha": "68e72e4d8a428b9f599dce492315f2455a425a82",
+      "client_resp": 2,
+      "wire": "2d45525220524553502076657273696f6e206d7573742062652032206f7220332e207363726970743a20363865373265346438613432386239663539396463653439323331356632343535613432356138322c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nredis.setresp(4)",
+        "0"
+      ],
+      "sha": "aaddf66bb277286daf235bb8eb62f91c38f1682d",
+      "client_resp": 2,
+      "wire": "2d45525220524553502076657273696f6e206d7573742062652032206f7220332e207363726970743a20616164646636366262323737323836646166323335626238656236326639316333386631363832642c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error(redis.status_reply('OK'))",
+        "0"
+      ],
+      "sha": "8de623dfe6f91de59ef9a165de1a4d9f075989db",
+      "client_resp": 2,
+      "wire": "2d45525220756e6b6e6f776e206572726f72207363726970743a20386465363233646665366639316465353965663961313635646531613464396630373539383964622c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror(redis.status_reply('OK'))",
+        "0"
+      ],
+      "sha": "20f4ea62482ea8a0a1dfef4401de28f303f99578",
+      "client_resp": 2,
+      "wire": "2d45525220756e6b6e6f776e206572726f72207363726970743a20323066346561363234383265613861306131646665663434303164653238663330336639393537382c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error(setmetatable({err='ERR custom'},{__newindex=function(t,k,v) rawset(t,k,v) end}))",
+        "0"
+      ],
+      "sha": "6f35fd0492f13c91952b37575bc0d5d984a97c53",
+      "client_resp": 2,
+      "wire": "2d45525220637573746f6d207363726970743a20366633356664303439326631336339313935326233373537356263306435643938346139376335332c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror(setmetatable({err='ERR custom'},{__newindex=function(t,k,v) rawset(t,k,v) end}))",
+        "0"
+      ],
+      "sha": "e49e8f4d11941426e1dab5a083091855db71171b",
+      "client_resp": 2,
+      "wire": "2d45525220637573746f6d207363726970743a20653439653866346431313934313432366531646162356130383330393138353564623731313731622c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error(math)",
+        "0"
+      ],
+      "sha": "8a1c28a60abdf2a5d577146a5297b53448350ee8",
+      "client_resp": 2,
+      "wire": "2d455252206572725f68616e646c65725f6465663a31303a20417474656d707420746f206d6f64696679206120726561646f6e6c79207461626c65207363726970743a20386131633238613630616264663261356435373731343661353239376235333434383335306565382c206f6e20406572725f68616e646c65725f6465663a31302e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror(math)",
+        "0"
+      ],
+      "sha": "6a4acdf655fa6c407189c7d56aa5f12287531b1b",
+      "client_resp": 2,
+      "wire": "2d455252206572725f68616e646c65725f6465663a31303a20417474656d707420746f206d6f64696679206120726561646f6e6c79207461626c65207363726970743a20366134616364663635356661366334303731383963376435366161356631323238373533316231622c206f6e20406572725f68616e646c65725f6465663a31302e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return {KEYS,ARGV}",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "667538fc7bc1737be485fe688c8f39e7ddc79782",
+      "client_resp": 3,
+      "wire": "2a320d0a2a310d0a24330d0a6b65790d0a2a310d0a24330d0a6172670d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "af0c2198de362cc55cf73d22a928eeea40a25ed9",
+      "client_resp": 3,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "fff92921f0255371e62fd5d642de6ff207d8977e",
+      "client_resp": 3,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=allow-oom\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "fd3ef28f2e62b65d3db096f894c069075c506c19",
+      "client_resp": 3,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=allow-stale,no-writes\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "db008b48d1d7911ab62b3cf5a15a88272662c692",
+      "client_resp": 3,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-cluster\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "1bb90c520ab53ee08d7ed2d86a496507283e8aab",
+      "client_resp": 3,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nreturn redis.pcall(\"SET\",\"k\",\"v\")",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "b860eff0f85e810f78b14970acd0604d772fbfbf",
+      "client_resp": 3,
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return {KEYS,ARGV}",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "667538fc7bc1737be485fe688c8f39e7ddc79782",
+      "client_resp": 3,
+      "wire": "2a320d0a2a310d0a24330d0a6b65790d0a2a310d0a24330d0a6172670d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "#!lua\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "af0c2198de362cc55cf73d22a928eeea40a25ed9",
+      "client_resp": 3,
+      "wire": "2d4552522043616e206e6f742065786563757465206120736372697074207769746820777269746520666c6167207573696e67202a5f726f20636f6d6d616e642e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "#!lua flags=no-writes\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "fff92921f0255371e62fd5d642de6ff207d8977e",
+      "client_resp": 3,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "#!lua flags=allow-oom\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "fd3ef28f2e62b65d3db096f894c069075c506c19",
+      "client_resp": 3,
+      "wire": "2d4552522043616e206e6f742065786563757465206120736372697074207769746820777269746520666c6167207573696e67202a5f726f20636f6d6d616e642e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "#!lua flags=allow-stale,no-writes\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "db008b48d1d7911ab62b3cf5a15a88272662c692",
+      "client_resp": 3,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "#!lua flags=no-cluster\nreturn 42",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "1bb90c520ab53ee08d7ed2d86a496507283e8aab",
+      "client_resp": 3,
+      "wire": "2d4552522043616e206e6f742065786563757465206120736372697074207769746820777269746520666c6167207573696e67202a5f726f20636f6d6d616e642e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "#!lua flags=no-writes\nreturn redis.pcall(\"SET\",\"k\",\"v\")",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "b860eff0f85e810f78b14970acd0604d772fbfbf",
+      "client_resp": 3,
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "return 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA",
+        "1FA00E76656CC152AD327C13FE365858FD7BE306",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "return {KEYS,ARGV}"
+        ]
+      ],
+      "command": [
+        "EVALSHA",
+        "667538FC7BC1737BE485FE688C8F39E7DDC79782",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "667538fc7bc1737be485fe688c8f39e7ddc79782",
+      "client_resp": 3,
+      "wire": "2a320d0a2a310d0a24330d0a6b65790d0a2a310d0a24330d0a6172670d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA",
+        "AF0C2198DE362CC55CF73D22A928EEEA40A25ED9",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "af0c2198de362cc55cf73d22a928eeea40a25ed9",
+      "client_resp": 3,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=no-writes\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA",
+        "FFF92921F0255371E62FD5D642DE6FF207D8977E",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "fff92921f0255371e62fd5d642de6ff207d8977e",
+      "client_resp": 3,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=allow-oom\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA",
+        "FD3EF28F2E62B65D3DB096F894C069075C506C19",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "fd3ef28f2e62b65d3db096f894c069075c506c19",
+      "client_resp": 3,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=allow-stale,no-writes\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA",
+        "DB008B48D1D7911AB62B3CF5A15A88272662C692",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "db008b48d1d7911ab62b3cf5a15a88272662c692",
+      "client_resp": 3,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=no-cluster\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA",
+        "1BB90C520AB53EE08D7ED2D86A496507283E8AAB",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "1bb90c520ab53ee08d7ed2d86a496507283e8aab",
+      "client_resp": 3,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=no-writes\nreturn redis.pcall(\"SET\",\"k\",\"v\")"
+        ]
+      ],
+      "command": [
+        "EVALSHA",
+        "B860EFF0F85E810F78B14970ACD0604D772FBFBF",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "b860eff0f85e810f78b14970acd0604d772fbfbf",
+      "client_resp": 3,
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "return 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA_RO",
+        "1FA00E76656CC152AD327C13FE365858FD7BE306",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "return {KEYS,ARGV}"
+        ]
+      ],
+      "command": [
+        "EVALSHA_RO",
+        "667538FC7BC1737BE485FE688C8F39E7DDC79782",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "667538fc7bc1737be485fe688c8f39e7ddc79782",
+      "client_resp": 3,
+      "wire": "2a320d0a2a310d0a24330d0a6b65790d0a2a310d0a24330d0a6172670d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA_RO",
+        "AF0C2198DE362CC55CF73D22A928EEEA40A25ED9",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "af0c2198de362cc55cf73d22a928eeea40a25ed9",
+      "client_resp": 3,
+      "wire": "2d4552522043616e206e6f742065786563757465206120736372697074207769746820777269746520666c6167207573696e67202a5f726f20636f6d6d616e642e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=no-writes\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA_RO",
+        "FFF92921F0255371E62FD5D642DE6FF207D8977E",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "fff92921f0255371e62fd5d642de6ff207d8977e",
+      "client_resp": 3,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=allow-oom\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA_RO",
+        "FD3EF28F2E62B65D3DB096F894C069075C506C19",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "fd3ef28f2e62b65d3db096f894c069075c506c19",
+      "client_resp": 3,
+      "wire": "2d4552522043616e206e6f742065786563757465206120736372697074207769746820777269746520666c6167207573696e67202a5f726f20636f6d6d616e642e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=allow-stale,no-writes\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA_RO",
+        "DB008B48D1D7911AB62B3CF5A15A88272662C692",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "db008b48d1d7911ab62b3cf5a15a88272662c692",
+      "client_resp": 3,
+      "wire": "3a34320d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=no-cluster\nreturn 42"
+        ]
+      ],
+      "command": [
+        "EVALSHA_RO",
+        "1BB90C520AB53EE08D7ED2D86A496507283E8AAB",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "1bb90c520ab53ee08d7ed2d86a496507283e8aab",
+      "client_resp": 3,
+      "wire": "2d4552522043616e206e6f742065786563757465206120736372697074207769746820777269746520666c6167207573696e67202a5f726f20636f6d6d616e642e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [
+        [
+          "SCRIPT",
+          "LOAD",
+          "#!lua flags=no-writes\nreturn redis.pcall(\"SET\",\"k\",\"v\")"
+        ]
+      ],
+      "command": [
+        "EVALSHA_RO",
+        "B860EFF0F85E810F78B14970ACD0604D772FBFBF",
+        "1",
+        "key",
+        "arg"
+      ],
+      "sha": "b860eff0f85e810f78b14970acd0604d772fbfbf",
+      "client_resp": 3,
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        ""
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        "-1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d455252204e756d626572206f66206b6579732063616e2774206265206e656761746976650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        "+1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        "01"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        "-0"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        " 0"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        "0 "
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        "1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d455252204e756d626572206f66206b6579732063616e27742062652067726561746572207468616e206e756d626572206f6620617267730d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        "9223372036854775808"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42",
+        "0\u0000"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return 42"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 3,
+      "wire": "2d4552522077726f6e67206e756d626572206f6620617267756d656e747320666f7220276576616c2720636f6d6d616e640d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        ""
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        "-1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d455252204e756d626572206f66206b6579732063616e2774206265206e656761746976650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        "+1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        "01"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        "-0"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        " 0"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        "0 "
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        "1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d455252204e756d626572206f66206b6579732063616e27742062652067726561746572207468616e206e756d626572206f6620617267730d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        "9223372036854775808"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42",
+        "0\u0000"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "return 42"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 3,
+      "wire": "2d4552522077726f6e67206e756d626572206f6620617267756d656e747320666f7220276576616c5f726f2720636f6d6d616e640d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        ""
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "-1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d455252204e756d626572206f66206b6579732063616e2774206265206e656761746976650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "+1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "01"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "-0"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        " 0"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "0 "
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d455252204e756d626572206f66206b6579732063616e27742062652067726561746572207468616e206e756d626572206f6620617267730d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "9223372036854775808"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "0\u0000"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "return 42"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 3,
+      "wire": "2d4552522077726f6e67206e756d626572206f6620617267756d656e747320666f7220276576616c7368612720636f6d6d616e640d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        ""
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "-1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d455252204e756d626572206f66206b6579732063616e2774206265206e656761746976650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "+1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "01"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "-0"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        " 0"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "0 "
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "1"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d455252204e756d626572206f66206b6579732063616e27742062652067726561746572207468616e206e756d626572206f6620617267730d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "9223372036854775808"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "1fa00e76656cc152ad327c13fe365858fd7be306",
+        "0\u0000"
+      ],
+      "sha": "1fa00e76656cc152ad327c13fe365858fd7be306",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA_RO",
+        "return 42"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 3,
+      "wire": "2d4552522077726f6e67206e756d626572206f6620617267756d656e747320666f7220276576616c7368615f726f2720636f6d6d616e640d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "",
+        "0"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 3,
+      "wire": "2d4e4f534352495054204e6f206d61746368696e67207363726970742e20506c6561736520757365204556414c2e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "",
+        "bad"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 3,
+      "wire": "2d4e4f534352495054204e6f206d61746368696e67207363726970742e20506c6561736520757365204556414c2e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "0"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 3,
+      "wire": "2d4e4f534352495054204e6f206d61746368696e67207363726970742e20506c6561736520757365204556414c2e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bad"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 3,
+      "wire": "2d4e4f534352495054204e6f206d61746368696e67207363726970742e20506c6561736520757365204556414c2e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "0"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 3,
+      "wire": "2d4e4f534352495054204e6f206d61746368696e67207363726970742e20506c6561736520757365204556414c2e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bad"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 3,
+      "wire": "2d4e4f534352495054204e6f206d61746368696e67207363726970742e20506c6561736520757365204556414c2e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "gggggggggggggggggggggggggggggggggggggggg",
+        "0"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 3,
+      "wire": "2d4e4f534352495054204e6f206d61746368696e67207363726970742e20506c6561736520757365204556414c2e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "gggggggggggggggggggggggggggggggggggggggg",
+        "bad"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u0000",
+        "0"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 3,
+      "wire": "2d4e4f534352495054204e6f206d61746368696e67207363726970742e20506c6561736520757365204556414c2e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVALSHA",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u0000",
+        "bad"
+      ],
+      "sha": "0000000000000000000000000000000000000000",
+      "client_resp": 3,
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e67650d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes",
+        "0"
+      ],
+      "sha": "a503438e7b7c4dcbb51fecea5162de4fb2510516",
+      "client_resp": 3,
+      "wire": "2d45525220496e76616c6964207363726970742073686562616e670d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!python\nreturn 1",
+        "0"
+      ],
+      "sha": "e17a6be2a4f42980a530755eaefeece7db6d4e72",
+      "client_resp": 3,
+      "wire": "2d45525220556e657870656374656420656e67696e6520696e207363726970742073686562616e673a202321707974686f6e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=unknown\nreturn 1",
+        "0"
+      ],
+      "sha": "e180fd93eb9d6ba6c8fa33942b8e8ce6d0f78d89",
+      "client_resp": 3,
+      "wire": "2d45525220556e657870656374656420666c616720696e207363726970742073686562616e673a20756e6b6e6f776e0d0a",
+      "exists": "2a310d0a3a300d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(2);local t=redis.call('TIME');return {#t,type(t[1]),type(t[2]),tonumber(t[1])>0,tonumber(t[2])>=0 and tonumber(t[2])<1000000}",
+        "0"
+      ],
+      "sha": "12019edee0a4a8710112683e24241f96ddc701ee",
+      "client_resp": 3,
+      "wire": "2a350d0a3a320d0a24360d0a737472696e670d0a24360d0a737472696e670d0a3a310d0a3a310d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(2);return redis.call('COMMAND','INFO','GET')",
+        "0"
+      ],
+      "sha": "d71761f080f3dafc8c3b3ddb38f67bd9328fa3fc",
+      "client_resp": 3,
+      "wire": "2a310d0a2a31300d0a24330d0a6765740d0a3a320d0a2a320d0a2b726561646f6e6c790d0a2b666173740d0a3a310d0a3a310d0a3a310d0a2a330d0a2b40726561640d0a2b40737472696e670d0a2b40666173740d0a2a300d0a2a310d0a2a360d0a24350d0a666c6167730d0a2a320d0a2b524f0d0a2b6163636573730d0a2431320d0a626567696e5f7365617263680d0a2a340d0a24340d0a747970650d0a24350d0a696e6465780d0a24340d0a737065630d0a2a320d0a24350d0a696e6465780d0a3a310d0a24390d0a66696e645f6b6579730d0a2a340d0a24340d0a747970650d0a24350d0a72616e67650d0a24340d0a737065630d0a2a360d0a24370d0a6c6173746b65790d0a3a300d0a24370d0a6b6579737465700d0a3a310d0a24350d0a6c696d69740d0a3a300d0a2a300d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(2);return redis.call('COMMAND','GETKEYS','SET','key','value')",
+        "0"
+      ],
+      "sha": "62fada6c14de0fdc5a978d8b3870e1277e3f1399",
+      "client_resp": 3,
+      "wire": "2a310d0a24330d0a6b65790d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(2);return redis.call('COMMAND','GETKEYSANDFLAGS','MGET','one','two')",
+        "0"
+      ],
+      "sha": "5e81fe00b766d2d705d7906f3d1853c4ee6ddf1a",
+      "client_resp": 3,
+      "wire": "2a320d0a2a320d0a24330d0a6f6e650d0a2a320d0a2b524f0d0a2b6163636573730d0a2a320d0a24330d0a74776f0d0a2a320d0a2b524f0d0a2b6163636573730d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(2);return redis.call('COMMAND','DOCS','GET')",
+        "0"
+      ],
+      "sha": "c4d2fd6eae92290237c63bca586012ba0b641fd6",
+      "client_resp": 3,
+      "wire": "2a320d0a24330d0a6765740d0a2a31300d0a24370d0a73756d6d6172790d0a2433340d0a52657475726e732074686520737472696e672076616c7565206f662061206b65792e0d0a24350d0a73696e63650d0a24350d0a312e302e300d0a24350d0a67726f75700d0a24360d0a737472696e670d0a2431300d0a636f6d706c65786974790d0a24340d0a4f2831290d0a24390d0a617267756d656e74730d0a2a310d0a2a380d0a24340d0a6e616d650d0a24330d0a6b65790d0a24340d0a747970650d0a24330d0a6b65790d0a2431320d0a646973706c61795f746578740d0a24330d0a6b65790d0a2431340d0a6b65795f737065635f696e6465780d0a3a300d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(2);return redis.call('COMMAND','COUNT')>0",
+        "0"
+      ],
+      "sha": "87704bb424145083996d860584b2f1fe79a6d197",
+      "client_resp": 3,
+      "wire": "3a310d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(2);return redis.call('COMMAND','LIST','FILTERBY','PATTERN','g?t')",
+        "0"
+      ],
+      "sha": "093fbbdd0a5f2b90f8e478c896f841790b2f4955",
+      "client_resp": 3,
+      "wire": "2a310d0a24330d0a6765740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(2);return redis.pcall('COMMAND','not-a-subcommand')",
+        "0"
+      ],
+      "sha": "f968b1e4d35fb8142897b44090b3ccc80a651420",
+      "client_resp": 3,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);local t=redis.call('TIME');return {#t,type(t[1]),type(t[2]),tonumber(t[1])>0,tonumber(t[2])>=0 and tonumber(t[2])<1000000}",
+        "0"
+      ],
+      "sha": "283892008586ec82af00df6e34112a02c8309b52",
+      "clients": [
+        3
+      ],
+      "client_resp": 3,
+      "wire": "2a350d0a3a320d0a24360d0a737472696e670d0a24360d0a737472696e670d0a23740d0a23740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() local t=redis.call('TIME');return {#t,type(t[1]),type(t[2]),tonumber(t[1])>0,tonumber(t[2])>=0 and tonumber(t[2])<1000000} end;return normalized(result())",
+        "0"
+      ],
+      "sha": "74bb71e3d1873d9b320c7c7026b0d82d54ad8a97",
+      "client_resp": 3,
+      "wire": "2a350d0a3a320d0a24360d0a737472696e670d0a24360d0a737472696e670d0a23740d0a23740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);return redis.call('COMMAND','INFO','GET')",
+        "0"
+      ],
+      "sha": "1cf041d69ebbaee8388e8f7293d96f9ba13bae71",
+      "clients": [
+        3
+      ],
+      "client_resp": 3,
+      "wire": "2a310d0a2a31300d0a24330d0a6765740d0a3a320d0a7e320d0a2b726561646f6e6c790d0a2b666173740d0a3a310d0a3a310d0a3a310d0a7e330d0a2b40737472696e670d0a2b40726561640d0a2b40666173740d0a7e300d0a7e310d0a25330d0a24350d0a666c6167730d0a7e320d0a2b524f0d0a2b6163636573730d0a24390d0a66696e645f6b6579730d0a25320d0a24340d0a737065630d0a25330d0a24370d0a6b6579737465700d0a3a310d0a24350d0a6c696d69740d0a3a300d0a24370d0a6c6173746b65790d0a3a300d0a24340d0a747970650d0a24350d0a72616e67650d0a2431320d0a626567696e5f7365617263680d0a25320d0a24340d0a737065630d0a25310d0a24350d0a696e6465780d0a3a310d0a24340d0a747970650d0a24350d0a696e6465780d0a7e300d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','INFO','GET') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "d3b3fa17f49b8bc20059f40f2cfcec206d4a9cae",
+      "client_resp": 3,
+      "wire": "2a310d0a2a31300d0a24330d0a6765740d0a3a320d0a2a320d0a2b666173740d0a2b726561646f6e6c790d0a3a310d0a3a310d0a3a310d0a2a330d0a2b40666173740d0a2b40726561640d0a2b40737472696e670d0a2a300d0a2a310d0a2a330d0a2a320d0a2431320d0a626567696e5f7365617263680d0a2a320d0a2a320d0a24340d0a737065630d0a2a310d0a2a320d0a24350d0a696e6465780d0a3a310d0a2a320d0a24340d0a747970650d0a24350d0a696e6465780d0a2a320d0a24390d0a66696e645f6b6579730d0a2a320d0a2a320d0a24340d0a737065630d0a2a330d0a2a320d0a24370d0a6b6579737465700d0a3a310d0a2a320d0a24370d0a6c6173746b65790d0a3a300d0a2a320d0a24350d0a6c696d69740d0a3a300d0a2a320d0a24340d0a747970650d0a24350d0a72616e67650d0a2a320d0a24350d0a666c6167730d0a2a320d0a2b524f0d0a2b6163636573730d0a2a300d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);return redis.call('COMMAND','GETKEYS','SET','key','value')",
+        "0"
+      ],
+      "sha": "c6f3b555f2b4cfcd46eddc7f03b5b4eee0f31ee2",
+      "clients": [
+        3
+      ],
+      "client_resp": 3,
+      "wire": "2a310d0a24330d0a6b65790d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','GETKEYS','SET','key','value') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "9cad381cad7d635556cd52cde29022a2894f2139",
+      "client_resp": 3,
+      "wire": "2a310d0a24330d0a6b65790d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);return redis.call('COMMAND','GETKEYSANDFLAGS','MGET','one','two')",
+        "0"
+      ],
+      "sha": "b423e511339f829c32c8c667a3e9a651489d4aeb",
+      "clients": [
+        3
+      ],
+      "client_resp": 3,
+      "wire": "2a320d0a2a320d0a24330d0a6f6e650d0a7e320d0a2b524f0d0a2b6163636573730d0a2a320d0a24330d0a74776f0d0a7e320d0a2b524f0d0a2b6163636573730d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','GETKEYSANDFLAGS','MGET','one','two') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "8719fd6767d233ad5241cf04f0cbaaeb68976b42",
+      "client_resp": 3,
+      "wire": "2a320d0a2a320d0a24330d0a6f6e650d0a2a320d0a2b524f0d0a2b6163636573730d0a2a320d0a24330d0a74776f0d0a2a320d0a2b524f0d0a2b6163636573730d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);return redis.call('COMMAND','DOCS','GET')",
+        "0"
+      ],
+      "sha": "eec6ebe6db4a8cd11ab5898c9931e8907d4cd2b0",
+      "clients": [
+        3
+      ],
+      "client_resp": 3,
+      "wire": "25310d0a24330d0a6765740d0a25350d0a24390d0a617267756d656e74730d0a2a310d0a25340d0a2431320d0a646973706c61795f746578740d0a24330d0a6b65790d0a24340d0a747970650d0a24330d0a6b65790d0a24340d0a6e616d650d0a24330d0a6b65790d0a2431340d0a6b65795f737065635f696e6465780d0a3a300d0a24370d0a73756d6d6172790d0a2433340d0a52657475726e732074686520737472696e672076616c7565206f662061206b65792e0d0a24350d0a67726f75700d0a24360d0a737472696e670d0a2431300d0a636f6d706c65786974790d0a24340d0a4f2831290d0a24350d0a73696e63650d0a24350d0a312e302e300d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','DOCS','GET') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "7a9f90de8043f59e15715cc2d3dde189888923a9",
+      "client_resp": 3,
+      "wire": "2a310d0a2a320d0a24330d0a6765740d0a2a350d0a2a320d0a24390d0a617267756d656e74730d0a2a310d0a2a340d0a2a320d0a2431320d0a646973706c61795f746578740d0a24330d0a6b65790d0a2a320d0a2431340d0a6b65795f737065635f696e6465780d0a3a300d0a2a320d0a24340d0a6e616d650d0a24330d0a6b65790d0a2a320d0a24340d0a747970650d0a24330d0a6b65790d0a2a320d0a2431300d0a636f6d706c65786974790d0a24340d0a4f2831290d0a2a320d0a24350d0a67726f75700d0a24360d0a737472696e670d0a2a320d0a24350d0a73696e63650d0a24350d0a312e302e300d0a2a320d0a24370d0a73756d6d6172790d0a2433340d0a52657475726e732074686520737472696e672076616c7565206f662061206b65792e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);return redis.call('COMMAND','COUNT')>0",
+        "0"
+      ],
+      "sha": "9957dab3e6782b35538548b5f9de020385279ba9",
+      "clients": [
+        3
+      ],
+      "client_resp": 3,
+      "wire": "23740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','COUNT')>0 end;return normalized(result())",
+        "0"
+      ],
+      "sha": "19753ec1ebc6454b83e5379745ef24cff7496542",
+      "client_resp": 3,
+      "wire": "23740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);return redis.call('COMMAND','LIST','FILTERBY','PATTERN','g?t')",
+        "0"
+      ],
+      "sha": "f28a093b127ec37f2b76d230ee52fa3050191e7a",
+      "clients": [
+        3
+      ],
+      "client_resp": 3,
+      "wire": "2a310d0a24330d0a6765740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','LIST','FILTERBY','PATTERN','g?t') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "5fd752bb32298d852bd3df483547604c820a8b47",
+      "client_resp": 3,
+      "wire": "2a310d0a24330d0a6765740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);return redis.pcall('COMMAND','not-a-subcommand')",
+        "0"
+      ],
+      "sha": "8b6c4ad2f631e094989d151ab8483d7a61d67cfe",
+      "clients": [
+        3
+      ],
+      "client_resp": 3,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.pcall('COMMAND','not-a-subcommand') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "28aeafdd15a0aed32c08c5a446c03d4781ef01e5",
+      "client_resp": 3,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);local t=redis.call('TIME');return {#t,type(t[1]),type(t[2]),tonumber(t[1])>0,tonumber(t[2])>=0 and tonumber(t[2])<1000000}",
+        "0"
+      ],
+      "sha": "12019edee0a4a8710112683e24241f96ddc701ee",
+      "client_resp": 3,
+      "wire": "2a350d0a3a320d0a24360d0a737472696e670d0a24360d0a737472696e670d0a3a310d0a3a310d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('COMMAND','INFO','GET')",
+        "0"
+      ],
+      "sha": "d71761f080f3dafc8c3b3ddb38f67bd9328fa3fc",
+      "client_resp": 3,
+      "wire": "2a310d0a2a31300d0a24330d0a6765740d0a3a320d0a2a320d0a2b726561646f6e6c790d0a2b666173740d0a3a310d0a3a310d0a3a310d0a2a330d0a2b40726561640d0a2b40737472696e670d0a2b40666173740d0a2a300d0a2a310d0a2a360d0a24350d0a666c6167730d0a2a320d0a2b524f0d0a2b6163636573730d0a2431320d0a626567696e5f7365617263680d0a2a340d0a24340d0a747970650d0a24350d0a696e6465780d0a24340d0a737065630d0a2a320d0a24350d0a696e6465780d0a3a310d0a24390d0a66696e645f6b6579730d0a2a340d0a24340d0a747970650d0a24350d0a72616e67650d0a24340d0a737065630d0a2a360d0a24370d0a6c6173746b65790d0a3a300d0a24370d0a6b6579737465700d0a3a310d0a24350d0a6c696d69740d0a3a300d0a2a300d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('COMMAND','GETKEYS','SET','key','value')",
+        "0"
+      ],
+      "sha": "62fada6c14de0fdc5a978d8b3870e1277e3f1399",
+      "client_resp": 3,
+      "wire": "2a310d0a24330d0a6b65790d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('COMMAND','GETKEYSANDFLAGS','MGET','one','two')",
+        "0"
+      ],
+      "sha": "5e81fe00b766d2d705d7906f3d1853c4ee6ddf1a",
+      "client_resp": 3,
+      "wire": "2a320d0a2a320d0a24330d0a6f6e650d0a2a320d0a2b524f0d0a2b6163636573730d0a2a320d0a24330d0a74776f0d0a2a320d0a2b524f0d0a2b6163636573730d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('COMMAND','DOCS','GET')",
+        "0"
+      ],
+      "sha": "c4d2fd6eae92290237c63bca586012ba0b641fd6",
+      "client_resp": 3,
+      "wire": "2a320d0a24330d0a6765740d0a2a31300d0a24370d0a73756d6d6172790d0a2433340d0a52657475726e732074686520737472696e672076616c7565206f662061206b65792e0d0a24350d0a73696e63650d0a24350d0a312e302e300d0a24350d0a67726f75700d0a24360d0a737472696e670d0a2431300d0a636f6d706c65786974790d0a24340d0a4f2831290d0a24390d0a617267756d656e74730d0a2a310d0a2a380d0a24340d0a6e616d650d0a24330d0a6b65790d0a24340d0a747970650d0a24330d0a6b65790d0a2431320d0a646973706c61795f746578740d0a24330d0a6b65790d0a2431340d0a6b65795f737065635f696e6465780d0a3a300d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('COMMAND','COUNT')>0",
+        "0"
+      ],
+      "sha": "87704bb424145083996d860584b2f1fe79a6d197",
+      "client_resp": 3,
+      "wire": "3a310d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.call('COMMAND','LIST','FILTERBY','PATTERN','g?t')",
+        "0"
+      ],
+      "sha": "093fbbdd0a5f2b90f8e478c896f841790b2f4955",
+      "client_resp": 3,
+      "wire": "2a310d0a24330d0a6765740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(2);return redis.pcall('COMMAND','not-a-subcommand')",
+        "0"
+      ],
+      "sha": "f968b1e4d35fb8142897b44090b3ccc80a651420",
+      "client_resp": 3,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);local t=redis.call('TIME');return {#t,type(t[1]),type(t[2]),tonumber(t[1])>0,tonumber(t[2])>=0 and tonumber(t[2])<1000000}",
+        "0"
+      ],
+      "sha": "283892008586ec82af00df6e34112a02c8309b52",
+      "clients": [
+        3
+      ],
+      "client_resp": 3,
+      "wire": "2a350d0a3a320d0a24360d0a737472696e670d0a24360d0a737472696e670d0a23740d0a23740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() local t=redis.call('TIME');return {#t,type(t[1]),type(t[2]),tonumber(t[1])>0,tonumber(t[2])>=0 and tonumber(t[2])<1000000} end;return normalized(result())",
+        "0"
+      ],
+      "sha": "74bb71e3d1873d9b320c7c7026b0d82d54ad8a97",
+      "client_resp": 3,
+      "wire": "2a350d0a3a320d0a24360d0a737472696e670d0a24360d0a737472696e670d0a23740d0a23740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('COMMAND','INFO','GET')",
+        "0"
+      ],
+      "sha": "1cf041d69ebbaee8388e8f7293d96f9ba13bae71",
+      "clients": [
+        3
+      ],
+      "client_resp": 3,
+      "wire": "2a310d0a2a31300d0a24330d0a6765740d0a3a320d0a7e320d0a2b726561646f6e6c790d0a2b666173740d0a3a310d0a3a310d0a3a310d0a7e330d0a2b40737472696e670d0a2b40726561640d0a2b40666173740d0a7e300d0a7e310d0a25330d0a24350d0a666c6167730d0a7e320d0a2b524f0d0a2b6163636573730d0a24390d0a66696e645f6b6579730d0a25320d0a24340d0a737065630d0a25330d0a24370d0a6b6579737465700d0a3a310d0a24350d0a6c696d69740d0a3a300d0a24370d0a6c6173746b65790d0a3a300d0a24340d0a747970650d0a24350d0a72616e67650d0a2431320d0a626567696e5f7365617263680d0a25320d0a24340d0a737065630d0a25310d0a24350d0a696e6465780d0a3a310d0a24340d0a747970650d0a24350d0a696e6465780d0a7e300d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','INFO','GET') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "d3b3fa17f49b8bc20059f40f2cfcec206d4a9cae",
+      "client_resp": 3,
+      "wire": "2a310d0a2a31300d0a24330d0a6765740d0a3a320d0a2a320d0a2b666173740d0a2b726561646f6e6c790d0a3a310d0a3a310d0a3a310d0a2a330d0a2b40666173740d0a2b40726561640d0a2b40737472696e670d0a2a300d0a2a310d0a2a330d0a2a320d0a2431320d0a626567696e5f7365617263680d0a2a320d0a2a320d0a24340d0a737065630d0a2a310d0a2a320d0a24350d0a696e6465780d0a3a310d0a2a320d0a24340d0a747970650d0a24350d0a696e6465780d0a2a320d0a24390d0a66696e645f6b6579730d0a2a320d0a2a320d0a24340d0a737065630d0a2a330d0a2a320d0a24370d0a6b6579737465700d0a3a310d0a2a320d0a24370d0a6c6173746b65790d0a3a300d0a2a320d0a24350d0a6c696d69740d0a3a300d0a2a320d0a24340d0a747970650d0a24350d0a72616e67650d0a2a320d0a24350d0a666c6167730d0a2a320d0a2b524f0d0a2b6163636573730d0a2a300d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('COMMAND','GETKEYS','SET','key','value')",
+        "0"
+      ],
+      "sha": "c6f3b555f2b4cfcd46eddc7f03b5b4eee0f31ee2",
+      "clients": [
+        3
+      ],
+      "client_resp": 3,
+      "wire": "2a310d0a24330d0a6b65790d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','GETKEYS','SET','key','value') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "9cad381cad7d635556cd52cde29022a2894f2139",
+      "client_resp": 3,
+      "wire": "2a310d0a24330d0a6b65790d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('COMMAND','GETKEYSANDFLAGS','MGET','one','two')",
+        "0"
+      ],
+      "sha": "b423e511339f829c32c8c667a3e9a651489d4aeb",
+      "clients": [
+        3
+      ],
+      "client_resp": 3,
+      "wire": "2a320d0a2a320d0a24330d0a6f6e650d0a7e320d0a2b524f0d0a2b6163636573730d0a2a320d0a24330d0a74776f0d0a7e320d0a2b524f0d0a2b6163636573730d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','GETKEYSANDFLAGS','MGET','one','two') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "8719fd6767d233ad5241cf04f0cbaaeb68976b42",
+      "client_resp": 3,
+      "wire": "2a320d0a2a320d0a24330d0a6f6e650d0a2a320d0a2b524f0d0a2b6163636573730d0a2a320d0a24330d0a74776f0d0a2a320d0a2b524f0d0a2b6163636573730d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('COMMAND','DOCS','GET')",
+        "0"
+      ],
+      "sha": "eec6ebe6db4a8cd11ab5898c9931e8907d4cd2b0",
+      "clients": [
+        3
+      ],
+      "client_resp": 3,
+      "wire": "25310d0a24330d0a6765740d0a25350d0a24390d0a617267756d656e74730d0a2a310d0a25340d0a2431320d0a646973706c61795f746578740d0a24330d0a6b65790d0a24340d0a747970650d0a24330d0a6b65790d0a24340d0a6e616d650d0a24330d0a6b65790d0a2431340d0a6b65795f737065635f696e6465780d0a3a300d0a24370d0a73756d6d6172790d0a2433340d0a52657475726e732074686520737472696e672076616c7565206f662061206b65792e0d0a24350d0a67726f75700d0a24360d0a737472696e670d0a2431300d0a636f6d706c65786974790d0a24340d0a4f2831290d0a24350d0a73696e63650d0a24350d0a312e302e300d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','DOCS','GET') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "7a9f90de8043f59e15715cc2d3dde189888923a9",
+      "client_resp": 3,
+      "wire": "2a310d0a2a320d0a24330d0a6765740d0a2a350d0a2a320d0a24390d0a617267756d656e74730d0a2a310d0a2a340d0a2a320d0a2431320d0a646973706c61795f746578740d0a24330d0a6b65790d0a2a320d0a2431340d0a6b65795f737065635f696e6465780d0a3a300d0a2a320d0a24340d0a6e616d650d0a24330d0a6b65790d0a2a320d0a24340d0a747970650d0a24330d0a6b65790d0a2a320d0a2431300d0a636f6d706c65786974790d0a24340d0a4f2831290d0a2a320d0a24350d0a67726f75700d0a24360d0a737472696e670d0a2a320d0a24350d0a73696e63650d0a24350d0a312e302e300d0a2a320d0a24370d0a73756d6d6172790d0a2433340d0a52657475726e732074686520737472696e672076616c7565206f662061206b65792e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('COMMAND','COUNT')>0",
+        "0"
+      ],
+      "sha": "9957dab3e6782b35538548b5f9de020385279ba9",
+      "clients": [
+        3
+      ],
+      "client_resp": 3,
+      "wire": "23740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','COUNT')>0 end;return normalized(result())",
+        "0"
+      ],
+      "sha": "19753ec1ebc6454b83e5379745ef24cff7496542",
+      "client_resp": 3,
+      "wire": "23740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.call('COMMAND','LIST','FILTERBY','PATTERN','g?t')",
+        "0"
+      ],
+      "sha": "f28a093b127ec37f2b76d230ee52fa3050191e7a",
+      "clients": [
+        3
+      ],
+      "client_resp": 3,
+      "wire": "2a310d0a24330d0a6765740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.call('COMMAND','LIST','FILTERBY','PATTERN','g?t') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "5fd752bb32298d852bd3df483547604c820a8b47",
+      "client_resp": 3,
+      "wire": "2a310d0a24330d0a6765740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);return redis.pcall('COMMAND','not-a-subcommand')",
+        "0"
+      ],
+      "sha": "8b6c4ad2f631e094989d151ab8483d7a61d67cfe",
+      "clients": [
+        3
+      ],
+      "client_resp": 3,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL_RO",
+        "redis.setresp(3);\nlocal function normalized(value)\n  if type(value) ~= 'table' then return value end\n  if value.set then\n    local members={}\n    for member in pairs(value.set) do members[#members+1]=normalized(member) end\n    table.sort(members,function(a,b) return cjson.encode(a)<cjson.encode(b) end)\n    return members\n  elseif value.map then\n    local pairs_list={}\n    for key,item in pairs(value.map) do pairs_list[#pairs_list+1]={normalized(key),normalized(item)} end\n    table.sort(pairs_list,function(a,b) return cjson.encode(a[1])<cjson.encode(b[1]) end)\n    return pairs_list\n  end\n  for i=1,#value do value[i]=normalized(value[i]) end\n  return value\nend\n;local function result() return redis.pcall('COMMAND','not-a-subcommand') end;return normalized(result())",
+        "0"
+      ],
+      "sha": "28aeafdd15a0aed32c08c5a446c03d4781ef01e5",
+      "client_resp": 3,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return redis.call('GET')",
+        "0"
+      ],
+      "sha": "72273adc3c5955bf8543f1ad6ce893355b89617d",
+      "client_resp": 3,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d20736372697074207363726970743a20373232373361646333633539353562663835343366316164366365383933333535623839363137642c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nreturn redis.call('GET')",
+        "0"
+      ],
+      "sha": "4e7dd3df75d7e1a87c69fcc0097b29d9c866225b",
+      "client_resp": 3,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d20736372697074207363726970743a20346537646433646637356437653161383763363966636330303937623239643963383636323235622c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return redis.sha1hex()",
+        "0"
+      ],
+      "sha": "3c7ce947ae74a835cc575b6ee87fb27503cb7ba4",
+      "client_resp": 3,
+      "wire": "2d4552522077726f6e67206e756d626572206f6620617267756d656e7473207363726970743a20336337636539343761653734613833356363353735623665653837666232373530336362376261342c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nreturn redis.sha1hex()",
+        "0"
+      ],
+      "sha": "09052a5932abeb28f2248ad8c2beebcad25f99b9",
+      "client_resp": 3,
+      "wire": "2d4552522077726f6e67206e756d626572206f6620617267756d656e7473207363726970743a20303930353261353933326162656232386632323438616438633262656562636164323566393962392c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return redis.setresp(4)",
+        "0"
+      ],
+      "sha": "921c0a48021d97dfd5884aeea41875972c7804d9",
+      "client_resp": 3,
+      "wire": "2d45525220524553502076657273696f6e206d7573742062652032206f7220332e207363726970743a20393231633061343830323164393764666435383834616565613431383735393732633738303464392c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nreturn redis.setresp(4)",
+        "0"
+      ],
+      "sha": "04107b8b4655982fb6a725c270aac6e80fb6fa5a",
+      "client_resp": 3,
+      "wire": "2d45525220524553502076657273696f6e206d7573742062652032206f7220332e207363726970743a20303431303762386234363535393832666236613732356332373061616336653830666236666135612c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error('failure')",
+        "0"
+      ],
+      "sha": "e0f9ea48202b53921972726e2b3f566f42941b82",
+      "client_resp": 3,
+      "wire": "2d45525220757365725f7363726970743a313a206661696c757265207363726970743a20653066396561343832303262353339323139373237323665326233663536366634323934316238322c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror('failure')",
+        "0"
+      ],
+      "sha": "2e2a807ad9d663debdf413fffcd3982b687dd95b",
+      "client_resp": 3,
+      "wire": "2d45525220757365725f7363726970743a323a206661696c757265207363726970743a20326532613830376164396436363364656264663431336666666364333938326236383764643935622c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error('failure',0)",
+        "0"
+      ],
+      "sha": "ddce9e2021d8a9f1bb079b5eafb26f168eff5ca7",
+      "client_resp": 3,
+      "wire": "2d455252206661696c757265207363726970743a20646463653965323032316438613966316262303739623565616662323666313638656666356361372c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror('failure',0)",
+        "0"
+      ],
+      "sha": "8276f9e91711f7cdd8a2658f1e10c94bb1f9886e",
+      "client_resp": 3,
+      "wire": "2d455252206661696c757265207363726970743a20383237366639653931373131663763646438613236353866316531306339346262316639383836652c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "local x=1\nerror('failure')",
+        "0"
+      ],
+      "sha": "014edf523ac34b2bcaeaed041734e3e860129a8e",
+      "client_resp": 3,
+      "wire": "2d45525220757365725f7363726970743a323a206661696c757265207363726970743a20303134656466353233616333346232626361656165643034313733346533653836303132396138652c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nlocal x=1\nerror('failure')",
+        "0"
+      ],
+      "sha": "db31d0ec08d6015068738027a058066ae82a910c",
+      "client_resp": 3,
+      "wire": "2d45525220757365725f7363726970743a333a206661696c757265207363726970743a20646233316430656330386436303135303638373338303237613035383036366165383261393130632c206f6e2040757365725f7363726970743a332e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error(42)",
+        "0"
+      ],
+      "sha": "acc7142a53d840846449a0a8c6055f5a674809fd",
+      "client_resp": 3,
+      "wire": "2d45525220757365725f7363726970743a313a203432207363726970743a20616363373134326135336438343038343634343961306138633630353566356136373438303966642c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror(42)",
+        "0"
+      ],
+      "sha": "84c3b89d456ce26d41d5ed6ee1a7aefc59d4f260",
+      "client_resp": 3,
+      "wire": "2d45525220757365725f7363726970743a323a203432207363726970743a20383463336238396434353663653236643431643565643665653161376165666335396434663236302c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error(nil)",
+        "0"
+      ],
+      "sha": "c402aa49952c86c38f35fb311d54977d08f3bf01",
+      "client_resp": 3,
+      "wire": "2d455252206e696c207363726970743a20633430326161343939353263383663333866333566623331316435343937376430386633626630312c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror(nil)",
+        "0"
+      ],
+      "sha": "c44007b1711f5a8fa479af68516ba03eeb80df5c",
+      "client_resp": 3,
+      "wire": "2d455252206e696c207363726970743a20633434303037623137313166356138666134373961663638353136626130336565623830646635632c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error(false)",
+        "0"
+      ],
+      "sha": "cd88597c169df81a965d638cda3ccb1b59ac56c2",
+      "client_resp": 3,
+      "wire": "2d4552522066616c7365207363726970743a20636438383539376331363964663831613936356436333863646133636362316235396163353663322c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror(false)",
+        "0"
+      ],
+      "sha": "fe59d74b24f4f9af21eeeb1a146486ce62d704ce",
+      "client_resp": 3,
+      "wire": "2d4552522066616c7365207363726970743a20666535396437346232346634663961663231656565623161313436343836636536326437303463652c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error({})",
+        "0"
+      ],
+      "sha": "367bf7fe449ba40e54d99d9086aa3c2164008136",
+      "client_resp": 3,
+      "wire": "2d45525220756e6b6e6f776e206572726f72207363726970743a20333637626637666534343962613430653534643939643930383661613363323136343030383133362c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror({})",
+        "0"
+      ],
+      "sha": "dbc756755cf8b51bd79c4b8fb070cb1dea231450",
+      "client_resp": 3,
+      "wire": "2d45525220756e6b6e6f776e206572726f72207363726970743a20646263373536373535636638623531626437396334623866623037306362316465613233313435302c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error({err='WRONGTYPE custom'})",
+        "0"
+      ],
+      "sha": "7bddcc2ba0c4403283aea035288fc1ad43740ec9",
+      "client_resp": 3,
+      "wire": "2d57524f4e475459504520637573746f6d207363726970743a20376264646363326261306334343033323833616561303335323838666331616434333734306563392c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror({err='WRONGTYPE custom'})",
+        "0"
+      ],
+      "sha": "67db4b270b961f55aa141f417cfabfd2a71253e9",
+      "client_resp": 3,
+      "wire": "2d57524f4e475459504520637573746f6d207363726970743a20363764623462323730623936316635356161313431663431376366616266643261373132353365392c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error({err=42})",
+        "0"
+      ],
+      "sha": "f98692516e355ccbc8de2b8d03d02ade8d53cba4",
+      "client_resp": 3,
+      "wire": "2d3432207363726970743a20663938363932353136653335356363626338646532623864303364303261646538643533636261342c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror({err=42})",
+        "0"
+      ],
+      "sha": "37300055e5835fff13e45886218c608577e1bef6",
+      "client_resp": 3,
+      "wire": "2d3432207363726970743a20333733303030353565353833356666663133653435383836323138633630383537376531626566362c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error({err=false})",
+        "0"
+      ],
+      "sha": "c071e23dbed73358366c6e0fd541bcdaa318afed",
+      "client_resp": 3,
+      "wire": "2d45525220756e6b6e6f776e206572726f72207363726970743a20633037316532336462656437333335383336366336653066643534316263646161333138616665642c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror({err=false})",
+        "0"
+      ],
+      "sha": "209caff55ed1d1badcc5ef0a3761237f4fd1200a",
+      "client_resp": 3,
+      "wire": "2d45525220756e6b6e6f776e206572726f72207363726970743a20323039636166663535656431643162616463633565663061333736313233376634666431323030612c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error({err='ERR a\\r\\nb\\000ignored'})",
+        "0"
+      ],
+      "sha": "0758c71795f7977b770345d7b70df711d672015b",
+      "client_resp": 3,
+      "wire": "2d4552522061202062207363726970743a20303735386337313739356637393737623737303334356437623730646637313164363732303135622c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror({err='ERR a\\r\\nb\\000ignored'})",
+        "0"
+      ],
+      "sha": "36a5724864d52e1aac4d89b53d6cdade0adee377",
+      "client_resp": 3,
+      "wire": "2d4552522061202062207363726970743a20333661353732343836346435326531616163346438396235336436636461646530616465653337372c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "local function f() error('nested') end; f()",
+        "0"
+      ],
+      "sha": "15384ac89133767a14d129fa6493eeca069eab7d",
+      "client_resp": 3,
+      "wire": "2d45525220757365725f7363726970743a313a206e6573746564207363726970743a20313533383461633839313333373637613134643132396661363439336565636130363965616237642c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nlocal function f() error('nested') end; f()",
+        "0"
+      ],
+      "sha": "57367a72704e7a683b49afd248f5958933de6975",
+      "client_resp": 3,
+      "wire": "2d45525220757365725f7363726970743a323a206e6573746564207363726970743a20353733363761373237303465376136383362343961666432343866353935383933336465363937352c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "local function f() error('nested') end; return f()",
+        "0"
+      ],
+      "sha": "9fbd389ef08732cc91612d84ce8c47a8b2ce884b",
+      "client_resp": 3,
+      "wire": "2d45525220757365725f7363726970743a313a206e6573746564207363726970743a20396662643338396566303837333263633931363132643834636538633437613862326365383834622c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nlocal function f() error('nested') end; return f()",
+        "0"
+      ],
+      "sha": "192933e20c786aeb8002c09308a273c10e6d9737",
+      "client_resp": 3,
+      "wire": "2d45525220757365725f7363726970743a323a206e6573746564207363726970743a20313932393333653230633738366165623830303263303933303861323733633130653664393733372c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "loadstring(\"error('inner')\",'@pgcache_fake')()",
+        "0"
+      ],
+      "sha": "f92fa2c5ed76bf8a641273b3eb7d3f693f4ccd8c",
+      "client_resp": 3,
+      "wire": "2d45525220706763616368655f66616b653a313a20696e6e6572207363726970743a20663932666132633565643736626638613634313237336233656237643366363933663463636438632c206f6e2040706763616368655f66616b653a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nloadstring(\"error('inner')\",'@pgcache_fake')()",
+        "0"
+      ],
+      "sha": "dcfd2d8fd81d3217435d46ddcb9848669677ff5b",
+      "client_resp": 3,
+      "wire": "2d45525220706763616368655f66616b653a313a20696e6e6572207363726970743a20646366643264386664383164333231373433356434366464636239383438363639363737666635622c206f6e2040706763616368655f66616b653a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "loadstring(\"error('inner')\",'@global_guard')()",
+        "0"
+      ],
+      "sha": "7e6b0045942b00322c7e01c0663bcfae75d1c6b3",
+      "client_resp": 3,
+      "wire": "2d45525220676c6f62616c5f67756172643a313a20696e6e6572207363726970743a20376536623030343539343262303033323263376530316330363633626366616537356431633662332c206f6e2040676c6f62616c5f67756172643a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nloadstring(\"error('inner')\",'@global_guard')()",
+        "0"
+      ],
+      "sha": "98df0669cef17f468136cb627767e8ede348ad48",
+      "client_resp": 3,
+      "wire": "2d45525220676c6f62616c5f67756172643a313a20696e6e6572207363726970743a20393864663036363963656631376634363831333663623632373736376538656465333438616434382c206f6e2040676c6f62616c5f67756172643a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return missing_global",
+        "0"
+      ],
+      "sha": "e7fe388cfcff61296c2f43bd9e4f469752452b8e",
+      "client_resp": 3,
+      "wire": "2d45525220757365725f7363726970743a313a2053637269707420617474656d7074656420746f20616363657373206e6f6e6578697374656e7420676c6f62616c207661726961626c6520276d697373696e675f676c6f62616c27207363726970743a20653766653338386366636666363132393663326634336264396534663436393735323435326238652c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nreturn missing_global",
+        "0"
+      ],
+      "sha": "bbcb6e41417682430bad42f9b5d939a3142f848a",
+      "client_resp": 3,
+      "wire": "2d45525220757365725f7363726970743a323a2053637269707420617474656d7074656420746f20616363657373206e6f6e6578697374656e7420676c6f62616c207661726961626c6520276d697373696e675f676c6f62616c27207363726970743a20626263623665343134313736383234333062616434326639623564393339613331343266383438612c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "return nil + 1",
+        "0"
+      ],
+      "sha": "d13bc48d895ba57f297c4db70c1d256548a54e2d",
+      "client_resp": 3,
+      "wire": "2d45525220757365725f7363726970743a313a20617474656d707420746f20706572666f726d2061726974686d65746963206f6e2061206e696c2076616c7565207363726970743a20643133626334386438393562613537663239376334646237306331643235363534386135346532642c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nreturn nil + 1",
+        "0"
+      ],
+      "sha": "fd324fde7d528cdfac681e1487525268f4b08efc",
+      "client_resp": 3,
+      "wire": "2d45525220757365725f7363726970743a323a20617474656d707420746f20706572666f726d2061726974686d65746963206f6e2061206e696c2076616c7565207363726970743a20666433323466646537643532386364666163363831653134383735323532363866346230386566632c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.call('GET')",
+        "0"
+      ],
+      "sha": "7b9e965c0c88e6d0073a6ab96bfa2cf7e2fb23c6",
+      "client_resp": 3,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d20736372697074207363726970743a20376239653936356330633838653664303037336136616239366266613263663765326662323363362c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nredis.call('GET')",
+        "0"
+      ],
+      "sha": "a96da9046bf534fd66e645ecd5e70d0846508303",
+      "client_resp": 3,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d20736372697074207363726970743a20613936646139303436626635333466643636653634356563643565373064303834363530383330332c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.call('SET','key','value');redis.call('LPUSH','key','x')",
+        "0"
+      ],
+      "sha": "b15529c3f66a69e89995ddb5f57b84640ef09376",
+      "client_resp": 3,
+      "wire": "2d57524f4e4754595045204f7065726174696f6e20616761696e73742061206b657920686f6c64696e67207468652077726f6e67206b696e64206f662076616c7565207363726970743a20623135353239633366363661363965383939393564646235663537623834363430656630393337362c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nredis.call('SET','key','value');redis.call('LPUSH','key','x')",
+        "0"
+      ],
+      "sha": "9133ff061fe0b2852e599d880e3112d8ab08a187",
+      "client_resp": 3,
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e207363726970743a20393133336666303631666530623238353265353939643838306533313132643861623038613138372c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.call('SET','key',{})",
+        "0"
+      ],
+      "sha": "1f798abb34758627bcdeedc876b3ad81acdd14cd",
+      "client_resp": 3,
+      "wire": "2d455252204c7561207265646973206c696220636f6d6d616e6420617267756d656e7473206d75737420626520737472696e6773206f7220696e746567657273207363726970743a20316637393861626233343735383632376263646565646338373662336164383161636464313463642c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nredis.call('SET','key',{})",
+        "0"
+      ],
+      "sha": "605a54a6abbdc89886c7d36547fc20f6746e9e6b",
+      "client_resp": 3,
+      "wire": "2d455252204c7561207265646973206c696220636f6d6d616e6420617267756d656e7473206d75737420626520737472696e6773206f7220696e746567657273207363726970743a20363035613534613661626264633839383836633764333635343766633230663637343665396536622c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.sha1hex()",
+        "0"
+      ],
+      "sha": "4562974a60de7645c6623504fc106fb195871b35",
+      "client_resp": 3,
+      "wire": "2d4552522077726f6e67206e756d626572206f6620617267756d656e7473207363726970743a20343536323937346136306465373634356336363233353034666331303666623139353837316233352c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nredis.sha1hex()",
+        "0"
+      ],
+      "sha": "284de54ee5f6103275be198363559fb016e1aab6",
+      "client_resp": 3,
+      "wire": "2d4552522077726f6e67206e756d626572206f6620617267756d656e7473207363726970743a20323834646535346565356636313033323735626531393833363335353966623031366531616162362c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "redis.setresp(4)",
+        "0"
+      ],
+      "sha": "68e72e4d8a428b9f599dce492315f2455a425a82",
+      "client_resp": 3,
+      "wire": "2d45525220524553502076657273696f6e206d7573742062652032206f7220332e207363726970743a20363865373265346438613432386239663539396463653439323331356632343535613432356138322c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nredis.setresp(4)",
+        "0"
+      ],
+      "sha": "aaddf66bb277286daf235bb8eb62f91c38f1682d",
+      "client_resp": 3,
+      "wire": "2d45525220524553502076657273696f6e206d7573742062652032206f7220332e207363726970743a20616164646636366262323737323836646166323335626238656236326639316333386631363832642c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error(redis.status_reply('OK'))",
+        "0"
+      ],
+      "sha": "8de623dfe6f91de59ef9a165de1a4d9f075989db",
+      "client_resp": 3,
+      "wire": "2d45525220756e6b6e6f776e206572726f72207363726970743a20386465363233646665366639316465353965663961313635646531613464396630373539383964622c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror(redis.status_reply('OK'))",
+        "0"
+      ],
+      "sha": "20f4ea62482ea8a0a1dfef4401de28f303f99578",
+      "client_resp": 3,
+      "wire": "2d45525220756e6b6e6f776e206572726f72207363726970743a20323066346561363234383265613861306131646665663434303164653238663330336639393537382c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error(setmetatable({err='ERR custom'},{__newindex=function(t,k,v) rawset(t,k,v) end}))",
+        "0"
+      ],
+      "sha": "6f35fd0492f13c91952b37575bc0d5d984a97c53",
+      "client_resp": 3,
+      "wire": "2d45525220637573746f6d207363726970743a20366633356664303439326631336339313935326233373537356263306435643938346139376335332c206f6e2040757365725f7363726970743a312e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror(setmetatable({err='ERR custom'},{__newindex=function(t,k,v) rawset(t,k,v) end}))",
+        "0"
+      ],
+      "sha": "e49e8f4d11941426e1dab5a083091855db71171b",
+      "client_resp": 3,
+      "wire": "2d45525220637573746f6d207363726970743a20653439653866346431313934313432366531646162356130383330393138353564623731313731622c206f6e2040757365725f7363726970743a322e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "error(math)",
+        "0"
+      ],
+      "sha": "8a1c28a60abdf2a5d577146a5297b53448350ee8",
+      "client_resp": 3,
+      "wire": "2d455252206572725f68616e646c65725f6465663a31303a20417474656d707420746f206d6f64696679206120726561646f6e6c79207461626c65207363726970743a20386131633238613630616264663261356435373731343661353239376235333434383335306565382c206f6e20406572725f68616e646c65725f6465663a31302e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    },
+    {
+      "setup": [],
+      "command": [
+        "EVAL",
+        "#!lua flags=no-writes\nerror(math)",
+        "0"
+      ],
+      "sha": "6a4acdf655fa6c407189c7d56aa5f12287531b1b",
+      "client_resp": 3,
+      "wire": "2d455252206572725f68616e646c65725f6465663a31303a20417474656d707420746f206d6f64696679206120726561646f6e6c79207461626c65207363726970743a20366134616364663635356661366334303731383963376435366161356631323238373533316231622c206f6e20406572725f68616e646c65725f6465663a31302e0d0a",
+      "exists": "2a310d0a3a310d0a"
+    }
+  ]
+}

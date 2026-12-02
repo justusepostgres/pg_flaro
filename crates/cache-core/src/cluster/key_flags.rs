@@ -1,6 +1,22 @@
 //! Option-dependent access modes for COMMAND GETKEYSANDFLAGS.
 //! This mirrors key discovery, which does not validate complete command syntax.
 pub(super) fn flags(name: &str, args: &[&[u8]], ordinal: usize) -> &'static [&'static str] {
+    if matches!(
+        name,
+        "eval" | "evalsha" | "eval_ro" | "evalsha_ro" | "fcall" | "fcall_ro"
+    ) && args
+        .get(2)
+        .is_some_and(|count| crate::collections::integer(count).is_err())
+    {
+        // The native fallback getkeys callback supplies positions without flags.
+        return &[];
+    }
+    if name == "pgcache.import" {
+        return &["OW", "update"];
+    }
+    if name == "migrate" {
+        return &["RW", "access", "delete"];
+    }
     if name == "set" {
         if args[3..]
             .iter()

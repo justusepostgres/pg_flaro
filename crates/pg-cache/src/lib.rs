@@ -1,4 +1,6 @@
+mod acl_store;
 mod cluster_store;
+mod function_store;
 mod heap;
 #[cfg(feature = "journal-prototype")]
 mod journal_copy;
@@ -239,6 +241,8 @@ pub extern "C-unwind" fn pg_cache_main(_arg: pg_sys::Datum) {
         );
     }
     let (cluster_tx, cluster_rx) = std::sync::mpsc::sync_channel(1);
+    let (functions, functions_rx) = pg_cache_core::function_store::channel(function_store::load());
+    let (acl, acl_rx) = pg_cache_core::acl_store::channel(acl_store::load());
     let cluster = CLUSTER_CONFIG.get().map(|json| {
         let config =
             pg_cache_core::cluster::Config::parse(json.to_str().expect("cluster config UTF8"))
@@ -278,7 +282,19 @@ pub extern "C-unwind" fn pg_cache_main(_arg: pg_sys::Datum) {
         );
         let result = std::thread::Builder::new()
             .name("pg-cache-resp".into())
-            .spawn(move || server::serve_cluster(address, engine, sink, network_stop, cluster));
+            .spawn(move || {
+                server::serve_catalogs(
+                    address,
+                    engine,
+                    sink,
+                    network_stop,
+                    cluster,
+                    server::Catalogs {
+                        functions: Some(functions),
+                        acl: Some(acl),
+                    },
+                )
+            });
         assert_eq!(
             libc::pthread_sigmask(libc::SIG_SETMASK, &previous, std::ptr::null_mut()),
             0
@@ -297,6 +313,12 @@ pub extern "C-unwind" fn pg_cache_main(_arg: pg_sys::Datum) {
         }
         if let Ok(request) = cluster_rx.try_recv() {
             cluster_store::save(request);
+        }
+        if let Ok(request) = acl_rx.try_recv() {
+            acl_store::save(request, &mut store, &metrics, &committed);
+        }
+        if let Ok(request) = functions_rx.try_recv() {
+            function_store::save(request, &mut store, &metrics, &committed);
         }
         // The channel wakes the writer immediately under load. Waiting only on a
         // PostgreSQL latch until flush_ms would impose an artificial queue/interval
@@ -349,6 +371,12 @@ pub extern "C-unwind" fn pg_cache_main(_arg: pg_sys::Datum) {
     while !network.is_finished() {
         if let Ok(request) = cluster_rx.try_recv() {
             cluster_store::save(request);
+        }
+        if let Ok(request) = acl_rx.try_recv() {
+            acl_store::save(request, &mut store, &metrics, &committed);
+        }
+        if let Ok(request) = functions_rx.try_recv() {
+            function_store::save(request, &mut store, &metrics, &committed);
         }
         if let Ok(batch) = rx.recv_timeout(Duration::from_millis(10)) {
             writes.push(batch);

@@ -35,12 +35,14 @@ impl Engine {
         }
         let key = a[1];
         let entry = self.entries.get_mut(key)?;
+        let access_before = entry.access.get();
         if entry.expires_at_ms.is_some_and(|t| t <= now) {
             return None;
         }
         let data = entry.value.collection()?;
         let (edit, reply, payload_delta, count_delta, fields) = match data {
             Collection::Hash(h) if eq(cmd, b"HSET") && !h.has_expirations() => {
+                entry.touch_in_place(self.access_policy, now, self.access_no_touch);
                 let old = h.get_key_value(a[2]);
                 let delta = if let Some((_, v)) = old {
                     a[3].len() as isize - v.len() as isize
@@ -67,6 +69,7 @@ impl Engine {
                 };
                 let index = usize::try_from(index).ok()?;
                 let old = l.get(index)?;
+                entry.touch_in_place(self.access_policy, now, self.access_no_touch);
                 (
                     Edit::List(index, a[3].into()),
                     Reply::Simple("OK"),
@@ -79,12 +82,14 @@ impl Engine {
                 let exists = s.contains(a[2]);
                 let add = eq(cmd, b"SADD");
                 if add == exists {
+                    entry.touch_in_place(self.access_policy, now, self.access_no_touch);
                     return Some(Reply::Integer(0));
                 }
                 // Generic deletion handles the final member and key removal.
                 if !add && s.len() == 1 {
                     return None;
                 }
+                entry.touch_in_place(self.access_policy, now, self.access_no_touch);
                 let sign = if add { 1 } else { -1 };
                 (
                     if add {
@@ -100,6 +105,7 @@ impl Engine {
             }
             Collection::ZSet(z) if eq(cmd, b"ZINCRBY") => {
                 let by = crate::collections::score::parse(a[2]).ok()?;
+                entry.touch_in_place(self.access_policy, now, self.access_no_touch);
                 let old = z.scores.get_key_value(a[3]);
                 let score = by + old.map_or(0.0, |(_, s)| s.0);
                 if score.is_nan() {
@@ -132,20 +138,24 @@ impl Engine {
             (entry.value.len() as isize + payload_delta + count_delta * fields * 4) as usize;
         let memory = (entry.value.memory_bytes() as isize
             + 2 * payload_delta
-            + count_delta * (fields * 4 + 160)) as usize;
+            + count_delta * (fields * 4 + 160 + if entry.value.kind() == 2 { 0 } else { 64 }))
+            as usize;
         let bytes = key.len() + memory + 128;
         if key.len() + encoded_len + 128 > crate::protocol::MAX_FRAME
             || bytes > crate::server::MAX_PENDING_BYTES / 2
         {
+            entry.access.set(access_before);
             return Some(Reply::Error("ERR collection exceeds maximum size"));
         }
-        let used = self.used - cost(key, entry) + bytes;
+        let used = self.used - cost(key, entry) + super::resident_cost(key, memory);
         if used > self.limit {
+            entry.access.set(access_before);
             return Some(Reply::Error(
                 "OOM command not allowed when used memory > 'maxmemory'",
             ));
         }
         if !sink.reserve_collection(key, bytes) {
+            entry.access.set(access_before);
             return Some(Reply::Error(
                 "MISCONF persistence backlog full or unavailable",
             ));

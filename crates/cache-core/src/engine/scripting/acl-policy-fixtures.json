@@ -1,0 +1,4661 @@
+{
+  "redis_version": "8.2.11",
+  "cases": [
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2438320d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276d6765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2438320d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276d6765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2438320d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276d6765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2438320d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276d6765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": false,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": false,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": true,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": true,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": false,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": false,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": true,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": true,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2438320d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276d6765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2438320d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276d6765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2438320d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276d6765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2438320d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276d6765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": false,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": false,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": true,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "7e612a"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": true,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": false,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": false,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": true,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": true,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": false,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": false,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": true,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": true,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2435380d0a45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2435380d0a45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2438320d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276d6765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2438320d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276d6765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2438320d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276d6765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2438320d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276d6765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": false,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": false,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": true,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b676574",
+        "2b736574",
+        "25527e612a",
+        "25577e622a"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": true,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": false,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": false,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": true,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": true,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": false,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": false,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": true,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": true,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2435380d0a45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2435380d0a45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2438320d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276d6765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2438320d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276d6765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2438320d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276d6765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2438320d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276d6765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": false,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": false,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": true,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "282b676574207e612a29",
+        "282b736574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": true,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520276765742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2435370d0a4552522041434c206661696c75726520696e207363726970743a204e6f207065726d697373696f6e7320746f206163636573732061206b65790d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2438310d0a4552522041434c206661696c75726520696e207363726970743a20557365722070726f626520686173206e6f207065726d697373696f6e7320746f2072756e2074686520277365742720636f6d6d616e640d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": false,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": false,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": true,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b6d676574",
+        "7e612a",
+        "282b6d676574207e622a29"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": true,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": false,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": false,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": true,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('GET','abc')",
+      "readonly": true,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": false,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": false,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": true,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','abc','v')",
+      "readonly": true,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": false,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": false,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": true,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('SET','bcd','v')",
+      "readonly": true,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": false,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": false,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": true,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('MGET','abc','bcd')",
+      "readonly": true,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('GET','abc').err",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2435380d0a45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('SET','abc','v').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2435380d0a45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2435380d0a45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('SET','bcd','v').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2435380d0a45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('MGET','abc','bcd').err",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": false,
+      "function": false,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": false,
+      "function": true,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('CLIENT','ID').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2434390d0a455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": false,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": false,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": true,
+      "function": false,
+      "wire": "2435380d0a45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.pcall('SET','abc','v','GET').err",
+      "readonly": true,
+      "function": true,
+      "wire": "2435380d0a45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": false,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": false,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": true,
+      "function": false,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "local ok,e=pcall(function() return redis.call('SET','abc','v') end); return ok",
+      "readonly": true,
+      "function": true,
+      "wire": "242d310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": false,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": false,
+      "function": true,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": true,
+      "function": false,
+      "wire": "3a310d0a"
+    },
+    {
+      "rules": [
+        "6f6e",
+        "6e6f70617373",
+        "2b6576616c",
+        "2b6576616c5f726f",
+        "2b6663616c6c",
+        "2b6663616c6c5f726f",
+        "2b40616c6c",
+        "7e2a"
+      ],
+      "script": "return redis.acl_check_cmd('AUTH','default','anything')",
+      "readonly": true,
+      "function": true,
+      "wire": "3a310d0a"
+    }
+  ]
+}

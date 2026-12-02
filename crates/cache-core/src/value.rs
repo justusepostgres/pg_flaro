@@ -1,9 +1,12 @@
 //! Typed immutable values with a versioned binary representation for persistence.
 mod hash;
+pub(crate) mod scan_index;
+mod set;
 use crate::engine::Bytes;
 pub use hash::Hash;
 use im::{OrdSet, Vector};
-use std::collections::{HashMap, HashSet};
+pub use set::Set;
+use std::collections::HashMap;
 // Reserve room for sparsely populated persistent-tree roots and vector chunks.
 pub(crate) const COLLECTION_BASE_MEMORY: usize = 8192;
 use std::{
@@ -28,17 +31,21 @@ impl Ord for Score {
 pub struct SortedSet {
     pub scores: HashMap<Bytes, Score>,
     pub order: OrdSet<(Score, Bytes)>,
+    pub(crate) scan: scan_index::ScanIndex,
 }
 impl SortedSet {
     pub fn insert(&mut self, member: Bytes, score: f64) {
         let score = Score(if score == 0.0 { 0.0 } else { score });
         if let Some(old) = self.scores.insert(member.clone(), score) {
             self.order.remove(&(old, member.clone()));
+        } else {
+            self.scan.insert(member.clone());
         }
         self.order.insert((score, member));
     }
     pub fn remove(&mut self, member: &[u8]) -> bool {
         if let Some((member, score)) = self.scores.remove_entry(member) {
+            self.scan.remove(&member);
             self.order.remove(&(score, member));
             true
         } else {
@@ -50,7 +57,7 @@ impl SortedSet {
 pub enum Collection {
     Hash(Hash),
     List(Vector<Bytes>),
-    Set(HashSet<Bytes>),
+    Set(Set),
     ZSet(SortedSet),
 }
 impl Collection {
@@ -58,7 +65,7 @@ impl Collection {
         match kind {
             1 => Self::Hash(Hash::default()),
             2 => Self::List(Vector::new()),
-            3 => Self::Set(HashSet::new()),
+            3 => Self::Set(Set::default()),
             4 => Self::ZSet(SortedSet::default()),
             _ => unreachable!(),
         }
@@ -151,6 +158,11 @@ impl Value {
                     .expect("removing fields reduces encoded size"),
             )
         })
+    }
+    /// Auxiliary member indexes are not part of the stable journal byte ledger.
+    pub(crate) fn scan_index_bytes(&self) -> usize {
+        self.collection()
+            .map_or(0, |data| if data.kind() == 2 { 0 } else { data.len() * 64 })
     }
     pub fn kind(&self) -> u8 {
         match self {
@@ -299,7 +311,7 @@ impl Value {
         }
         let memory = encoded_len
             + bytes
-            + data.len() * 160
+            + data.len() * (160 + if data.kind() == 2 { 0 } else { 64 })
             + COLLECTION_BASE_MEMORY
             + expiration_count * 160;
         Ok(Self::Collection {

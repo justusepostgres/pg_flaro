@@ -25,8 +25,8 @@ fn run(
     }
     let mut replace = false;
     let mut absolute = false;
-    let mut idle = false;
-    let mut frequency = false;
+    let mut idle = None;
+    let mut frequency = None;
     let mut i = 4;
     while i < args.len() {
         // Redis's option parser uses C-string comparisons.
@@ -35,14 +35,14 @@ fn run(
             replace = true;
         } else if eq(option, b"ABSTTL") {
             absolute = true;
-        } else if eq(option, b"IDLETIME") && i + 1 < args.len() && !frequency {
+        } else if eq(option, b"IDLETIME") && i + 1 < args.len() && frequency.is_none() {
             i += 1;
             let value = number(args[i])?;
             if value < 0 {
                 return Err(Reply::Error("ERR Invalid IDLETIME value, must be >= 0"));
             }
-            idle = true;
-        } else if eq(option, b"FREQ") && i + 1 < args.len() && !idle {
+            idle = Some(value);
+        } else if eq(option, b"FREQ") && i + 1 < args.len() && idle.is_none() {
             i += 1;
             let value = number(args[i])?;
             if !(0..=255).contains(&value) {
@@ -50,13 +50,15 @@ fn run(
                     "ERR Invalid FREQ value, must be >= 0 and <= 255",
                 ));
             }
-            frequency = true;
+            frequency = Some(value as u8);
         } else {
             return Err(SYNTAX);
         }
         i += 1;
     }
-    if !replace && engine.get(args[1], now).is_some() {
+    let access_before = engine.access_checkpoint(args[1]);
+    let existed = engine.lookup_key(args[1], now).is_some();
+    if !replace && existed {
         return Err(Reply::Error("BUSYKEY Target key name already exists."));
     }
     let ttl = number(args[2])?;
@@ -67,14 +69,18 @@ fn run(
     // Redis uses signed addition here; match its 64-bit deadline behavior.
     let expires = (ttl != 0).then(|| if absolute { ttl } else { ttl.wrapping_add(now) });
     if expires.is_some_and(|deadline| deadline <= now) {
-        if engine.get(args[1], now).is_none() {
+        if !existed {
             return Ok(Reply::Simple("OK"));
         }
-        return Ok(engine.apply_typed(vec![(args[1].to_vec(), None)], Reply::Simple("OK"), submit));
+        let reply = engine.apply_typed(vec![(args[1].to_vec(), None)], Reply::Simple("OK"), submit);
+        return Ok(super::super::strings::restore_on_error(
+            engine,
+            args[1],
+            access_before,
+            reply,
+        ));
     }
-    // All validation precedes admission. IDLETIME/FREQ are validated above;
-    // access/eviction metadata is not yet retained by this engine.
-    Ok(engine.apply_typed(
+    let reply = engine.apply_typed(
         vec![(
             args[1].to_vec(),
             Some(Entry {
@@ -84,6 +90,22 @@ fn run(
         )],
         Reply::Simple("OK"),
         submit,
+    );
+    if reply == Reply::Simple("OK") {
+        if let Some(entry) = engine.entries.get(args[1]) {
+            entry.access.set(super::super::access::Access::restored(
+                engine.access_policy,
+                now,
+                idle,
+                frequency,
+            ));
+        }
+    }
+    Ok(super::super::strings::restore_on_error(
+        engine,
+        args[1],
+        access_before,
+        reply,
     ))
 }
 fn number(value: &[u8]) -> Result<i64, Reply> {

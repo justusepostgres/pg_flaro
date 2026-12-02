@@ -33,6 +33,8 @@ pub struct Topology {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Transfer {
+    #[serde(default)]
+    pub copy: bool,
     pub token: u64,
     pub slot: u16,
     pub target: u16,
@@ -288,6 +290,9 @@ impl Topology {
             lines.push_str(&line);
             lines.push('\n');
         }
-        bulk(lines)
+        Reply::Verbatim {
+            format: *b"txt",
+            text: lines.into_bytes(),
+        }
     }
 }

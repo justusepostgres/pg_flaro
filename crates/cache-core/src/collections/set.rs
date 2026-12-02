@@ -42,10 +42,17 @@ pub(super) fn algebra(
 ) -> Reply {
     let store = cmd.ends_with("store");
     let keys = &a[if store { 2 } else { 1 }..];
+    let checkpoints = store.then(|| {
+        keys.iter()
+            .copied()
+            .chain(std::iter::once(a[1]))
+            .map(|key| (key, engine.access_checkpoint(key)))
+            .collect::<std::collections::HashMap<_, _>>()
+    });
     // Validate every input, even when an earlier empty input decides the result.
     let mut sets = Vec::new();
     for key in keys {
-        match engine.get(key, now).map(|e| &e.value) {
+        match engine.lookup_key(key, now).map(|e| &e.value) {
             None => sets.push(None),
             Some(v) => match v.collection() {
                 Some(Collection::Set(s)) => sets.push(Some(s)),
@@ -86,9 +93,18 @@ pub(super) fn algebra(
             Err(_) => return Reply::Error("ERR collection exceeds maximum size"),
         }
     };
-    engine.apply_typed(
+    if entry.is_some() {
+        engine.lookup_key(a[1], now);
+    }
+    let reply = engine.apply_typed(
         vec![(a[1].to_vec(), entry)],
         Reply::Integer(count as i64),
         submit,
-    )
+    );
+    if matches!(reply, Reply::Error(_) | Reply::OwnedError(_)) {
+        for (key, checkpoint) in checkpoints.unwrap() {
+            engine.restore_access(key, checkpoint);
+        }
+    }
+    reply
 }

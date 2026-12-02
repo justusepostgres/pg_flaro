@@ -1,10 +1,12 @@
 //! Redis byte glob syntax, using iterative star backtracking.
+#[derive(Clone)]
 enum Token {
     Star,
     Any,
     Byte(u8),
     Class([u64; 4], bool),
 }
+#[derive(Clone)]
 pub(crate) struct Pattern(Vec<Token>);
 impl Pattern {
     pub(crate) fn new(pattern: &[u8]) -> Self {

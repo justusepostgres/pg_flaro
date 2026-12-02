@@ -1,5 +1,25 @@
 //! Network thread: never calls PostgreSQL or pgrx APIs.
+mod authentication;
+mod busy;
+mod busy_network;
+mod catalog_commit;
+#[cfg(test)]
+mod client_audit_tests;
+#[cfg(test)]
+mod client_counter_tests;
+mod client_eviction;
+mod client_kill;
+mod client_list;
+#[cfg(test)]
+mod client_no_touch_tests;
+mod client_pause;
+#[cfg(test)]
+mod client_pause_dispatch_tests;
+mod client_registry;
 mod client_state;
+mod revocation;
+mod runtime_config;
+mod socket_options;
 mod transaction;
 use crate::{
     engine::{Engine, Mutation, Mutations},
@@ -352,6 +372,9 @@ struct Waiting {
     deadline: i64,
 }
 struct Client {
+    connection_metrics: Option<crate::server_info::Connection>,
+    paused: bool,
+    scripts: std::rc::Rc<std::cell::RefCell<crate::engine::scripting::Session>>,
     waiting: Option<Waiting>,
     yield_commands: bool,
     state: client_state::State,
@@ -365,14 +388,88 @@ struct Client {
     asking: bool,
 }
 impl Client {
+    fn new(
+        socket: TcpStream,
+        token: usize,
+        poll: Arc<Poller>,
+        scripts: std::rc::Rc<std::cell::RefCell<crate::engine::scripting::Session>>,
+        blocked: client_state::BlockedClients,
+        acl: crate::acl::Shared,
+    ) -> io::Result<Self> {
+        socket.set_nodelay(true)?;
+        socket.set_nonblocking(true)?;
+        let socket = RegisteredSocket::new(socket, token, poll)?;
+        let mut state = client_state::State::new();
+        state.transport.peer = Some(socket.peer_addr()?);
+        state.transport.local = Some(socket.local_addr()?);
+        state.transport.fd = socket.as_raw_fd();
+        state.blocked_clients = blocked;
+        state.acl = Some(crate::acl::Connection::new(acl));
+        Ok(Self {
+            connection_metrics: None,
+            paused: false,
+            scripts,
+            waiting: None,
+            yield_commands: false,
+            state,
+            socket,
+            input: Vec::new(),
+            output: Vec::new(),
+            written: 0,
+            closing: false,
+            writable: false,
+            readable: true,
+            asking: false,
+        })
+    }
+
+    fn snapshot_transport(&mut self) {
+        self.state.transport.buffers(
+            self.input.len(),
+            self.input.capacity(),
+            self.output.len(),
+            self.output.capacity(),
+            self.written,
+        );
+        self.state.transport.readable = self.readable;
+        self.state.transport.writable = self.writable;
+        self.state.transport.blocked = self.waiting.is_some() || self.paused;
+        self.state.transport.blocked_heap = self.waiting.as_ref().map_or(0, |waiting| {
+            waiting.keys.capacity() * std::mem::size_of::<crate::engine::Bytes>()
+                + waiting.keys.iter().map(|key| key.len()).sum::<usize>()
+        });
+        self.state.transport.closing = self.closing;
+    }
     fn commands(
         &mut self,
         engine: &mut Engine,
         sink: &mut Sink,
         cluster: &mut Option<crate::cluster::Cluster>,
         ready_collections: &HashMap<crate::engine::Bytes, u64>,
+        network: &mut busy_network::Network<'_>,
     ) -> io::Result<bool> {
-        if self.waiting.is_some() {
+        let previous = engine.access_no_touch;
+        let result = self.commands_inner(engine, sink, cluster, ready_collections, network);
+        engine.access_no_touch = previous;
+        network
+            .clients
+            .apply_config(network.clients.config.clone(), Some(self));
+        result
+    }
+
+    fn commands_inner(
+        &mut self,
+        engine: &mut Engine,
+        sink: &mut Sink,
+        cluster: &mut Option<crate::cluster::Cluster>,
+        ready_collections: &HashMap<crate::engine::Bytes, u64>,
+        network: &mut busy_network::Network<'_>,
+    ) -> io::Result<bool> {
+        self.snapshot_transport();
+        if self.state.acl.as_ref().is_some_and(|acl| acl.revoked()) {
+            return Err(io::ErrorKind::ConnectionAborted.into());
+        }
+        if self.waiting.is_some() || self.paused {
             let mut byte = [0];
             match self.socket.peek(&mut byte) {
                 Ok(0) => return Err(io::ErrorKind::ConnectionAborted.into()),
@@ -385,15 +482,47 @@ impl Client {
                 _ => {}
             }
         }
+        self.paused = false;
+        engine.expiration_paused = network.pause.current(now_ms()).is_some();
         let mut consumed = 0;
         let mut blocked = false;
         loop {
+            network
+                .clients
+                .apply_config(network.clients.config.clone(), Some(self));
+            if network.clients.evict_before_command(
+                engine.memory_limit(),
+                self.state.id,
+                network.blocked,
+                network.deferred,
+            ) {
+                if let Some(metrics) = &mut self.connection_metrics {
+                    metrics.evicted();
+                }
+                return Err(io::ErrorKind::ConnectionAborted.into());
+            }
+            engine.access_no_touch = self.state.no_touch;
+            self.snapshot_transport();
+            self.state.refresh_watch_status(engine);
+            if self.state.acl.as_ref().is_some_and(|acl| acl.revoked()) {
+                return Err(io::ErrorKind::ConnectionAborted.into());
+            }
             let mut inline_storage = Vec::new();
             match protocol::parse_command(&self.input[consumed..], &mut inline_storage) {
                 Ok(Some((args, n))) => {
+                    self.state
+                        .transport
+                        .arguments(&args, self.input[consumed] != b'*');
                     if args.is_empty() {
+                        self.state.transport.finish_command();
                         consumed += n;
                         continue;
+                    }
+                    if args[0].eq_ignore_ascii_case(b"INFO")
+                        || crate::engine::scripting::is_invocation(args[0])
+                    {
+                        engine.info = network.info_context(self.waiting.is_some() || self.paused);
+                        engine.info.cluster_enabled = cluster.is_some();
                     }
                     if let Some(error) = self.waiting.as_ref().and_then(|w| w.cancelled) {
                         let reply = if error {
@@ -401,9 +530,11 @@ impl Client {
                         } else {
                             crate::engine::blocking::null(args[0])
                         };
+                        self.state.command_counter.completed();
                         self.state.encode(&args, &reply, &mut self.output);
                         self.waiting = None;
                         self.asking = false;
+                        self.state.transport.finish_command();
                         consumed += n;
                         if self.yield_commands {
                             blocked = true;
@@ -411,15 +542,77 @@ impl Client {
                         }
                         continue;
                     }
-                    engine.expire_hash_fields(now_ms());
-                    if let Some(outcome) = transaction::handle(
+                    if !transaction::involves_transaction(&self.state, &args) {
+                        let error = crate::cluster::validate_command(&args)
+                            .err()
+                            .or_else(|| self.state.authorize(&args));
+                        if let Some(error) = error {
+                            self.state.encode(&args, &error, &mut self.output);
+                            self.waiting = None;
+                            self.asking = false;
+                            self.state.transport.finish_command();
+                            consumed += n;
+                            if self.output.len() > MAX_OUTPUT {
+                                return Err(io::Error::other("slow client output limit"));
+                            }
+                            if self.yield_commands {
+                                blocked = true;
+                                break;
+                            }
+                            continue;
+                        }
+                    }
+                    let now = now_ms();
+                    engine.expiration_paused = network.pause.current(now).is_some();
+                    self.paused = false;
+                    if engine.expiration_paused {
+                        // Admission errors precede pause handling. Transaction
+                        // errors still belong to the queue handler, which also
+                        // marks the queue dirty or discards a rejected EXEC.
+                        let admitted = crate::cluster::validate_command(&args).is_ok()
+                            && self
+                                .state
+                                .acl
+                                .as_ref()
+                                .is_none_or(|acl| acl.check_authorize(&args).is_none())
+                            && cluster.as_ref().is_none_or(|cluster| {
+                                cluster.route(&args, self.asking, engine, now).is_none()
+                            });
+                        let may_replicate = if args[0].eq_ignore_ascii_case(b"EXEC") {
+                            self.state
+                                .transaction
+                                .as_ref()
+                                .is_some_and(|tx| tx.may_replicate())
+                        } else {
+                            client_pause::may_replicate(engine, &self.scripts.borrow(), &args)
+                        };
+                        if admitted && network.pause.blocks(now, may_replicate) {
+                            self.paused = true;
+                            blocked = true;
+                            break;
+                        }
+                    }
+                    engine.expire_hash_fields(now);
+                    if args[0].eq_ignore_ascii_case(b"EXEC") {
+                        sink.capture(engine);
+                        sink.flush()?;
+                    }
+                    if let Some(outcome) = transaction::handle_serviced(
                         &mut self.state,
                         &args,
                         engine,
                         sink,
                         cluster,
                         self.asking,
+                        busy_network::Scripts {
+                            policy: None,
+                            session: &self.scripts,
+                            network: Some(network),
+                        },
                     ) {
+                        if self.scripts.borrow().is_stopping() {
+                            return Err(io::Error::other("session requires restart"));
+                        }
                         match outcome {
                             transaction::Outcome::Deferred => {
                                 blocked = true;
@@ -435,9 +628,14 @@ impl Client {
                         if self.state.transaction.is_none() {
                             self.asking = false;
                         }
+                        self.state.transport.finish_command();
                         consumed += n;
                         if self.output.len() > MAX_OUTPUT {
                             return Err(io::Error::other("slow client output limit"));
+                        }
+                        if self.state.close_after_reply {
+                            self.closing = true;
+                            break;
                         }
                         if self.yield_commands {
                             blocked = true;
@@ -451,6 +649,8 @@ impl Client {
                         && args[0].eq_ignore_ascii_case(b"GET")
                     {
                         engine.get_into(args[1], now_ms(), &mut self.output);
+                        self.state.command_counter.completed();
+                        self.state.transport.finish_command();
                         consumed += n;
                         if self.output.len() > MAX_OUTPUT {
                             return Err(io::Error::other("slow client output limit"));
@@ -465,6 +665,7 @@ impl Client {
                     // ASKING covers the next command or transaction; transaction
                     // lifetime is handled above.
                     self.asking = false;
+                    let mut routed = false;
                     let special = if args[0].eq_ignore_ascii_case(b"ASKING") && args.len() == 1 {
                         if cluster.is_some() {
                             self.asking = true;
@@ -472,6 +673,45 @@ impl Client {
                         } else {
                             Some(Reply::Error("ERR cluster support disabled"))
                         }
+                    } else if args[0].eq_ignore_ascii_case(b"ACL") {
+                        let mutation = args.get(1).is_some_and(|sub| {
+                            sub.eq_ignore_ascii_case(b"SETUSER")
+                                || sub.eq_ignore_ascii_case(b"DELUSER")
+                        });
+                        if mutation
+                            && self
+                                .state
+                                .acl
+                                .as_ref()
+                                .is_some_and(crate::acl::Connection::persistent)
+                        {
+                            if let Err(error) = sink.barrier(engine) {
+                                self.scripts.borrow().request_stop();
+                                return Err(error);
+                            }
+                        }
+                        let reply = self.state.execute_acl(&args);
+                        if self
+                            .state
+                            .acl
+                            .as_ref()
+                            .is_some_and(crate::acl::Connection::uncertain)
+                        {
+                            self.scripts.borrow().request_stop();
+                            return Err(io::Error::other("ACL catalog requires restart"));
+                        }
+                        Some(reply)
+                    } else if args[0].eq_ignore_ascii_case(b"CONFIG") {
+                        let reply = network.clients.config.execute(&args);
+                        if args[1].eq_ignore_ascii_case(b"RESETSTAT")
+                            && reply == Reply::Simple("OK")
+                        {
+                            let counters = &network.clients.counters;
+                            counters.reset_to(counters.snapshot());
+                        }
+                        Some(reply)
+                    } else if args[0].eq_ignore_ascii_case(b"AUTH") {
+                        Some(self.state.auth(&args, cluster.is_some()))
                     } else if args[0].eq_ignore_ascii_case(b"HELLO") {
                         Some(self.state.hello(&args, cluster.is_some()))
                     } else if args[0].eq_ignore_ascii_case(b"RESET") {
@@ -487,20 +727,59 @@ impl Client {
                             Reply::Error("ERR wrong number of arguments for 'time' command")
                         })
                     } else if args[0].eq_ignore_ascii_case(b"CLIENT") {
-                        Some(self.state.execute(&args))
+                        Some(
+                            if let Some(reply) = network.pause.execute(&args, now_ms()) {
+                                engine.expiration_paused =
+                                    network.pause.current(now_ms()).is_some();
+                                reply
+                            } else if client_kill::is_kill(&args) {
+                                let (reply, close) = client_kill::execute(
+                                    &self.state,
+                                    &args,
+                                    Some(network),
+                                    now_ms(),
+                                );
+                                self.state.close_after_reply |= close;
+                                reply
+                            } else if client_list::is_list(&args) {
+                                client_list::reply(
+                                    &mut self.state,
+                                    &args,
+                                    engine,
+                                    Some(network.clients),
+                                )
+                            } else {
+                                self.state.execute(&args)
+                            },
+                        )
                     } else if args[0].eq_ignore_ascii_case(b"COMMAND") {
                         Some(crate::cluster::command(&args))
                     } else if let Some(cluster) = cluster {
                         cluster
                             .execute(&args, engine, sink)
                             .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?
-                            .or_else(|| cluster.route(&args, asking, engine, now_ms()))
+                            .or_else(|| {
+                                let reply = cluster.route(&args, asking, engine, now_ms());
+                                routed = reply.is_some();
+                                reply
+                            })
                     } else if args[0].eq_ignore_ascii_case(b"CLUSTER") {
-                        Some(Reply::Error("ERR cluster support disabled"))
+                        Some(Reply::Error(
+                            "ERR This instance has cluster support disabled",
+                        ))
                     } else {
                         None
                     };
+                    let special = special.or_else(|| {
+                        self.state
+                            .acl
+                            .as_ref()
+                            .and_then(|acl| acl.command_error(&args))
+                    });
                     if let Some(reply) = special {
+                        if args[0].eq_ignore_ascii_case(b"SCRIPT") {
+                            self.scripts.borrow_mut().synchronize(engine);
+                        }
                         if reply == Reply::Error("MISCONF persistence backlog full or unavailable")
                             && sink.accepted < i64::MAX as u64
                         {
@@ -509,10 +788,18 @@ impl Client {
                             break;
                         }
                         self.waiting = None;
+                        if !routed {
+                            self.state.command_counter.completed();
+                        }
                         self.state.encode(&args, &reply, &mut self.output);
+                        self.state.transport.finish_command();
                         consumed += n;
                         if self.output.len() > MAX_OUTPUT {
                             return Err(io::Error::other("slow client output limit"));
+                        }
+                        if self.state.close_after_reply {
+                            self.closing = true;
+                            break;
                         }
                         if self.yield_commands {
                             blocked = true;
@@ -525,6 +812,8 @@ impl Client {
                         && args[0].eq_ignore_ascii_case(b"GET")
                     {
                         engine.get_into(args[1], now_ms(), &mut self.output);
+                        self.state.command_counter.completed();
+                        self.state.transport.finish_command();
                         consumed += n;
                         if self.output.len() > MAX_OUTPUT {
                             return Err(io::Error::other("slow client output limit"));
@@ -537,8 +826,13 @@ impl Client {
                     }
                     #[cfg(feature = "io-diagnostics")]
                     if args.len() == 1 && args[0].eq_ignore_ascii_case(b"PGCACHE.IOSTATS") {
-                        Reply::Bulk(Some(crate::io_diagnostics::snapshot().into_bytes()))
-                            .encode(&mut self.output);
+                        self.state.command_counter.completed();
+                        self.state.encode(
+                            &args,
+                            &Reply::Bulk(Some(crate::io_diagnostics::snapshot().into_bytes())),
+                            &mut self.output,
+                        );
+                        self.state.transport.finish_command();
                         consumed += n;
                         if self.output.len() > MAX_OUTPUT {
                             return Err(io::Error::other("slow client output limit"));
@@ -551,10 +845,6 @@ impl Client {
                     }
                     let now = now_ms();
                     let pop = crate::engine::blocking::supported(args[0]);
-                    let timed_out = self
-                        .waiting
-                        .as_ref()
-                        .is_some_and(|w| w.deadline != 0 && now >= w.deadline);
                     let ready_key = self.waiting.as_ref().and_then(|waiting| {
                         waiting
                             .keys
@@ -568,6 +858,14 @@ impl Client {
                             .min_by_key(|key| ready_collections.get(*key).copied())
                             .cloned()
                     });
+                    // Redis serves keys made ready by a completed command before
+                    // its next timeout sweep. A long script can cross a waiter's
+                    // deadline while producing the value that should wake it.
+                    let timed_out = ready_key.is_none()
+                        && self
+                            .waiting
+                            .as_ref()
+                            .is_some_and(|w| w.deadline != 0 && now >= w.deadline);
                     let reply = if timed_out {
                         crate::engine::blocking::null(args[0])
                     } else if self.waiting.is_some() {
@@ -583,15 +881,57 @@ impl Client {
                     } else if args[0].eq_ignore_ascii_case(b"QUIT") {
                         self.closing = true;
                         Reply::Simple("OK")
+                    } else if args[0].eq_ignore_ascii_case(b"FUNCTION") {
+                        if let Err(error) = crate::cluster::validate_command(&args) {
+                            error
+                        } else {
+                            let mutating = [b"LOAD".as_slice(), b"DELETE", b"FLUSH", b"RESTORE"]
+                                .iter()
+                                .any(|sub| args[1].eq_ignore_ascii_case(sub));
+                            if mutating && self.scripts.borrow().catalog_persistent() {
+                                if let Err(error) = sink.barrier(engine) {
+                                    self.scripts.borrow().request_stop();
+                                    return Err(error);
+                                }
+                            }
+                            let reply = self.scripts.borrow_mut().manage_functions(&args);
+                            if self.scripts.borrow().is_stopping() {
+                                return Err(io::Error::other("Function catalog requires restart"));
+                            }
+                            reply
+                        }
+                    } else if crate::engine::scripting::is_kill(&args) {
+                        self.scripts.borrow().kill()
+                    } else if crate::engine::scripting::is_invocation(args[0]) {
+                        sink.capture(engine);
+                        sink.flush()?;
+                        busy_network::Scripts {
+                            policy: self.state.policy(&args),
+                            session: &self.scripts,
+                            network: Some(network),
+                        }
+                        .execute(
+                            engine,
+                            &args,
+                            cluster.as_ref().map(|cluster| (cluster, asking)),
+                            now,
+                            |m| sink.submit(m),
+                        )
                     } else {
                         engine
                             .execute_collection_in_place(&args, now, sink)
                             .unwrap_or_else(|| engine.execute(&args, now, |m| sink.submit(m)))
                     };
+                    if args[0].eq_ignore_ascii_case(b"SCRIPT") {
+                        self.scripts.borrow_mut().synchronize(engine);
+                    }
                     if reply == Reply::Error("MISCONF persistence backlog full or unavailable")
                         && sink.accepted < i64::MAX as u64
+                        && !crate::engine::scripting::is_invocation(args[0])
                     {
-                        // Admission has changed no state. Keep this command in
+                        // Script data rolls back on rejection, but Lua library
+                        // state (e.g. RNG) does not. Never replay it implicitly.
+                        // Ordinary admission has changed no state. Keep this command in
                         // the bounded input buffer until persistence makes room;
                         // read interest is disabled while it is deferred. Other
                         // connections can still read. Sequence exhaustion is
@@ -619,6 +959,8 @@ impl Client {
                         break;
                     }
                     self.waiting = None;
+                    self.state.command_counter.completed();
+                    self.state.transport.finish_command();
                     consumed += n;
                     self.state.encode(&args, &reply, &mut self.output);
                     if self.output.len() > MAX_OUTPUT {
@@ -634,13 +976,19 @@ impl Client {
                 }
                 Ok(None) => break,
                 Err(error) => {
-                    Reply::OwnedError(format!("ERR Protocol error: {error}"))
-                        .encode(&mut self.output);
+                    self.state.encode(
+                        &[],
+                        &Reply::OwnedError(format!("ERR Protocol error: {error}")),
+                        &mut self.output,
+                    );
                     self.closing = true;
                     break;
                 }
             };
         }
+        // Parsed argument containers are dropped even when the wire frame is
+        // retained for a blocked command or a deferred persistence retry.
+        self.state.transport.command_heap = 0;
         self.input.drain(..consumed);
         Ok(blocked)
     }
@@ -650,11 +998,12 @@ impl Client {
         sink: &mut Sink,
         cluster: &mut Option<crate::cluster::Cluster>,
         ready_collections: &HashMap<crate::engine::Bytes, u64>,
+        network: &mut busy_network::Network<'_>,
     ) -> io::Result<bool> {
         let mut chunk = [0u8; 8192];
         let mut budget: usize = 64 * 1024;
         loop {
-            if self.commands(engine, sink, cluster, ready_collections)? {
+            if self.commands(engine, sink, cluster, ready_collections, network)? {
                 return Ok(true);
             }
             if self.input.len() > protocol::MAX_TRANSFER_FRAME {
@@ -676,11 +1025,13 @@ impl Client {
                     break;
                 }
                 Ok(n) => {
+                    self.received(n);
                     self.input.extend_from_slice(&chunk[..n]);
                     budget = budget.saturating_sub(n);
                     if n < chunk.len() {
                         // Level readiness reports unread or newly arriving bytes.
-                        let blocked = self.commands(engine, sink, cluster, ready_collections)?;
+                        let blocked =
+                            self.commands(engine, sink, cluster, ready_collections, network)?;
                         if self.input.len() > protocol::MAX_TRANSFER_FRAME {
                             return Err(io::Error::other("input limit"));
                         }
@@ -694,7 +1045,20 @@ impl Client {
         }
         Ok(false)
     }
+    fn received(&mut self, bytes: usize) {
+        self.state.transport.received(bytes);
+        if let Some(metrics) = &self.connection_metrics {
+            metrics.received(bytes);
+        }
+    }
+    fn sent(&mut self, bytes: usize) {
+        self.state.transport.sent(bytes);
+        if let Some(metrics) = &self.connection_metrics {
+            metrics.sent(bytes);
+        }
+    }
     fn write(&mut self) -> io::Result<()> {
+        self.snapshot_transport();
         while self.written < self.output.len() {
             #[cfg(feature = "io-diagnostics")]
             let result = crate::io_diagnostics::measure(true, || {
@@ -704,14 +1068,21 @@ impl Client {
             let result = self.socket.write(&self.output[self.written..]);
             match result {
                 Ok(0) => return Err(io::ErrorKind::WriteZero.into()),
-                Ok(n) => self.written += n,
-                Err(e) if e.kind() == io::ErrorKind::WouldBlock => return Ok(()),
+                Ok(n) => {
+                    self.sent(n);
+                    self.written += n;
+                }
+                Err(e) if e.kind() == io::ErrorKind::WouldBlock => {
+                    self.snapshot_transport();
+                    return Ok(());
+                }
                 Err(e) if e.kind() == io::ErrorKind::Interrupted => continue,
                 Err(e) => return Err(e),
             }
         }
         self.output.clear();
         self.written = 0;
+        self.snapshot_transport();
         Ok(())
     }
 }
@@ -726,21 +1097,69 @@ pub fn serve(
 }
 pub fn serve_cluster(
     address: SocketAddr,
+    engine: Engine,
+    sink: Sink,
+    stop: Arc<AtomicBool>,
+    cluster: Option<crate::cluster::Cluster>,
+) -> io::Result<()> {
+    serve_catalog(address, engine, sink, stop, cluster, None)
+}
+pub fn serve_catalog(
+    address: SocketAddr,
+    engine: Engine,
+    sink: Sink,
+    stop: Arc<AtomicBool>,
+    cluster: Option<crate::cluster::Cluster>,
+    catalog: Option<crate::function_store::Catalog>,
+) -> io::Result<()> {
+    serve_catalogs(
+        address,
+        engine,
+        sink,
+        stop,
+        cluster,
+        Catalogs {
+            functions: catalog,
+            acl: None,
+        },
+    )
+}
+#[derive(Default)]
+pub struct Catalogs {
+    pub functions: Option<crate::function_store::Catalog>,
+    pub acl: Option<crate::acl_store::Catalog>,
+}
+pub fn serve_catalogs(
+    address: SocketAddr,
     mut engine: Engine,
     mut sink: Sink,
     stop: Arc<AtomicBool>,
     mut cluster: Option<crate::cluster::Cluster>,
+    catalogs: Catalogs,
 ) -> io::Result<()> {
     #[cfg(feature = "io-diagnostics")]
     let _diagnostics = crate::io_diagnostics::Session::start();
+    // Validate and compile stored libraries before opening the client listener.
+    let mut session = crate::engine::scripting::Session::new(stop.clone());
+    if let Some(catalog) = catalogs.functions {
+        session.restore_functions(catalog)?;
+    }
+    let acl = match catalogs.acl {
+        Some(catalog) => crate::acl::persistence::Store::restore(catalog)?,
+        None => crate::acl::persistence::Store::memory(),
+    };
+    let acl = std::rc::Rc::new(std::cell::RefCell::new(acl));
     let listener = TcpListener::bind(address)?;
     listener.set_nonblocking(true)?;
     let poll = Arc::new(Poller::new()?);
     let listener = RegisteredSocket::new(listener, 0, poll.clone())?;
     let mut events = Events::new();
-    let mut clients = HashMap::<usize, Client>::new();
+    let mut clients = client_registry::Registry::default();
+    let scripts = std::rc::Rc::new(std::cell::RefCell::new(session));
     let blocked_clients: client_state::BlockedClients = Default::default();
     let mut next = 1usize;
+    let mut pause = client_pause::Pause::default();
+    let mut acl_revision = acl.borrow().revision();
     let mut reaped = Instant::now();
     let mut deferred = HashSet::new();
     let mut ready = Vec::with_capacity(256);
@@ -761,6 +1180,16 @@ pub fn serve_cluster(
             })),
         )?;
         retry_now = false;
+        revocation::sweep(
+            &acl,
+            &mut acl_revision,
+            &mut clients,
+            &blocked_clients,
+            &mut deferred,
+        );
+        engine.expiration_paused = pause.current(now_ms()).is_some();
+        clients.expire_idle(now_ms(), &blocked_clients, &mut deferred);
+        clients.enforce_memory_limit(engine.memory_limit(), &blocked_clients, &mut deferred);
         if reaped.elapsed() >= Duration::from_secs(1) {
             engine.reap(now_ms());
             reaped = Instant::now();
@@ -788,61 +1217,71 @@ pub fn serve_cluster(
         ready.dedup_by_key(|(token, _)| *token);
         let mut waiter_count = clients.values().filter(|c| c.waiting.is_some()).count();
         for (ready_index, &(token, readable)) in ready.iter().enumerate() {
+            if stop.load(Ordering::Acquire) {
+                break;
+            }
             if token == 0 {
-                loop {
-                    match listener.accept() {
-                        Ok((socket, _)) => {
-                            if clients.len() >= MAX_CLIENTS {
-                                continue;
-                            }
-                            socket.set_nodelay(true)?;
-                            let token = next;
-                            next = next
-                                .checked_add(1)
-                                .ok_or_else(|| io::Error::other("token overflow"))?;
-                            socket.set_nonblocking(true)?;
-                            let socket = RegisteredSocket::new(socket, token, poll.clone())?;
-                            clients.insert(
-                                token,
-                                Client {
-                                    waiting: None,
-                                    yield_commands: false,
-                                    state: {
-                                        let mut state = client_state::State::new();
-                                        state.blocked_clients = blocked_clients.clone();
-                                        state
-                                    },
-                                    socket,
-                                    input: Vec::new(),
-                                    output: Vec::new(),
-                                    written: 0,
-                                    closing: false,
-                                    writable: false,
-                                    readable: true,
-                                    asking: false,
-                                },
-                            );
-                        }
-                        Err(e) if e.kind() == io::ErrorKind::WouldBlock => break,
-                        Err(e) if e.kind() == io::ErrorKind::Interrupted => continue,
-                        Err(e) => return Err(e),
-                    }
+                busy_network::Network {
+                    pause: &mut pause,
+                    listener: &listener,
+                    poll: &poll,
+                    clients: &mut clients,
+                    next: &mut next,
+                    scripts: &scripts,
+                    blocked: &blocked_clients,
+                    acl: &acl,
+                    deferred: &mut deferred,
+                    active: 0,
+                    cursor: 0,
+                    failure: None,
                 }
+                .accept(cluster.is_some())?;
                 continue;
             }
             let has_waiters = waiter_count != 0;
             let accepted_before = sink.accepted;
-            let Some(client) = clients.get_mut(&token) else {
+            let Some(mut client) = clients.detach(&token) else {
                 continue;
             };
             let was_waiting = client.waiting.is_some();
             client.yield_commands = has_waiters;
             sink.track_ready = has_waiters;
-            let read_result = if readable && !client.closing {
-                client.read(&mut engine, &mut sink, &mut cluster, &ready_collections)
-            } else {
-                Ok(false)
+            let read_result = {
+                let mut network = busy_network::Network {
+                    pause: &mut pause,
+                    listener: &listener,
+                    poll: &poll,
+                    clients: &mut clients,
+                    next: &mut next,
+                    scripts: &scripts,
+                    blocked: &blocked_clients,
+                    acl: &acl,
+                    deferred: &mut deferred,
+                    active: 1,
+                    cursor: 0,
+                    failure: None,
+                };
+                let result = if readable && !client.closing {
+                    client.read(
+                        &mut engine,
+                        &mut sink,
+                        &mut cluster,
+                        &ready_collections,
+                        &mut network,
+                    )
+                } else {
+                    Ok(false)
+                };
+                match network.failure.take() {
+                    Some(error) => Err(io::Error::new(io::ErrorKind::InvalidData, error)),
+                    None => result,
+                }
             };
+            waiter_count = clients
+                .values()
+                .filter(|client| client.waiting.is_some())
+                .count()
+                + usize::from(was_waiting);
             if read_result
                 .as_ref()
                 .is_err_and(|e| e.kind() == io::ErrorKind::InvalidData)
@@ -860,6 +1299,15 @@ pub fn serve_cluster(
                 }
             }
             let unblocks = std::mem::take(&mut client.state.unblocks);
+            clients.insert(token, client);
+            if clients.enforce_memory_limit(engine.memory_limit(), &blocked_clients, &mut deferred)
+                != 0
+            {
+                waiter_count = clients
+                    .values()
+                    .filter(|client| client.waiting.is_some())
+                    .count();
+            }
             for (id, error) in unblocks {
                 if let Some(target) = blocked_clients.borrow_mut().remove(&id) {
                     if let Some(waiting) = clients.get_mut(&target).and_then(|c| c.waiting.as_mut())
@@ -905,6 +1353,13 @@ pub fn serve_cluster(
         }
         // Small writes share a bounded staging window to avoid waking the
         // persistence thread on every socket poll. Reservations cover staging.
+        revocation::sweep(
+            &acl,
+            &mut acl_revision,
+            &mut clients,
+            &blocked_clients,
+            &mut deferred,
+        );
         sink.flush_if_due(&engine)?;
         for (token, read_result) in serviced.drain(..) {
             let Some(client) = clients.get_mut(&token) else {
@@ -936,8 +1391,11 @@ pub fn serve_cluster(
                 if let Some(client) = clients.remove(&token) {
                     blocked_clients.borrow_mut().remove(&client.state.id);
                 }
+            } else {
+                clients.refresh_eviction(token);
             }
         }
+        clients.enforce_memory_limit(engine.memory_limit(), &blocked_clients, &mut deferred);
         if !clients.values().any(|c| c.waiting.is_some()) {
             ready_collections.clear();
         }

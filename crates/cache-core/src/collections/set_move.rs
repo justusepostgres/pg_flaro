@@ -16,13 +16,16 @@ fn run(
     now: i64,
     submit: &mut impl FnMut(Mutations) -> bool,
 ) -> Result<Reply> {
-    let Some(source) = engine.get(a[1], now) else {
+    let source_access = engine.access_checkpoint(a[1]);
+    let destination_access = engine.access_checkpoint(a[2]);
+    let source = engine.lookup_key(a[1], now);
+    let destination = engine.lookup_key(a[2], now);
+    let Some(source) = source else {
         return Ok(Reply::Integer(0));
     };
     let Some(Collection::Set(source_set)) = source.value.collection() else {
         return Err(WRONGTYPE);
     };
-    let destination = engine.get(a[2], now);
     if destination.is_some_and(|entry| entry.value.kind() != 3) {
         return Err(WRONGTYPE);
     }
@@ -36,7 +39,7 @@ fn run(
     let mut changes = vec![(a[1].to_vec(), source_entry)];
     let mut target = match destination.and_then(|entry| entry.value.collection()) {
         Some(Collection::Set(set)) => set.clone(),
-        _ => std::collections::HashSet::new(),
+        _ => crate::value::Set::default(),
     };
     if target.insert(a[3].into()) {
         changes.push((
@@ -44,12 +47,14 @@ fn run(
             entry(target, destination.and_then(|entry| entry.expires_at_ms))?,
         ));
     }
-    Ok(engine.apply_typed(changes, Reply::Integer(1), submit))
+    let reply = engine.apply_typed(changes, Reply::Integer(1), submit);
+    if matches!(reply, Reply::Error(_) | Reply::OwnedError(_)) {
+        engine.restore_access(a[1], source_access);
+        engine.restore_access(a[2], destination_access);
+    }
+    Ok(reply)
 }
-fn entry(
-    set: std::collections::HashSet<crate::engine::Bytes>,
-    expires_at_ms: Option<i64>,
-) -> Result<Option<Entry>> {
+fn entry(set: crate::value::Set, expires_at_ms: Option<i64>) -> Result<Option<Entry>> {
     if set.is_empty() {
         return Ok(None);
     }

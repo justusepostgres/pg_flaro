@@ -34,7 +34,8 @@ pub(super) fn run(
 ) -> Result<Reply, Reply> {
     let store = eq(a[0], b"GEOSEARCHSTORE");
     let index = if store { 2 } else { 1 };
-    let source = match engine.get(a[index], now) {
+    let source_access = engine.access_checkpoint(a[index]);
+    let source = match engine.lookup_key(a[index], now) {
         None => None,
         Some(entry) => match entry.value.collection() {
             Some(Collection::ZSet(zset)) => Some(zset),
@@ -96,6 +97,11 @@ pub(super) fn run(
         results.truncate(count);
     }
     if let Some(destination) = options.destination {
+        let destination_access = if a[destination] == a[index] {
+            source_access
+        } else {
+            engine.access_checkpoint(a[destination])
+        };
         let count = results.len();
         let entry = if count == 0 {
             None
@@ -113,11 +119,19 @@ pub(super) fn run(
         if entry.is_none() && engine.get(a[destination], now).is_none() {
             return Ok(Reply::Integer(0));
         }
-        return Ok(engine.apply_typed(
+        if entry.is_some() {
+            engine.lookup_key(a[destination], now);
+        }
+        let reply = engine.apply_typed(
             vec![(a[destination].to_vec(), entry)],
             Reply::Integer(count as i64),
             submit,
-        ));
+        );
+        if matches!(reply, Reply::Error(_) | Reply::OwnedError(_)) {
+            engine.restore_access(a[index], source_access);
+            engine.restore_access(a[destination], destination_access);
+        }
+        return Ok(reply);
     }
     let mut bytes = 32usize;
     let mut reply = Vec::new();

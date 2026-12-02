@@ -44,10 +44,16 @@ pub(super) fn flags(name: &str, ordinal: usize) -> &'static [&'static str] {
         "decrby" => &["RW", "access", "update"],
         "del" => &["RM", "delete"],
         "dump" => &["RO", "access"],
+        "eval" => &["RW", "access", "update"],
+        "eval_ro" => &["RO", "access"],
+        "evalsha" => &["RW", "access", "update"],
+        "evalsha_ro" => &["RO", "access"],
         "exists" => &["RO"],
         "expire" => &["RW", "update"],
         "expireat" => &["RW", "update"],
         "expiretime" => &["RO", "access"],
+        "fcall" => &["RW", "access", "update"],
+        "fcall_ro" => &["RO", "access"],
         "geoadd" => &["RW", "update"],
         "geodist" => &["RO", "access"],
         "geohash" => &["RO", "access"],
@@ -134,8 +140,18 @@ pub(super) fn flags(name: &str, ordinal: usize) -> &'static [&'static str] {
         "lset" => &["RW", "update"],
         "ltrim" => &["RW", "delete"],
         "mget" => &["RO", "access"],
+        "migrate" => {
+            if ordinal == 0 {
+                &["RW", "access", "delete"]
+            } else {
+                &["RW", "access", "delete", "incomplete"]
+            }
+        }
         "mset" => &["OW", "update"],
         "msetnx" => &["OW", "insert"],
+        "object|freq" => &["RO"],
+        "object|idletime" => &["RO"],
+        "object|refcount" => &["RO"],
         "persist" => &["RW", "update"],
         "pexpire" => &["RW", "update"],
         "pexpireat" => &["RW", "update"],

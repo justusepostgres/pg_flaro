@@ -21,10 +21,13 @@ fn ready() -> bool {
     schema_ready() && Spi::get_one::<bool>("SELECT NOT pg_is_in_recovery() AND EXISTS(SELECT FROM pg_attribute WHERE attrelid=to_regclass('cache_journal.entries') AND attname='data_type' AND NOT attisdropped)").unwrap().unwrap()
 }
 
-pub(crate) fn persist(writes: &PendingWrites, metrics: &PersistenceMetrics) {
-    if writes.is_empty() {
-        return;
-    }
+pub(crate) fn persist_with_catalog(
+    writes: &PendingWrites,
+    metrics: &PersistenceMetrics,
+    catalog: super::storage::CatalogUpdates<'_>,
+) {
+    // Store handles catalog-only transactions before dispatching here.
+    assert!(!writes.is_empty());
     let started = Instant::now();
     let mutations: Vec<_> = writes.mutations().cloned().collect();
     let batches: Vec<_> = pg_cache_core::journal::batch_ranges(&mutations)
@@ -40,6 +43,11 @@ pub(crate) fn persist(writes: &PendingWrites, metrics: &PersistenceMetrics) {
         let (appended, timing) = BackgroundWorker::transaction(|| {
             let mut timing = AppendTiming::default();
             let appended = append(writes.sequence().unwrap() as i64, &batches, &mut timing);
+            // A capacity retry must not publish the catalog by itself. Only
+            // the transaction that appends the data may update its libraries.
+            if appended {
+                catalog.save_in_transaction();
+            }
             (appended, timing)
         });
         let append_us = append_started.elapsed().as_micros() as u64;

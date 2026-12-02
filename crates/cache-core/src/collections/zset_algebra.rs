@@ -36,9 +36,19 @@ fn run(
     }
     let count = key_count(a, index).ok_or(SYNTAX)?;
     let start = index + 1;
+    let checkpoints: std::collections::HashMap<_, _> = if store {
+        a[start..start + count]
+            .iter()
+            .copied()
+            .chain(std::iter::once(a[1]))
+            .map(|key| (key, engine.access_checkpoint(key)))
+            .collect()
+    } else {
+        Default::default()
+    };
     let mut inputs = Vec::with_capacity(count);
     for key in &a[start..start + count] {
-        let data = match engine.get(key, now) {
+        let data = match engine.lookup_key(key, now) {
             None => None,
             Some(entry) => match entry.value.collection() {
                 Some(data @ (Collection::Set(_) | Collection::ZSet(_))) => Some(data),
@@ -82,8 +92,10 @@ fn run(
             };
             i += 2;
         } else if cardinality && a[i].eq_ignore_ascii_case(b"LIMIT") && i + 1 < a.len() {
-            limit = u64::try_from(integer(a[i + 1])?)
-                .map_err(|_| Reply::Error("ERR LIMIT can't be negative"))?;
+            limit = u64::try_from(
+                integer(a[i + 1]).map_err(|_| Reply::Error("ERR LIMIT can't be negative"))?,
+            )
+            .map_err(|_| Reply::Error("ERR LIMIT can't be negative"))?;
             i += 2;
         } else {
             return Err(SYNTAX);
@@ -158,11 +170,20 @@ fn run(
     if entry.is_none() && engine.get(a[1], now).is_none() {
         return Ok(Reply::Integer(0));
     }
-    Ok(engine.apply_typed(
+    if entry.is_some() {
+        engine.lookup_key(a[1], now);
+    }
+    let reply = engine.apply_typed(
         vec![(a[1].to_vec(), entry)],
         Reply::Integer(count as i64),
         submit,
-    ))
+    );
+    if matches!(reply, Reply::Error(_) | Reply::OwnedError(_)) {
+        for (key, access) in checkpoints {
+            engine.restore_access(key, access);
+        }
+    }
+    Ok(reply)
 }
 
 #[derive(Clone, Copy)]

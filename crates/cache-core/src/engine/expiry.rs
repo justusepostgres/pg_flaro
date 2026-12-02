@@ -93,7 +93,8 @@ fn set_expiry(
             String::from_utf8_lossy(args[0]).to_ascii_lowercase()
         ));
     };
-    let Some(old) = engine.get(args[1], now) else {
+    let access_before = engine.access_checkpoint(args[1]);
+    let Some(old) = engine.lookup_key(args[1], now) else {
         return Reply::Integer(0);
     };
     let previous = old.expires_at_ms;
@@ -111,7 +112,8 @@ fn set_expiry(
         entry.expires_at_ms = Some(deadline);
         Some(entry)
     };
-    engine.apply_typed(vec![(args[1].to_vec(), entry)], Reply::Integer(1), submit)
+    let reply = engine.apply_typed(vec![(args[1].to_vec(), entry)], Reply::Integer(1), submit);
+    super::strings::restore_on_error(engine, args[1], access_before, reply)
 }
 
 #[cfg(test)]

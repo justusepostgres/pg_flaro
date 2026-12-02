@@ -183,7 +183,7 @@ fn build(kind: u8, items: Vec<Item>) -> Result<Value> {
         ),
         3 => {
             let count = items.len();
-            let set: std::collections::HashSet<_> = items
+            let set: crate::value::Set = items
                 .into_iter()
                 .map(|(value, _, _)| value.into())
                 .collect();

@@ -1,7 +1,7 @@
 //! String operations that prepare mutations before persistence admission.
 use super::{eq, integer, Engine, Entry, Mutations, ARITY};
 use crate::{collections::WRONGTYPE, protocol::Reply};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 const INTEGER: Reply = Reply::Error("ERR value is not an integer or out of range");
 
@@ -18,7 +18,7 @@ pub(super) fn execute(
         3
     } else if eq(name, b"GETRANGE") || eq(name, b"SUBSTR") || eq(name, b"SETRANGE") {
         4
-    } else if eq(name, b"MSETNX") {
+    } else if eq(name, b"MSETNX") || eq(name, b"MSET") {
         0
     } else {
         return None;
@@ -26,7 +26,15 @@ pub(super) fn execute(
     if (arity != 0 && args.len() != arity)
         || (arity == 0 && (args.len() < 3 || args.len().is_multiple_of(2)))
     {
-        return Some(ARITY);
+        return Some(if arity == 0 {
+            Reply::Error(if eq(name, b"MSET") {
+                "ERR wrong number of arguments for 'mset' command"
+            } else {
+                "ERR wrong number of arguments for 'msetnx' command"
+            })
+        } else {
+            ARITY
+        });
     }
     Some(execute_valid(engine, args, now, submit))
 }
@@ -38,13 +46,19 @@ fn execute_valid(
     submit: &mut impl FnMut(Mutations) -> bool,
 ) -> Reply {
     let name = args[0];
-    if eq(name, b"MSETNX") {
-        if args[1..]
-            .chunks_exact(2)
-            .any(|p| engine.get(p[0], now).is_some())
+    if eq(name, b"MSETNX") || eq(name, b"MSET") {
+        let nx = eq(name, b"MSETNX");
+        if nx
+            && args[1..]
+                .chunks_exact(2)
+                .any(|p| engine.lookup_key(p[0], now).is_some())
         {
             return Reply::Integer(0);
         }
+        let mut seen: HashSet<&[u8]> = args[1..]
+            .chunks_exact(2)
+            .filter_map(|pair| engine.get(pair[0], now).map(|_| pair[0]))
+            .collect();
         // Last occurrence wins, but existence is checked against the original
         // dataset, not earlier pairs within this atomic command.
         let changes: HashMap<Vec<u8>, Option<Entry>> = args[1..]
@@ -59,11 +73,25 @@ fn execute_valid(
                 )
             })
             .collect();
-        return engine.apply_typed(changes.into_iter().collect(), Reply::Integer(1), submit);
+        let success = if nx {
+            Reply::Integer(1)
+        } else {
+            Reply::Simple("OK")
+        };
+        let reply = engine.apply_typed(changes.into_iter().collect(), success, submit);
+        if matches!(reply, Reply::Simple("OK") | Reply::Integer(1)) {
+            // Redis inserts pairs sequentially. Repeated keys access the value
+            // created by an earlier pair, even though admission is atomic here.
+            for pair in args[1..].chunks_exact(2) {
+                if !seen.insert(pair[0]) {
+                    engine.lookup_key(pair[0], now);
+                }
+            }
+        }
+        return reply;
     }
-    let old = engine.get(args[1], now);
     if eq(name, b"SETNX") {
-        return if old.is_some() {
+        return if engine.lookup_key(args[1], now).is_some() {
             Reply::Integer(0)
         } else {
             on_success(
@@ -87,6 +115,8 @@ fn execute_valid(
     } else {
         None
     };
+    let access_before = engine.access_checkpoint(args[1]);
+    let old = engine.lookup_key(args[1], now);
     if old.is_some_and(|e| e.value.kind() != 0) {
         return WRONGTYPE;
     }
@@ -95,13 +125,16 @@ fn execute_valid(
             None => Reply::Bulk(None),
             Some(old) => {
                 let reply = Reply::Bulk(Some(old.value.to_vec()));
-                engine.apply_typed(vec![(args[1].to_vec(), None)], reply, submit)
+                let reply = engine.apply_typed(vec![(args[1].to_vec(), None)], reply, submit);
+                restore_on_error(engine, args[1], access_before, reply)
             }
         };
     }
     if eq(name, b"GETSET") {
         let reply = Reply::Bulk(old.map(|e| e.value.to_vec()));
-        return on_success(engine.put(args[1], args[2], None, submit), reply);
+        engine.lookup_key(args[1], now);
+        let reply = on_success(engine.put(args[1], args[2], None, submit), reply);
+        return restore_on_error(engine, args[1], access_before, reply);
     }
     let (start, end) = indexes.expect("range command has parsed indexes");
     let len = old.map_or(0, |e| e.value.len());
@@ -140,10 +173,23 @@ fn execute_valid(
     }
     value.resize(new_len, 0);
     value[start as usize..start as usize + args[3].len()].copy_from_slice(args[3]);
-    on_success(
+    let reply = on_success(
         engine.put(args[1], &value, expiry, submit),
         Reply::Integer(new_len as i64),
-    )
+    );
+    restore_on_error(engine, args[1], access_before, reply)
+}
+
+pub(super) fn restore_on_error(
+    engine: &mut Engine,
+    key: &[u8],
+    access: Option<super::access::Access>,
+    reply: Reply,
+) -> Reply {
+    if matches!(reply, Reply::Error(_) | Reply::OwnedError(_)) {
+        engine.restore_access(key, access);
+    }
+    reply
 }
 
 fn on_success(result: Reply, reply: Reply) -> Reply {

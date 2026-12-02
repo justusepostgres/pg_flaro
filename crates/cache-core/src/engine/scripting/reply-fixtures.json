@@ -1,0 +1,1469 @@
+{
+  "redis_version": "8.2.11",
+  "cases": [
+    {
+      "expression": "nil",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "expression": "false",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "expression": "true",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "3a310d0a"
+    },
+    {
+      "expression": "0",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "expression": "42",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "3a34320d0a"
+    },
+    {
+      "expression": "-3.9",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "3a2d330d0a"
+    },
+    {
+      "expression": "3.9",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "3a330d0a"
+    },
+    {
+      "expression": "9007199254740993",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "3a393030373139393235343734303939320d0a"
+    },
+    {
+      "expression": "0/0",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "expression": "1/0",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "3a393232333337323033363835343737353830370d0a"
+    },
+    {
+      "expression": "-1/0",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "3a2d393232333337323033363835343737353830380d0a"
+    },
+    {
+      "expression": "1e50",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "3a393232333337323033363835343737353830370d0a"
+    },
+    {
+      "expression": "-1e50",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "3a2d393232333337323033363835343737353830380d0a"
+    },
+    {
+      "expression": "\"\"",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "expression": "\"a\\000b\\255\"",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "24340d0a610062ff0d0a"
+    },
+    {
+      "expression": "{}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "{1,false,3}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a330d0a3a310d0a242d310d0a3a330d0a"
+    },
+    {
+      "expression": "{1,nil,3}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a310d0a3a310d0a"
+    },
+    {
+      "expression": "{x=1}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "{[2]=2}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "{{1},{2,false},{}}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a330d0a2a310d0a3a310d0a2a320d0a3a320d0a242d310d0a2a300d0a"
+    },
+    {
+      "expression": "function() end",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "expression": "{err=\"ERR failure\"}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2d455252206661696c7572650d0a"
+    },
+    {
+      "expression": "{err=\"failure\"}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2d6661696c7572650d0a"
+    },
+    {
+      "expression": "{err=\"\"}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2d0d0a"
+    },
+    {
+      "expression": "{err=\"ERR a\\r\\nb\\000ignored\"}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2d45525220612020620d0a"
+    },
+    {
+      "expression": "{err=\"ERR \\255\"}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2d45525220ff0d0a"
+    },
+    {
+      "expression": "{ok=\"OK\"}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "expression": "{ok=\"a\\r\\nb\\000ignored\"}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2b612020620d0a"
+    },
+    {
+      "expression": "{ok=\"\\255\"}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2bff0d0a"
+    },
+    {
+      "expression": "{err=\"ERR first\",ok=\"second\",[1]=\"ignored\"}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2d4552522066697273740d0a"
+    },
+    {
+      "expression": "{err=1,ok=\"OK\"}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "expression": "{ok=1,[1]=\"array\"}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a310d0a24350d0a61727261790d0a"
+    },
+    {
+      "expression": "{double=1.25}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "24340d0a312e32350d0a"
+    },
+    {
+      "expression": "{double=0}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "expression": "{double=-0.0}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "24320d0a2d300d0a"
+    },
+    {
+      "expression": "{double=1/0}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "24330d0a696e660d0a"
+    },
+    {
+      "expression": "{double=-1/0}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "24340d0a2d696e660d0a"
+    },
+    {
+      "expression": "{double=0/0}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "24330d0a6e616e0d0a"
+    },
+    {
+      "expression": "{double=1e-7}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "24340d0a31652d370d0a"
+    },
+    {
+      "expression": "{double=1e20}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "24350d0a31652b32300d0a"
+    },
+    {
+      "expression": "{double=\"1.25\",[1]=\"array\"}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a310d0a24350d0a61727261790d0a"
+    },
+    {
+      "expression": "{ok=\"OK\",double=2}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "expression": "{big_number=\"123456789012345678901234567890\"}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2433300d0a3132333435363738393031323334353637383930313233343536373839300d0a"
+    },
+    {
+      "expression": "{big_number=\"-123456789012345678901234567890\"}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2433310d0a2d3132333435363738393031323334353637383930313233343536373839300d0a"
+    },
+    {
+      "expression": "{big_number=\"123\\r\\n456\\000789\"}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2431320d0a3132332020343536003738390d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=\"txt\",string=\"hello\\000\\255\"}}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "24370d0a68656c6c6f00ff0d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=\"t\",string=\"value\"}}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "24350d0a76616c75650d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=\"abcdef\",string=\"value\"}}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "24350d0a76616c75650d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=\"x\\000y\",string=\"value\"}}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "24350d0a76616c75650d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=1,string=\"value\"},[1]=\"fallback\"}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a310d0a24380d0a66616c6c6261636b0d0a"
+    },
+    {
+      "expression": "{map={a=1}}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a24310d0a610d0a3a310d0a"
+    },
+    {
+      "expression": "{map={[2]=false}}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a3a320d0a242d310d0a"
+    },
+    {
+      "expression": "{map={}}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "{set={a=true}}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a310d0a24310d0a610d0a"
+    },
+    {
+      "expression": "{set={a=false}}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a310d0a24310d0a610d0a"
+    },
+    {
+      "expression": "{set={}}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "{map={a={set={b=true}}}}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a320d0a24310d0a610d0a2a310d0a24310d0a620d0a"
+    },
+    {
+      "expression": "{{double=1.5},{big_number=\"12345678901234567890\"},{ok=\"OK\"},{err=\"ERR no\"}}",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a340d0a24330d0a312e350d0a2432300d0a31323334353637383930313233343536373839300d0a2b4f4b0d0a2d455252206e6f0d0a"
+    },
+    {
+      "expression": "setmetatable({}, {__index=function() return 42 end})",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "setmetatable({7}, {__len=function() return 0 end})",
+      "script_resp": 2,
+      "client_resp": 2,
+      "wire": "2a310d0a3a370d0a"
+    },
+    {
+      "expression": "nil",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "expression": "false",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "expression": "true",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "3a310d0a"
+    },
+    {
+      "expression": "0",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "expression": "42",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "3a34320d0a"
+    },
+    {
+      "expression": "-3.9",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "3a2d330d0a"
+    },
+    {
+      "expression": "3.9",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "3a330d0a"
+    },
+    {
+      "expression": "9007199254740993",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "3a393030373139393235343734303939320d0a"
+    },
+    {
+      "expression": "0/0",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "expression": "1/0",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "3a393232333337323033363835343737353830370d0a"
+    },
+    {
+      "expression": "-1/0",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "3a2d393232333337323033363835343737353830380d0a"
+    },
+    {
+      "expression": "1e50",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "3a393232333337323033363835343737353830370d0a"
+    },
+    {
+      "expression": "-1e50",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "3a2d393232333337323033363835343737353830380d0a"
+    },
+    {
+      "expression": "\"\"",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "expression": "\"a\\000b\\255\"",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "24340d0a610062ff0d0a"
+    },
+    {
+      "expression": "{}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "{1,false,3}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a330d0a3a310d0a3a300d0a3a330d0a"
+    },
+    {
+      "expression": "{1,nil,3}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a3a310d0a"
+    },
+    {
+      "expression": "{x=1}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "{[2]=2}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "{{1},{2,false},{}}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a330d0a2a310d0a3a310d0a2a320d0a3a320d0a3a300d0a2a300d0a"
+    },
+    {
+      "expression": "function() end",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "expression": "{err=\"ERR failure\"}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2d455252206661696c7572650d0a"
+    },
+    {
+      "expression": "{err=\"failure\"}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2d6661696c7572650d0a"
+    },
+    {
+      "expression": "{err=\"\"}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2d0d0a"
+    },
+    {
+      "expression": "{err=\"ERR a\\r\\nb\\000ignored\"}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2d45525220612020620d0a"
+    },
+    {
+      "expression": "{err=\"ERR \\255\"}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2d45525220ff0d0a"
+    },
+    {
+      "expression": "{ok=\"OK\"}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "expression": "{ok=\"a\\r\\nb\\000ignored\"}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2b612020620d0a"
+    },
+    {
+      "expression": "{ok=\"\\255\"}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2bff0d0a"
+    },
+    {
+      "expression": "{err=\"ERR first\",ok=\"second\",[1]=\"ignored\"}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2d4552522066697273740d0a"
+    },
+    {
+      "expression": "{err=1,ok=\"OK\"}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "expression": "{ok=1,[1]=\"array\"}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a24350d0a61727261790d0a"
+    },
+    {
+      "expression": "{double=1.25}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "24340d0a312e32350d0a"
+    },
+    {
+      "expression": "{double=0}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "expression": "{double=-0.0}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "24320d0a2d300d0a"
+    },
+    {
+      "expression": "{double=1/0}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "24330d0a696e660d0a"
+    },
+    {
+      "expression": "{double=-1/0}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "24340d0a2d696e660d0a"
+    },
+    {
+      "expression": "{double=0/0}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "24330d0a6e616e0d0a"
+    },
+    {
+      "expression": "{double=1e-7}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "24340d0a31652d370d0a"
+    },
+    {
+      "expression": "{double=1e20}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "24350d0a31652b32300d0a"
+    },
+    {
+      "expression": "{double=\"1.25\",[1]=\"array\"}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a24350d0a61727261790d0a"
+    },
+    {
+      "expression": "{ok=\"OK\",double=2}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "expression": "{big_number=\"123456789012345678901234567890\"}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2433300d0a3132333435363738393031323334353637383930313233343536373839300d0a"
+    },
+    {
+      "expression": "{big_number=\"-123456789012345678901234567890\"}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2433310d0a2d3132333435363738393031323334353637383930313233343536373839300d0a"
+    },
+    {
+      "expression": "{big_number=\"123\\r\\n456\\000789\"}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2431320d0a3132332020343536003738390d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=\"txt\",string=\"hello\\000\\255\"}}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "24370d0a68656c6c6f00ff0d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=\"t\",string=\"value\"}}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "24350d0a76616c75650d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=\"abcdef\",string=\"value\"}}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "24350d0a76616c75650d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=\"x\\000y\",string=\"value\"}}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "24350d0a76616c75650d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=1,string=\"value\"},[1]=\"fallback\"}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a24380d0a66616c6c6261636b0d0a"
+    },
+    {
+      "expression": "{map={a=1}}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a320d0a24310d0a610d0a3a310d0a"
+    },
+    {
+      "expression": "{map={[2]=false}}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a320d0a3a320d0a3a300d0a"
+    },
+    {
+      "expression": "{map={}}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "{set={a=true}}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a24310d0a610d0a"
+    },
+    {
+      "expression": "{set={a=false}}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a24310d0a610d0a"
+    },
+    {
+      "expression": "{set={}}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "{map={a={set={b=true}}}}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a320d0a24310d0a610d0a2a310d0a24310d0a620d0a"
+    },
+    {
+      "expression": "{{double=1.5},{big_number=\"12345678901234567890\"},{ok=\"OK\"},{err=\"ERR no\"}}",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a340d0a24330d0a312e350d0a2432300d0a31323334353637383930313233343536373839300d0a2b4f4b0d0a2d455252206e6f0d0a"
+    },
+    {
+      "expression": "setmetatable({}, {__index=function() return 42 end})",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "setmetatable({7}, {__len=function() return 0 end})",
+      "script_resp": 3,
+      "client_resp": 2,
+      "wire": "2a310d0a3a370d0a"
+    },
+    {
+      "expression": "nil",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "expression": "false",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "expression": "true",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "3a310d0a"
+    },
+    {
+      "expression": "0",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "expression": "42",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "3a34320d0a"
+    },
+    {
+      "expression": "-3.9",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "3a2d330d0a"
+    },
+    {
+      "expression": "3.9",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "3a330d0a"
+    },
+    {
+      "expression": "9007199254740993",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "3a393030373139393235343734303939320d0a"
+    },
+    {
+      "expression": "0/0",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "expression": "1/0",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "3a393232333337323033363835343737353830370d0a"
+    },
+    {
+      "expression": "-1/0",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "3a2d393232333337323033363835343737353830380d0a"
+    },
+    {
+      "expression": "1e50",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "3a393232333337323033363835343737353830370d0a"
+    },
+    {
+      "expression": "-1e50",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "3a2d393232333337323033363835343737353830380d0a"
+    },
+    {
+      "expression": "\"\"",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "expression": "\"a\\000b\\255\"",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "24340d0a610062ff0d0a"
+    },
+    {
+      "expression": "{}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "{1,false,3}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a330d0a3a310d0a5f0d0a3a330d0a"
+    },
+    {
+      "expression": "{1,nil,3}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a310d0a3a310d0a"
+    },
+    {
+      "expression": "{x=1}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "{[2]=2}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "{{1},{2,false},{}}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a330d0a2a310d0a3a310d0a2a320d0a3a320d0a5f0d0a2a300d0a"
+    },
+    {
+      "expression": "function() end",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "expression": "{err=\"ERR failure\"}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2d455252206661696c7572650d0a"
+    },
+    {
+      "expression": "{err=\"failure\"}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2d6661696c7572650d0a"
+    },
+    {
+      "expression": "{err=\"\"}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2d0d0a"
+    },
+    {
+      "expression": "{err=\"ERR a\\r\\nb\\000ignored\"}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2d45525220612020620d0a"
+    },
+    {
+      "expression": "{err=\"ERR \\255\"}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2d45525220ff0d0a"
+    },
+    {
+      "expression": "{ok=\"OK\"}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "expression": "{ok=\"a\\r\\nb\\000ignored\"}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2b612020620d0a"
+    },
+    {
+      "expression": "{ok=\"\\255\"}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2bff0d0a"
+    },
+    {
+      "expression": "{err=\"ERR first\",ok=\"second\",[1]=\"ignored\"}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2d4552522066697273740d0a"
+    },
+    {
+      "expression": "{err=1,ok=\"OK\"}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "expression": "{ok=1,[1]=\"array\"}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a310d0a24350d0a61727261790d0a"
+    },
+    {
+      "expression": "{double=1.25}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2c312e32350d0a"
+    },
+    {
+      "expression": "{double=0}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2c300d0a"
+    },
+    {
+      "expression": "{double=-0.0}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2c2d300d0a"
+    },
+    {
+      "expression": "{double=1/0}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2c696e660d0a"
+    },
+    {
+      "expression": "{double=-1/0}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2c2d696e660d0a"
+    },
+    {
+      "expression": "{double=0/0}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2c6e616e0d0a"
+    },
+    {
+      "expression": "{double=1e-7}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2c31652d370d0a"
+    },
+    {
+      "expression": "{double=1e20}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2c31652b32300d0a"
+    },
+    {
+      "expression": "{double=\"1.25\",[1]=\"array\"}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a310d0a24350d0a61727261790d0a"
+    },
+    {
+      "expression": "{ok=\"OK\",double=2}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "expression": "{big_number=\"123456789012345678901234567890\"}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "283132333435363738393031323334353637383930313233343536373839300d0a"
+    },
+    {
+      "expression": "{big_number=\"-123456789012345678901234567890\"}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "282d3132333435363738393031323334353637383930313233343536373839300d0a"
+    },
+    {
+      "expression": "{big_number=\"123\\r\\n456\\000789\"}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "283132332020343536003738390d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=\"txt\",string=\"hello\\000\\255\"}}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "3d31310d0a7478743a68656c6c6f00ff0d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=\"t\",string=\"value\"}}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "3d390d0a7420203a76616c75650d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=\"abcdef\",string=\"value\"}}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "3d390d0a6162633a76616c75650d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=\"x\\000y\",string=\"value\"}}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "3d390d0a7820203a76616c75650d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=1,string=\"value\"},[1]=\"fallback\"}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a310d0a24380d0a66616c6c6261636b0d0a"
+    },
+    {
+      "expression": "{map={a=1}}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "25310d0a24310d0a610d0a3a310d0a"
+    },
+    {
+      "expression": "{map={[2]=false}}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "25310d0a3a320d0a5f0d0a"
+    },
+    {
+      "expression": "{map={}}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "25300d0a"
+    },
+    {
+      "expression": "{set={a=true}}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "7e310d0a24310d0a610d0a"
+    },
+    {
+      "expression": "{set={a=false}}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "7e310d0a24310d0a610d0a"
+    },
+    {
+      "expression": "{set={}}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "7e300d0a"
+    },
+    {
+      "expression": "{map={a={set={b=true}}}}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "25310d0a24310d0a610d0a7e310d0a24310d0a620d0a"
+    },
+    {
+      "expression": "{{double=1.5},{big_number=\"12345678901234567890\"},{ok=\"OK\"},{err=\"ERR no\"}}",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a340d0a2c312e350d0a2831323334353637383930313233343536373839300d0a2b4f4b0d0a2d455252206e6f0d0a"
+    },
+    {
+      "expression": "setmetatable({}, {__index=function() return 42 end})",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "setmetatable({7}, {__len=function() return 0 end})",
+      "script_resp": 2,
+      "client_resp": 3,
+      "wire": "2a310d0a3a370d0a"
+    },
+    {
+      "expression": "nil",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "expression": "false",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "23660d0a"
+    },
+    {
+      "expression": "true",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "23740d0a"
+    },
+    {
+      "expression": "0",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "expression": "42",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "3a34320d0a"
+    },
+    {
+      "expression": "-3.9",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "3a2d330d0a"
+    },
+    {
+      "expression": "3.9",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "3a330d0a"
+    },
+    {
+      "expression": "9007199254740993",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "3a393030373139393235343734303939320d0a"
+    },
+    {
+      "expression": "0/0",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "expression": "1/0",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "3a393232333337323033363835343737353830370d0a"
+    },
+    {
+      "expression": "-1/0",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "3a2d393232333337323033363835343737353830380d0a"
+    },
+    {
+      "expression": "1e50",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "3a393232333337323033363835343737353830370d0a"
+    },
+    {
+      "expression": "-1e50",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "3a2d393232333337323033363835343737353830380d0a"
+    },
+    {
+      "expression": "\"\"",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "expression": "\"a\\000b\\255\"",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "24340d0a610062ff0d0a"
+    },
+    {
+      "expression": "{}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "{1,false,3}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a330d0a3a310d0a23660d0a3a330d0a"
+    },
+    {
+      "expression": "{1,nil,3}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a3a310d0a"
+    },
+    {
+      "expression": "{x=1}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "{[2]=2}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "{{1},{2,false},{}}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a330d0a2a310d0a3a310d0a2a320d0a3a320d0a23660d0a2a300d0a"
+    },
+    {
+      "expression": "function() end",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "expression": "{err=\"ERR failure\"}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2d455252206661696c7572650d0a"
+    },
+    {
+      "expression": "{err=\"failure\"}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2d6661696c7572650d0a"
+    },
+    {
+      "expression": "{err=\"\"}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2d0d0a"
+    },
+    {
+      "expression": "{err=\"ERR a\\r\\nb\\000ignored\"}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2d45525220612020620d0a"
+    },
+    {
+      "expression": "{err=\"ERR \\255\"}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2d45525220ff0d0a"
+    },
+    {
+      "expression": "{ok=\"OK\"}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "expression": "{ok=\"a\\r\\nb\\000ignored\"}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2b612020620d0a"
+    },
+    {
+      "expression": "{ok=\"\\255\"}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2bff0d0a"
+    },
+    {
+      "expression": "{err=\"ERR first\",ok=\"second\",[1]=\"ignored\"}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2d4552522066697273740d0a"
+    },
+    {
+      "expression": "{err=1,ok=\"OK\"}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "expression": "{ok=1,[1]=\"array\"}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a24350d0a61727261790d0a"
+    },
+    {
+      "expression": "{double=1.25}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2c312e32350d0a"
+    },
+    {
+      "expression": "{double=0}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2c300d0a"
+    },
+    {
+      "expression": "{double=-0.0}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2c2d300d0a"
+    },
+    {
+      "expression": "{double=1/0}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2c696e660d0a"
+    },
+    {
+      "expression": "{double=-1/0}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2c2d696e660d0a"
+    },
+    {
+      "expression": "{double=0/0}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2c6e616e0d0a"
+    },
+    {
+      "expression": "{double=1e-7}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2c31652d370d0a"
+    },
+    {
+      "expression": "{double=1e20}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2c31652b32300d0a"
+    },
+    {
+      "expression": "{double=\"1.25\",[1]=\"array\"}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a24350d0a61727261790d0a"
+    },
+    {
+      "expression": "{ok=\"OK\",double=2}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "expression": "{big_number=\"123456789012345678901234567890\"}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "283132333435363738393031323334353637383930313233343536373839300d0a"
+    },
+    {
+      "expression": "{big_number=\"-123456789012345678901234567890\"}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "282d3132333435363738393031323334353637383930313233343536373839300d0a"
+    },
+    {
+      "expression": "{big_number=\"123\\r\\n456\\000789\"}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "283132332020343536003738390d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=\"txt\",string=\"hello\\000\\255\"}}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "3d31310d0a7478743a68656c6c6f00ff0d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=\"t\",string=\"value\"}}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "3d390d0a7420203a76616c75650d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=\"abcdef\",string=\"value\"}}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "3d390d0a6162633a76616c75650d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=\"x\\000y\",string=\"value\"}}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "3d390d0a7820203a76616c75650d0a"
+    },
+    {
+      "expression": "{verbatim_string={format=1,string=\"value\"},[1]=\"fallback\"}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a24380d0a66616c6c6261636b0d0a"
+    },
+    {
+      "expression": "{map={a=1}}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "25310d0a24310d0a610d0a3a310d0a"
+    },
+    {
+      "expression": "{map={[2]=false}}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "25310d0a3a320d0a23660d0a"
+    },
+    {
+      "expression": "{map={}}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "25300d0a"
+    },
+    {
+      "expression": "{set={a=true}}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "7e310d0a24310d0a610d0a"
+    },
+    {
+      "expression": "{set={a=false}}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "7e310d0a24310d0a610d0a"
+    },
+    {
+      "expression": "{set={}}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "7e300d0a"
+    },
+    {
+      "expression": "{map={a={set={b=true}}}}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "25310d0a24310d0a610d0a7e310d0a24310d0a620d0a"
+    },
+    {
+      "expression": "{{double=1.5},{big_number=\"12345678901234567890\"},{ok=\"OK\"},{err=\"ERR no\"}}",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a340d0a2c312e350d0a2831323334353637383930313233343536373839300d0a2b4f4b0d0a2d455252206e6f0d0a"
+    },
+    {
+      "expression": "setmetatable({}, {__index=function() return 42 end})",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a300d0a"
+    },
+    {
+      "expression": "setmetatable({7}, {__len=function() return 0 end})",
+      "script_resp": 3,
+      "client_resp": 3,
+      "wire": "2a310d0a3a370d0a"
+    }
+  ]
+}

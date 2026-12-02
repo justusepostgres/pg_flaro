@@ -43,7 +43,8 @@ fn bit(
     } else {
         0
     };
-    let old = engine.get(args[1], now);
+    let access_before = engine.access_checkpoint(args[1]);
+    let old = engine.lookup_key(args[1], now);
     if old.is_some_and(|e| e.value.kind() != 0) {
         return WRONGTYPE;
     }
@@ -63,10 +64,11 @@ fn bit(
     let mut value = old.map_or_else(Vec::new, |e| e.value.to_vec());
     value.resize(value.len().max(byte + 1), 0);
     value[byte] = (value[byte] & !(1 << shift)) | (on << shift);
-    match engine.put(args[1], &value, expiry, submit) {
+    let reply = match engine.put(args[1], &value, expiry, submit) {
         Reply::Simple("OK") => reply,
         error => error,
-    }
+    };
+    super::strings::restore_on_error(engine, args[1], access_before, reply)
 }
 
 fn count(engine: &Engine, args: &[&[u8]], now: i64) -> Reply {
@@ -95,7 +97,7 @@ fn count(engine: &Engine, args: &[&[u8]], now: i64) -> Reply {
     } else {
         false
     };
-    let Some(entry) = engine.get(args[1], now) else {
+    let Some(entry) = engine.lookup_key(args[1], now) else {
         return Reply::Integer(0);
     };
     if entry.value.kind() != 0 {
@@ -175,7 +177,7 @@ fn position(engine: &Engine, args: &[&[u8]], now: i64) -> Reply {
     } else {
         None
     };
-    let Some(entry) = engine.get(args[1], now) else {
+    let Some(entry) = engine.lookup_key(args[1], now) else {
         return Reply::Integer(if bit == 0 { 0 } else { -1 });
     };
     if entry.value.kind() != 0 {

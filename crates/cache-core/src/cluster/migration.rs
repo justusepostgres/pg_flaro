@@ -1,62 +1,154 @@
-//! Bounded, synchronous single-key transfer. Like Redis MIGRATE, it pauses the
+//! Bounded, synchronous key transfers. Like Redis MIGRATE, it pauses the
 //! source event loop. Never delete the source on an ambiguous destination reply.
 use super::{keyslot, number, Cluster};
 use crate::{
-    engine::Engine,
+    engine::{Engine, Entry},
     now_ms,
     protocol::{self, Reply},
     server::Sink,
 };
-use std::{
-    io::{self, Read, Write},
-    net::{TcpStream, ToSocketAddrs},
-    time::{Duration, Instant},
-};
+mod options;
+mod transport;
+use options::Options;
+use std::{io, time::Duration};
+use transport::{transfer, Outcome};
 
 impl Cluster {
+    pub(super) fn migration_route(&self, args: &[&[u8]]) -> Option<Reply> {
+        let keys = super::commands::command_keys(args);
+        let slot = keyslot(keys.first()?);
+        if keys.iter().any(|key| keyslot(key) != slot) {
+            return Some(Reply::Error(
+                "CROSSSLOT Keys in request don't hash to the same slot",
+            ));
+        }
+        // Native MIGRATE bypasses ASK/presence routing for open slots. Recovery
+        // of our durable intent is checked by the transfer handler itself.
+        if self.topology.migrating.contains_key(&slot)
+            || self.topology.importing.contains_key(&slot)
+        {
+            return None;
+        }
+        let owner = self.topology.owners[slot as usize];
+        (owner != self.topology.local).then(|| self.topology.redirect("MOVED", slot, owner))
+    }
     pub(super) fn migrate(
         &mut self,
         args: &[&[u8]],
         engine: &mut Engine,
         sink: &mut Sink,
     ) -> io::Result<Reply> {
-        if !(args.len() == 6 || args.len() == 7 && args[6].eq_ignore_ascii_case(b"REPLACE"))
-            || args[4] != b"0"
+        let options = match Options::parse(args) {
+            Ok(options) => options,
+            Err(error) => return Ok(error),
+        };
+        let pending_key = self
+            .topology
+            .pending
+            .as_ref()
+            .map(|pending| pending.key.clone());
+        if pending_key
+            .as_ref()
+            .is_some_and(|key| !options.keys.contains(&key.as_slice()))
+        {
+            return Ok(Reply::Error("TRYAGAIN Resume the pending transfer first"));
+        }
+        if self
+            .topology
+            .pending
+            .as_ref()
+            .is_some_and(|pending| pending.copy != options.copy)
         {
             return Ok(Reply::Error(
-                "ERR supported syntax: MIGRATE host port key 0 timeout [REPLACE]",
+                "TRYAGAIN Resume the pending transfer with the same COPY mode",
             ));
         }
-        let slot = keyslot(args[3]);
+        // Redis snapshots every present key before transferring any of them.
+        // Preserve duplicates: a later duplicate can produce BUSYKEY after an
+        // earlier occurrence succeeded, even though its source was deleted.
+        let now = now_ms();
+        let mut entries: Vec<_> = options
+            .keys
+            .iter()
+            .filter_map(|&key| {
+                let entry = engine.lookup_key(key, now).cloned();
+                (entry.is_some() || pending_key.as_deref() == Some(key)).then_some((key, entry))
+            })
+            .collect();
+        if let Some(pending_key) = pending_key {
+            // Complete the uncertain key before starting new transfer tokens.
+            // Rotating keeps the relative order of every other requested key.
+            let index = entries
+                .iter()
+                .position(|(key, _)| *key == pending_key.as_slice())
+                .expect("pending key included");
+            entries[..=index].rotate_right(1);
+        }
+        let mut first_error = None;
+        let mut moved = false;
+        for (key, entry) in entries {
+            let reply = self.migrate_one(&options, key, entry, engine, sink)?;
+            match reply {
+                Reply::Simple("OK") => moved = true,
+                Reply::Simple("NOKEY") => {}
+                error => {
+                    first_error.get_or_insert(error);
+                    // A definitive rejection permits later keys to proceed;
+                    // uncertain delivery must retain the single durable fence.
+                    if self.topology.pending.is_some() {
+                        break;
+                    }
+                }
+            }
+        }
+        Ok(first_error.unwrap_or(Reply::Simple(if moved { "OK" } else { "NOKEY" })))
+    }
+    fn migrate_one(
+        &mut self,
+        options: &Options<'_>,
+        key: &[u8],
+        entry: Option<Entry>,
+        engine: &mut Engine,
+        sink: &mut Sink,
+    ) -> io::Result<Reply> {
+        let timeout = options.timeout;
+        let entry = entry.filter(|entry| {
+            entry
+                .expires_at_ms
+                .is_none_or(|deadline| deadline > now_ms())
+        });
+        if entry.is_none() && self.topology.pending.is_none() {
+            return Ok(Reply::Simple("NOKEY"));
+        }
+        if options.database != 0 {
+            return Ok(Reply::Error("ERR only database 0 is supported"));
+        }
+        let slot = keyslot(key);
         let Some(&peer) = self.topology.migrating.get(&slot) else {
             return Ok(Reply::Error(
                 "ERR slot must be MIGRATING before key transfer",
             ));
         };
+        if self.topology.pending.as_ref().is_some_and(|p| p.key != key) {
+            return Ok(Reply::Error("TRYAGAIN Resume the pending transfer first"));
+        }
         if self
             .topology
             .pending
             .as_ref()
-            .is_some_and(|p| p.key != args[3])
+            .is_some_and(|pending| pending.copy != options.copy)
         {
-            return Ok(Reply::Error("TRYAGAIN Resume the pending transfer first"));
+            return Ok(Reply::Error(
+                "TRYAGAIN Resume the pending transfer with the same COPY mode",
+            ));
         }
         let target = self.topology.config.nodes[peer as usize].clone();
-        if args[1] != target.host.as_bytes() || number(args[2]) != Some(target.port) {
+        if options.host != target.host.as_bytes() || number(options.port) != Some(target.port) {
             return Ok(Reply::Error(
                 "ERR destination must match the configured migration target",
             ));
         }
-        let Some(timeout) = std::str::from_utf8(args[5])
-            .ok()
-            .and_then(|s| s.parse::<u64>().ok())
-            .filter(|n| *n > 0 && *n <= 30000)
-        else {
-            return Ok(Reply::Error(
-                "ERR migration timeout must be 1..30000 milliseconds",
-            ));
-        };
-        let Some(entry) = engine.get(args[3], now_ms()).cloned() else {
+        let Some(entry) = entry else {
             if let Some(pending) = &self.topology.pending {
                 // Expiry can remove the source before an uncertain import is
                 // processed. Fence that token at the destination before allowing
@@ -69,14 +161,16 @@ impl Cluster {
                     token.as_bytes(),
                     slot.as_bytes(),
                 ]);
-                if transfer(
-                    &target.host,
-                    target.port,
-                    &frame,
-                    Duration::from_millis(timeout),
-                )
-                .is_err()
-                {
+                if !matches!(
+                    transfer(
+                        &target.host,
+                        target.port,
+                        &frame,
+                        Duration::from_millis(timeout),
+                        options.authentication.as_deref(),
+                    ),
+                    Ok(Outcome::Accepted)
+                ) {
                     return Ok(Reply::Error(
                         "IOERR destination completion uncertain; resume MIGRATE",
                     ));
@@ -99,12 +193,12 @@ impl Cluster {
                 .ok_or_else(|| io::Error::other("transfer sequence exhausted"))?
         };
         let expiry = entry.expires_at_ms.unwrap_or(-1).to_string();
-        let replace: &[u8] = if args.len() == 7 { b"1" } else { b"0" };
+        let replace: &[u8] = if options.replace { b"1" } else { b"0" };
         let token_text = token.to_string();
         let kind_text = entry.value.kind().to_string();
         let frame = request(&[
             b"PGCACHE.IMPORT",
-            args[3],
+            key,
             &entry.value,
             expiry.as_bytes(),
             self.topology.config.local_id.as_bytes(),
@@ -115,28 +209,45 @@ impl Cluster {
         if frame.len() > protocol::MAX_TRANSFER_FRAME {
             return Ok(Reply::Error("ERR transfer frame exceeds maximum size"));
         }
-        if self.topology.pending.is_none() {
+        let resuming = self.topology.pending.is_some();
+        if !resuming {
             let mut next = self.topology.clone();
             next.epoch = token;
             next.pending = Some(super::topology::Transfer {
+                copy: options.copy,
                 token,
                 slot,
                 target: peer,
-                key: args[3].to_vec(),
+                key: key.to_vec(),
             });
             self.persist(next)?;
         }
-        match transfer(&target.host, target.port, &frame, Duration::from_millis(timeout)) {
-            Ok(()) => {},
+        match transfer(&target.host, target.port, &frame, Duration::from_millis(timeout), options.authentication.as_deref()) {
+            Ok(Outcome::Accepted) => {},
+            Ok(Outcome::Rejected(error)) => {
+                if !resuming {
+                    // This request received a complete rejection before any
+                    // destination mutation. An earlier uncertain attempt, however,
+                    // may still be in flight: retain its fence until recovery.
+                    let mut next = self.topology.clone();
+                    next.pending = None;
+                    self.persist(next)?;
+                }
+                let mut message = b"ERR Target instance replied with error: ".to_vec();
+                message.extend_from_slice(&error);
+                return Ok(Reply::BinaryError(message));
+            }
             Err(_) => return Ok(Reply::Error("IOERR destination transfer failed or response uncertain; source retained, retry with REPLACE")),
         }
-        let result = engine.execute(&[b"DEL", args[3]], now_ms(), |m| sink.submit(m));
-        if matches!(result, Reply::Error(_) | Reply::OwnedError(_)) {
-            return Ok(result);
+        if !options.copy {
+            let result = engine.execute(&[b"DEL", key], now_ms(), |m| sink.submit(m));
+            if matches!(result, Reply::Error(_) | Reply::OwnedError(_)) {
+                return Ok(result);
+            }
+            // A timeout here is fatal. Serving the in-memory deletion before it is
+            // durable could resurrect an old value after the target accepts updates.
+            sink.barrier(engine)?;
         }
-        // A timeout here is fatal. Serving the in-memory deletion before it is
-        // durable could resurrect an old value after the target accepts updates.
-        sink.barrier(engine)?;
         let mut next = self.topology.clone();
         next.pending = None;
         self.persist(next)?;
@@ -226,7 +337,7 @@ impl Cluster {
             return Ok(Reply::Error("ERR invalid replace flag"));
         }
         if args[5] == b"0" && engine.get(args[1], now_ms()).is_some() {
-            return Ok(Reply::Error("BUSYKEY Target key name already exists"));
+            return Ok(Reply::Error("BUSYKEY Target key name already exists."));
         }
         let kind = if args.len() == 8 {
             match number(args[7]).and_then(|n| u8::try_from(n).ok()) {
@@ -240,6 +351,7 @@ impl Cluster {
             Ok(value) => value,
             Err(_) => return Ok(Reply::Error("ERR invalid typed value")),
         };
+        engine.set_access_time(now_ms());
         let result = engine.apply_typed(
             vec![(
                 args[1].to_vec(),
@@ -266,36 +378,4 @@ fn request(args: &[&[u8]]) -> Vec<u8> {
         protocol::bulk(Some(arg), &mut result);
     }
     result
-}
-fn transfer(host: &str, port: u16, frame: &[u8], timeout: Duration) -> io::Result<()> {
-    let deadline = Instant::now() + timeout;
-    let mut socket = None;
-    for address in (host, port).to_socket_addrs()?.take(8) {
-        let remaining = deadline.saturating_duration_since(Instant::now());
-        if remaining.is_zero() {
-            break;
-        }
-        if let Ok(stream) = TcpStream::connect_timeout(&address, remaining) {
-            socket = Some(stream);
-            break;
-        }
-    }
-    let mut socket = socket.ok_or_else(|| io::Error::other("migration connect failed"))?;
-    let remaining = deadline.saturating_duration_since(Instant::now());
-    if remaining.is_zero() {
-        return Err(io::ErrorKind::TimedOut.into());
-    }
-    socket.set_write_timeout(Some(remaining))?;
-    socket.write_all(frame)?;
-    let remaining = deadline.saturating_duration_since(Instant::now());
-    if remaining.is_zero() {
-        return Err(io::ErrorKind::TimedOut.into());
-    }
-    socket.set_read_timeout(Some(remaining))?;
-    let mut reply = [0; 5];
-    socket.read_exact(&mut reply)?;
-    if &reply != b"+OK\r\n" {
-        return Err(io::Error::other("destination rejected import"));
-    }
-    Ok(())
 }

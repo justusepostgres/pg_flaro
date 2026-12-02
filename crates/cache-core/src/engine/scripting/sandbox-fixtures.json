@@ -1,0 +1,235 @@
+{
+  "redis_version": "8.2.11",
+  "cases": [
+    {
+      "script": "return {_VERSION,type(math),type(string),type(table),type(coroutine),type(os.clock)}",
+      "client_resp": 2,
+      "wire": "2a360d0a24370d0a4c756120352e310d0a24350d0a7461626c650d0a24350d0a7461626c650d0a24350d0a7461626c650d0a24350d0a7461626c650d0a24380d0a66756e6374696f6e0d0a"
+    },
+    {
+      "script": "return {rawget(_G,'io')==nil,rawget(_G,'debug')==nil,rawget(_G,'package')==nil,rawget(_G,'require')==nil,rawget(_G,'dofile')==nil,rawget(_G,'loadfile')==nil,rawget(_G,'print')==nil}",
+      "client_resp": 2,
+      "wire": "2a370d0a3a310d0a3a310d0a3a310d0a3a310d0a3a310d0a3a310d0a3a310d0a"
+    },
+    {
+      "script": "return {rawget(_G,'setfenv')==nil,rawget(_G,'getfenv')==nil,rawget(_G,'newproxy')==nil}",
+      "client_resp": 2,
+      "wire": "2a330d0a3a310d0a3a310d0a3a310d0a"
+    },
+    {
+      "script": "local n=0;for k in pairs(os) do n=n+1 end;return n",
+      "client_resp": 2,
+      "wire": "3a310d0a"
+    },
+    {
+      "script": "local t={3,1};rawset(t,3,2);table.sort(t);table.insert(t,4);return table.concat(t,',')",
+      "client_resp": 2,
+      "wire": "24370d0a312c322c332c340d0a"
+    },
+    {
+      "script": "return loadstring('return 42')()",
+      "client_resp": 2,
+      "wire": "3a34320d0a"
+    },
+    {
+      "script": "return load(function() return nil end)()==nil",
+      "client_resp": 2,
+      "wire": "3a310d0a"
+    },
+    {
+      "script": "local b=string.dump(function() return 42 end);return loadstring(b)==nil",
+      "client_resp": 2,
+      "wire": "3a310d0a"
+    },
+    {
+      "script": "local b=string.dump(function() return 42 end);local done=false;return load(function() if not done then done=true;return b end end)==nil",
+      "client_resp": 2,
+      "wire": "3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return not_a_global end);return {ok,string.find(err,\"Script attempted to access nonexistent global variable 'not_a_global'\",1,true)~=nil}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() new_global=1 end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() math=1 end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() math.pi=1 end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() math.newfield=1 end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() rawset(_G,'x',1) end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() rawset(math,'pi',1) end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() setmetatable(math,{}) end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() setmetatable(_G,{}) end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() table.insert(math,3) end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() getmetatable('').__index={} end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() rawset(getmetatable(''),'__index',{}) end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() getmetatable(_G).__index=nil end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() loadstring('math.pi=0')() end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a3a310d0a"
+    },
+    {
+      "script": "return {_VERSION,type(math),type(string),type(table),type(coroutine),type(os.clock)}",
+      "client_resp": 3,
+      "wire": "2a360d0a24370d0a4c756120352e310d0a24350d0a7461626c650d0a24350d0a7461626c650d0a24350d0a7461626c650d0a24350d0a7461626c650d0a24380d0a66756e6374696f6e0d0a"
+    },
+    {
+      "script": "return {rawget(_G,'io')==nil,rawget(_G,'debug')==nil,rawget(_G,'package')==nil,rawget(_G,'require')==nil,rawget(_G,'dofile')==nil,rawget(_G,'loadfile')==nil,rawget(_G,'print')==nil}",
+      "client_resp": 3,
+      "wire": "2a370d0a3a310d0a3a310d0a3a310d0a3a310d0a3a310d0a3a310d0a3a310d0a"
+    },
+    {
+      "script": "return {rawget(_G,'setfenv')==nil,rawget(_G,'getfenv')==nil,rawget(_G,'newproxy')==nil}",
+      "client_resp": 3,
+      "wire": "2a330d0a3a310d0a3a310d0a3a310d0a"
+    },
+    {
+      "script": "local n=0;for k in pairs(os) do n=n+1 end;return n",
+      "client_resp": 3,
+      "wire": "3a310d0a"
+    },
+    {
+      "script": "local t={3,1};rawset(t,3,2);table.sort(t);table.insert(t,4);return table.concat(t,',')",
+      "client_resp": 3,
+      "wire": "24370d0a312c322c332c340d0a"
+    },
+    {
+      "script": "return loadstring('return 42')()",
+      "client_resp": 3,
+      "wire": "3a34320d0a"
+    },
+    {
+      "script": "return load(function() return nil end)()==nil",
+      "client_resp": 3,
+      "wire": "3a310d0a"
+    },
+    {
+      "script": "local b=string.dump(function() return 42 end);return loadstring(b)==nil",
+      "client_resp": 3,
+      "wire": "3a310d0a"
+    },
+    {
+      "script": "local b=string.dump(function() return 42 end);local done=false;return load(function() if not done then done=true;return b end end)==nil",
+      "client_resp": 3,
+      "wire": "3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return not_a_global end);return {ok,string.find(err,\"Script attempted to access nonexistent global variable 'not_a_global'\",1,true)~=nil}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() new_global=1 end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() math=1 end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() math.pi=1 end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() math.newfield=1 end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() rawset(_G,'x',1) end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() rawset(math,'pi',1) end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() setmetatable(math,{}) end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() setmetatable(_G,{}) end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() table.insert(math,3) end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() getmetatable('').__index={} end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() rawset(getmetatable(''),'__index',{}) end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() getmetatable(_G).__index=nil end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() loadstring('math.pi=0')() end);return {ok,string.find(err,'Attempt to modify a readonly table',1,true)~=nil}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a3a310d0a"
+    }
+  ]
+}

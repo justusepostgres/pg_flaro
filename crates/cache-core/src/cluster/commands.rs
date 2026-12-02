@@ -1,4 +1,4 @@
-use super::{bulk, keyslot, number, Cluster, SLOTS};
+use super::{bulk, number, Cluster, SLOTS};
 use crate::{engine::Engine, now_ms, protocol::Reply, server::Sink};
 use smallvec::SmallVec;
 use std::io;
@@ -26,6 +26,22 @@ macro_rules! spec {
     };
 }
 static SPECS: &[Spec] = &[
+    spec!("info", -1, 0, 0, 0, false),
+    spec!("migrate", -6, 3, 3, 1, true),
+    spec!("config", -2, 0, 0, 0, false),
+    spec!("object", -2, 0, 0, 0, false),
+    spec!("acl", -2, 0, 0, 0, false),
+    spec!("auth", -2, 0, 0, 0, false),
+    spec!("flushdb", -1, 0, 0, 0, true),
+    spec!("flushall", -1, 0, 0, 0, true),
+    spec!("fcall", -3, 0, 0, 0, true),
+    spec!("fcall_ro", -3, 0, 0, 0, false),
+    spec!("function", -2, 0, 0, 0, false),
+    spec!("eval", -3, 0, 0, 0, true),
+    spec!("evalsha", -3, 0, 0, 0, true),
+    spec!("eval_ro", -3, 0, 0, 0, false),
+    spec!("evalsha_ro", -3, 0, 0, 0, false),
+    spec!("script", -2, 0, 0, 0, false),
     spec!("restore", -4, 1, 1, 1, true),
     spec!("dump", 2, 1, 1, 1, false),
     spec!("unlink", -2, 1, -1, 1, true),
@@ -134,9 +150,55 @@ static SPECS: &[Spec] = &[
     spec!("cluster", -2, 0, 0, 0, false),
     spec!("command", -1, 0, 0, 0, false),
     spec!("pgcache.stats", 1, 0, 0, 0, false),
+    spec!("pgcache.migration", 1, 0, 0, 0, false),
+    spec!("pgcache.import", -7, 1, 1, 1, true),
+    spec!("pgcache.finish", 4, 0, 0, 0, true),
 ];
 const SUBCOMMANDS: &[Spec] = &[
+    spec!("config|resetstat", 2, 0, 0, 0, false),
+    spec!("config|help", 2, 0, 0, 0, false),
+    spec!("config|get", -3, 0, 0, 0, false),
+    spec!("config|set", -4, 0, 0, 0, false),
+    spec!("object|help", 2, 0, 0, 0, false),
+    spec!("object|idletime", 3, 2, 2, 1, false),
+    spec!("object|freq", 3, 2, 2, 1, false),
+    spec!("object|refcount", 3, 2, 2, 1, false),
+    spec!("acl|help", 2, 0, 0, 0, false),
+    spec!("acl|load", 2, 0, 0, 0, false),
+    spec!("acl|save", 2, 0, 0, 0, false),
+    spec!("acl|setuser", -3, 0, 0, 0, false),
+    spec!("acl|deluser", -3, 0, 0, 0, false),
+    spec!("acl|list", 2, 0, 0, 0, false),
+    spec!("acl|log", -2, 0, 0, 0, false),
+    spec!("acl|getuser", 3, 0, 0, 0, false),
+    spec!("acl|dryrun", -4, 0, 0, 0, false),
+    spec!("acl|genpass", -2, 0, 0, 0, false),
+    spec!("acl|whoami", 2, 0, 0, 0, false),
+    spec!("acl|users", 2, 0, 0, 0, false),
+    spec!("acl|cat", -2, 0, 0, 0, false),
+    spec!("function|help", 2, 0, 0, 0, false),
+    spec!("function|stats", 2, 0, 0, 0, false),
+    spec!("function|load", -3, 0, 0, 0, true),
+    spec!("function|delete", 3, 0, 0, 0, true),
+    spec!("function|flush", -2, 0, 0, 0, true),
+    spec!("function|restore", -3, 0, 0, 0, true),
+    spec!("function|dump", 2, 0, 0, 0, false),
+    spec!("function|list", -2, 0, 0, 0, false),
+    spec!("function|kill", 2, 0, 0, 0, false),
+    spec!("script|load", 3, 0, 0, 0, false),
+    spec!("script|exists", -3, 0, 0, 0, false),
+    spec!("script|flush", -2, 0, 0, 0, false),
+    spec!("script|kill", 2, 0, 0, 0, false),
+    spec!("client|reply", 3, 0, 0, 0, false),
+    spec!("client|help", 2, 0, 0, 0, false),
     spec!("client|id", 2, 0, 0, 0, false),
+    spec!("client|info", 2, 0, 0, 0, false),
+    spec!("client|list", -2, 0, 0, 0, false),
+    spec!("client|kill", -3, 0, 0, 0, false),
+    spec!("client|pause", -3, 0, 0, 0, false),
+    spec!("client|unpause", 2, 0, 0, 0, false),
+    spec!("client|no-evict", 3, 0, 0, 0, false),
+    spec!("client|no-touch", 3, 0, 0, 0, false),
     spec!("client|getname", 2, 0, 0, 0, false),
     spec!("client|setname", 3, 0, 0, 0, false),
     spec!("client|setinfo", 4, 0, 0, 0, false),
@@ -211,6 +273,31 @@ fn specs() -> impl Iterator<Item = Spec> {
 fn spec(name: &[u8]) -> Option<Spec> {
     specs().find(|s| name.eq_ignore_ascii_case(s.name.as_bytes()))
 }
+// OBJECT is the first implemented container whose children have key arguments.
+fn key_spec(args: &[&[u8]]) -> Option<Spec> {
+    let parent = spec(args.first()?)?;
+    if parent.name != "object" {
+        return Some(parent);
+    }
+    let sub = args.get(1)?;
+    SUBCOMMANDS.iter().copied().find(|s| {
+        s.name
+            .strip_prefix("object|")
+            .is_some_and(|name| sub.eq_ignore_ascii_case(name.as_bytes()))
+    })
+}
+pub(crate) fn probe_identity(args: &[&[u8]]) -> Option<(&'static str, i64)> {
+    let mut selected = spec(args.first()?)?;
+    let prefix = format!("{}|", selected.name);
+    if args.len() > 1 && SUBCOMMANDS.iter().any(|s| s.name.starts_with(&prefix)) {
+        selected = *SUBCOMMANDS.iter().find(|s| {
+            s.name
+                .strip_prefix(&prefix)
+                .is_some_and(|name| args[1].eq_ignore_ascii_case(name.as_bytes()))
+        })?;
+    }
+    Some((selected.name, selected.arity))
+}
 pub(crate) fn validate_command(args: &[&[u8]]) -> Result<(), Reply> {
     let name = args.first().copied().unwrap_or_default();
     let Some(s) = spec(name) else {
@@ -225,10 +312,48 @@ pub(crate) fn validate_command(args: &[&[u8]]) -> Result<(), Reply> {
             s.name
         )));
     }
+    if matches!(s.name, "function" | "acl" | "object" | "config") {
+        let sub = SUBCOMMANDS.iter().find(|spec| {
+            spec.name
+                .strip_prefix(&format!("{}|", s.name))
+                .is_some_and(|name| args[1].eq_ignore_ascii_case(name.as_bytes()))
+        });
+        let Some(sub) = sub else {
+            let name = args[1].split(|byte| *byte == 0).next().unwrap();
+            let mut error = b"ERR unknown subcommand '".to_vec();
+            error.extend_from_slice(&name[..name.len().min(128)]);
+            error.extend_from_slice(
+                format!("'. Try {} HELP.", s.name.to_ascii_uppercase()).as_bytes(),
+            );
+            for byte in &mut error {
+                if matches!(byte, b'\r' | b'\n') {
+                    *byte = b' ';
+                }
+            }
+            return Err(Reply::BinaryError(error));
+        };
+        if (sub.arity > 0 && args.len() != sub.arity as usize)
+            || (sub.arity < 0 && args.len() < (-sub.arity) as usize)
+        {
+            return Err(Reply::OwnedError(format!(
+                "ERR wrong number of arguments for '{}' command",
+                sub.name
+            )));
+        }
+    }
     if (s.name == "client" || s.name == "command") && args.len() > 1 {
         let subcommands: &[(&str, i64)] = if s.name == "client" {
             &[
+                ("reply", 3),
+                ("help", 2),
                 ("id", 2),
+                ("info", 2),
+                ("list", -2),
+                ("kill", -3),
+                ("pause", -3),
+                ("unpause", 2),
+                ("no-evict", 3),
+                ("no-touch", 3),
                 ("getname", 2),
                 ("setname", 3),
                 ("setinfo", 4),
@@ -266,11 +391,51 @@ pub(crate) fn validate_command(args: &[&[u8]]) -> Result<(), Reply> {
     }
     Ok(())
 }
+
+/// Resolve command/subcommand metadata and enforce script restrictions before
+/// invoking the host. Command-specific option parsing still belongs to handlers.
+pub(crate) fn validate_script_command(args: &[&[u8]], read_only: bool) -> Result<bool, Reply> {
+    super::command_info::validate_script(args, read_only)
+}
+pub(crate) fn key_access<'a>(args: &[&'a [u8]]) -> Vec<(&'a [u8], &'static [&'static str])> {
+    let Some(spec) = key_spec(args) else {
+        return Vec::new();
+    };
+    keys(args)
+        .unwrap_or_default()
+        .into_iter()
+        .enumerate()
+        .map(|(ordinal, key)| (key, super::key_flags::flags(spec.name, args, ordinal)))
+        .collect()
+}
+
 pub(crate) fn command_keys<'a>(args: &[&'a [u8]]) -> SmallVec<[&'a [u8]; 4]> {
     keys(args).unwrap_or_default()
 }
 pub(super) fn keys<'a>(args: &[&'a [u8]]) -> Option<SmallVec<[&'a [u8]; 4]>> {
-    let s = spec(args.first()?)?;
+    let s = key_spec(args)?;
+    if s.name == "migrate" {
+        return super::migration_keys::keys(args);
+    }
+    if matches!(
+        s.name,
+        "eval" | "evalsha" | "eval_ro" | "evalsha_ro" | "fcall" | "fcall_ro"
+    ) {
+        let raw = *args.get(2)?;
+        let count = crate::collections::integer(raw).unwrap_or_else(|_| {
+            // Redis falls back from strict key specifications to evalGetKeys,
+            // whose count uses libc atoi. This only discovers keys; execution
+            // still validates numkeys strictly.
+            let value = std::ffi::CString::new(raw.split(|b| *b == 0).next().unwrap()).unwrap();
+            // SAFETY: value is a live NUL-terminated byte string.
+            unsafe { libc::atoi(value.as_ptr()) as i64 }
+        });
+        let count = usize::try_from(count).ok()?;
+        if count > args.len().saturating_sub(3) {
+            return None;
+        }
+        return Some(args[3..3 + count].iter().copied().collect());
+    }
     if matches!(s.name, "georadius" | "georadiusbymember") {
         let mut keys = SmallVec::new();
         keys.push(*args.get(1)?);
@@ -449,10 +614,10 @@ pub(crate) fn command(args: &[&[u8]]) -> Reply {
                     String::from_utf8_lossy(sub).to_ascii_lowercase()
                 ));
             }
-            let Some(s) = spec(cmd[0]) else {
+            let Some(s) = key_spec(cmd) else {
                 return Reply::Error("ERR Invalid command specified");
             };
-            if matches!(s.name, "client" | "command" | "cluster") && cmd.len() > 1 {
+            if matches!(s.name, "client" | "command" | "cluster" | "function") && cmd.len() > 1 {
                 let full = format!(
                     "{}|{}",
                     s.name,
@@ -466,6 +631,12 @@ pub(crate) fn command(args: &[&[u8]]) -> Reply {
                 && !matches!(
                     s.name,
                     "sort"
+                        | "eval"
+                        | "evalsha"
+                        | "eval_ro"
+                        | "evalsha_ro"
+                        | "fcall"
+                        | "fcall_ro"
                         | "sort_ro"
                         | "sintercard"
                         | "lmpop"
@@ -494,7 +665,16 @@ pub(crate) fn command(args: &[&[u8]]) -> Reply {
                 return Reply::Error("ERR Invalid arguments specified for command");
             }
             keys(cmd).map_or(
-                Reply::Error("ERR Invalid arguments specified for command"),
+                if matches!(
+                    s.name,
+                    "eval" | "evalsha" | "eval_ro" | "evalsha_ro" | "fcall" | "fcall_ro"
+                ) {
+                    // These commands declare no mandatory keys: malformed or
+                    // zero numkeys produces empty discovery, not a command error.
+                    Reply::Array(Vec::new())
+                } else {
+                    Reply::Error("ERR Invalid arguments specified for command")
+                },
                 |keys| {
                     Reply::Array(
                         keys.into_iter()
@@ -578,6 +758,9 @@ impl Cluster {
             )));
         }
         if args[0].eq_ignore_ascii_case(b"MIGRATE") {
+            if let Some(reply) = self.migration_route(args) {
+                return Ok(Some(reply));
+            }
             return self.migrate(args, engine, sink).map(Some);
         }
         if args[0].eq_ignore_ascii_case(b"PGCACHE.FINISH") {
@@ -589,28 +772,13 @@ impl Cluster {
         if !args[0].eq_ignore_ascii_case(b"CLUSTER") {
             return Ok(None);
         }
+        if let Some(reply) = self.execute_read(args, engine, now_ms()) {
+            return Ok(Some(reply));
+        }
         let reply = match args {
-            [_, sub] if sub.eq_ignore_ascii_case(b"SHARDS") => self.topology.shards(),
-            [_, sub] if sub.eq_ignore_ascii_case(b"SLOTS") => self.topology.slots(),
-            [_, sub] if sub.eq_ignore_ascii_case(b"NODES") => self.topology.nodes(),
-            [_, sub] if sub.eq_ignore_ascii_case(b"MYID") => bulk(&self.topology.config.local_id),
-            [_, sub] if sub.eq_ignore_ascii_case(b"INFO") => bulk(format!("cluster_state:ok\r\ncluster_slots_assigned:16384\r\ncluster_slots_ok:16384\r\ncluster_slots_pfail:0\r\ncluster_slots_fail:0\r\ncluster_known_nodes:{}\r\ncluster_size:{}\r\ncluster_current_epoch:{}\r\ncluster_my_epoch:{}\r\n", self.topology.config.nodes.len(), self.topology.config.nodes.iter().enumerate().filter(|(i,_)| self.topology.owners.contains(&(*i as u16))).count(), self.topology.epoch, self.topology.epoch)),
-            [_, sub, key] if sub.eq_ignore_ascii_case(b"KEYSLOT") => Reply::Integer(keyslot(key) as i64),
-            [_, sub, slot] if sub.eq_ignore_ascii_case(b"COUNTKEYSINSLOT") => match number(slot).filter(|s| (*s as usize) < SLOTS) {
-                Some(slot) => Reply::Integer(engine.slot_count(slot, now_ms()) as i64),
-                None => Reply::Error("ERR Invalid slot"),
-            },
-            [_, sub, slot, count] if sub.eq_ignore_ascii_case(b"GETKEYSINSLOT") => match (number(slot).filter(|s| (*s as usize) < SLOTS), number(count).filter(|n| *n <= 1024)) {
-                (Some(slot), Some(count)) => {
-                    match engine.slot_keys(slot, now_ms(), count as usize) {
-                        Ok(keys) => Reply::Array(keys.into_iter().map(bulk).collect()),
-                        Err(()) => Reply::Error("ERR reply too large; reduce count"),
-                    }
-                }
-
-                _ => Reply::Error("ERR invalid slot or count (maximum 1024)"),
-            },
-            [_, sub, slot, mode, tail @ ..] if sub.eq_ignore_ascii_case(b"SETSLOT") => self.setslot(slot, mode, tail, engine, sink)?,
+            [_, sub, slot, mode, tail @ ..] if sub.eq_ignore_ascii_case(b"SETSLOT") => {
+                self.setslot(slot, mode, tail, engine, sink)?
+            }
             _ => Reply::Error("ERR unsupported CLUSTER subcommand or wrong arity"),
         };
         Ok(Some(reply))
@@ -639,8 +807,15 @@ impl Cluster {
         let mut next = self.topology.clone();
         let owner = next.owners[slot as usize];
         if mode.eq_ignore_ascii_case(b"STABLE") && tail.is_empty() {
-            if next.migrating.contains_key(&slot) || next.importing.contains_key(&slot) {
-                return Ok(Reply::Error("ERR active migrations must be resumed to completion; cancellation is unsupported"));
+            let migrating = next.migrating.remove(&slot).is_some();
+            let importing = next.importing.remove(&slot).is_some();
+            if migrating || importing {
+                next.epoch = next
+                    .epoch
+                    .checked_add(1)
+                    .ok_or_else(|| io::Error::other("cluster epoch exhausted"))?;
+                sink.barrier(engine)?;
+                self.persist(next)?;
             }
             return Ok(Reply::Simple("OK"));
         }
@@ -714,6 +889,62 @@ impl Cluster {
 #[cfg(test)]
 mod string_metadata_tests {
     use super::*;
+    #[test]
+    fn object_subcommands_discover_keys_and_read_only_flags() {
+        for sub in [b"IDLETIME".as_slice(), b"FREQ", b"REFCOUNT"] {
+            let args: &[&[u8]] = &[b"OBJECT", sub, b"{slot}key"];
+            assert!(validate_command(args).is_ok());
+            assert_eq!(command_keys(args).as_slice(), &[b"{slot}key".as_slice()]);
+            assert_eq!(
+                key_access(args),
+                vec![(b"{slot}key".as_slice(), &["RO"][..])]
+            );
+            assert_eq!(
+                command(&[b"COMMAND", b"GETKEYS", b"OBJECT", sub, b"{slot}key"]),
+                Reply::Array(vec![bulk(b"{slot}key")])
+            );
+            assert_eq!(
+                command(&[b"COMMAND", b"GETKEYSANDFLAGS", b"OBJECT", sub, b"{slot}key"]),
+                Reply::Array(vec![Reply::Array(vec![
+                    bulk(b"{slot}key"),
+                    Reply::Array(vec![Reply::Simple("RO")])
+                ])])
+            );
+            assert_eq!(validate_script_command(args, true), Ok(false));
+            assert!(validate_command(&[b"OBJECT", sub]).is_err());
+        }
+        assert!(command_keys(&[b"OBJECT", b"HELP"]).is_empty());
+        assert_eq!(
+            command(&[b"COMMAND", b"GETKEYS", b"OBJECT", b"HELP"]),
+            Reply::Error("ERR The command has no key arguments")
+        );
+        assert_eq!(
+            command(&[b"COMMAND", b"GETKEYS", b"OBJECT", b"FREQ"]),
+            Reply::Error("ERR Invalid number of arguments specified for command")
+        );
+        assert!(validate_command(&[b"OBJECT", b"unknown"]).is_err());
+    }
+
+    #[test]
+    fn function_key_discovery_and_management_validation() {
+        for name in [b"FCALL".as_slice(), b"FCALL_RO"] {
+            assert_eq!(
+                command(&[b"COMMAND", b"GETKEYS", name, b"f", b"2", b"a", b"b", b"arg"]),
+                Reply::Array(vec![bulk(b"a"), bulk(b"b")])
+            );
+            assert_eq!(
+                command_keys(&[name, b"f", b"2", b"a", b"b", b"arg"]).as_slice(),
+                &[b"a".as_slice(), b"b"]
+            );
+            assert_eq!(
+                command(&[b"COMMAND", b"GETKEYS", name, b"f", b"0"]),
+                Reply::Array(vec![])
+            );
+        }
+        assert!(validate_command(&[b"FUNCTION", b"KILL"]).is_ok());
+        assert!(validate_command(&[b"FUNCTION", b"KILL", b"extra"]).is_err());
+        assert!(validate_command(&[b"FUNCTION", b"LOAD"]).is_err());
+    }
     #[test]
     fn advertised_reference_arities_match_command_validation() {
         for spec in listed_specs() {

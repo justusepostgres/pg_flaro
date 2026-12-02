@@ -1,171 +1,230 @@
-//! Wire shapes for supported commands whose RESP3 replies differ from RESP2.
-//! The engine's existing reply tree remains the RESP2 representation.
+//! One borrowed traversal defines command-specific RESP3 shapes for both the
+//! network encoder and Lua redis.call conversion. No intermediate reply clone.
 use super::Reply;
+use std::convert::Infallible;
+
+#[derive(Clone, Copy)]
+pub(crate) enum Container {
+    Array,
+    Map,
+    Set,
+}
+pub(crate) trait Sink {
+    type Error;
+    fn start(&mut self, kind: Container, len: usize) -> Result<(), Self::Error>;
+    fn end(&mut self) -> Result<(), Self::Error>;
+    fn scalar(&mut self, reply: &Reply) -> Result<(), Self::Error>;
+    fn double(&mut self, text: &[u8]) -> Result<(), Self::Error>;
+}
+struct Wire<'a>(&'a mut Vec<u8>);
 fn header(prefix: u8, n: usize, out: &mut Vec<u8>) {
     out.push(prefix);
     out.extend_from_slice(itoa::Buffer::new().format(n).as_bytes());
     out.extend_from_slice(b"\r\n");
 }
-fn generic(reply: &Reply, out: &mut Vec<u8>) {
+impl Sink for Wire<'_> {
+    type Error = Infallible;
+    fn start(&mut self, kind: Container, len: usize) -> Result<(), Infallible> {
+        header(
+            match kind {
+                Container::Array => b'*',
+                Container::Map => b'%',
+                Container::Set => b'~',
+            },
+            len,
+            self.0,
+        );
+        Ok(())
+    }
+    fn end(&mut self) -> Result<(), Infallible> {
+        Ok(())
+    }
+    fn scalar(&mut self, reply: &Reply) -> Result<(), Infallible> {
+        match reply {
+            Reply::Boolean(value) => {
+                self.0
+                    .extend_from_slice(if *value { b"#t\r\n" } else { b"#f\r\n" })
+            }
+            Reply::Double(value) => self.double(value.as_bytes())?,
+            Reply::BigNumber(value) => {
+                self.0.push(b'(');
+                self.0.extend_from_slice(value);
+                self.0.extend_from_slice(b"\r\n");
+            }
+            Reply::Verbatim { format, text } => {
+                header(b'=', text.len() + 4, self.0);
+                self.0.extend_from_slice(format);
+                self.0.push(b':');
+                self.0.extend_from_slice(text);
+                self.0.extend_from_slice(b"\r\n");
+            }
+            Reply::Bulk(None) | Reply::NullArray => self.0.extend_from_slice(b"_\r\n"),
+            other => other.encode(self.0),
+        }
+        Ok(())
+    }
+    fn double(&mut self, text: &[u8]) -> Result<(), Infallible> {
+        self.0.push(b',');
+        self.0.extend_from_slice(text);
+        self.0.extend_from_slice(b"\r\n");
+        Ok(())
+    }
+}
+fn generic<S: Sink>(reply: &Reply, out: &mut S) -> Result<(), S::Error> {
     match reply {
-        Reply::Bulk(None) | Reply::NullArray => out.extend_from_slice(b"_\r\n"),
         Reply::Map(pairs) => {
-            header(b'%', pairs.len(), out);
+            out.start(Container::Map, pairs.len())?;
             for (key, value) in pairs {
-                generic(key, out);
-                generic(value, out);
+                generic(key, out)?;
+                generic(value, out)?;
             }
+            out.end()
         }
-        Reply::Array(values) | Reply::Set(values) => {
-            header(
-                if matches!(reply, Reply::Set(_)) {
-                    b'~'
-                } else {
-                    b'*'
-                },
-                values.len(),
-                out,
-            );
-            for value in values {
-                generic(value, out);
-            }
-        }
-        other => other.encode(out),
+        Reply::Array(values) => sequence(Container::Array, values, out),
+        Reply::Set(values) => sequence(Container::Set, values, out),
+        other => out.scalar(other),
     }
 }
-fn double(reply: &Reply, out: &mut Vec<u8>) {
+fn sequence<S: Sink>(kind: Container, values: &[Reply], out: &mut S) -> Result<(), S::Error> {
+    out.start(kind, values.len())?;
+    for value in values {
+        generic(value, out)?;
+    }
+    out.end()
+}
+fn double<S: Sink>(reply: &Reply, out: &mut S) -> Result<(), S::Error> {
     if let Reply::Bulk(Some(value)) = reply {
-        out.push(b',');
-        out.extend_from_slice(value);
-        out.extend_from_slice(b"\r\n");
+        out.double(value)
     } else {
-        generic(reply, out);
+        generic(reply, out)
     }
 }
-fn pairs(values: &[Reply], scores: bool, nested: bool, out: &mut Vec<u8>) {
-    header(
-        b'*',
+fn pairs<S: Sink>(
+    values: &[Reply],
+    scores: bool,
+    nested: bool,
+    out: &mut S,
+) -> Result<(), S::Error> {
+    out.start(
+        Container::Array,
         if nested {
             values.len() / 2
         } else {
             values.len()
         },
-        out,
-    );
+    )?;
     for pair in values.chunks_exact(2) {
         if nested {
-            header(b'*', 2, out);
+            out.start(Container::Array, 2)?;
         }
-        generic(&pair[0], out);
+        generic(&pair[0], out)?;
         if scores {
-            double(&pair[1], out);
+            double(&pair[1], out)?;
         } else {
-            generic(&pair[1], out);
+            generic(&pair[1], out)?;
         }
+        if nested {
+            out.end()?;
+        }
+    }
+    out.end()
+}
+fn doubles<S: Sink>(reply: &Reply, out: &mut S) -> Result<(), S::Error> {
+    if let Reply::Array(values) = reply {
+        out.start(Container::Array, values.len())?;
+        for value in values {
+            double(value, out)?;
+        }
+        out.end()
+    } else {
+        generic(reply, out)
     }
 }
 pub(crate) fn encode(args: &[&[u8]], reply: &Reply, out: &mut Vec<u8>) {
-    let name = args[0];
-    let is = |name2: &[u8]| name.eq_ignore_ascii_case(name2);
+    visit(args, reply, &mut Wire(out)).unwrap();
+}
+pub(crate) fn visit<S: Sink>(args: &[&[u8]], reply: &Reply, out: &mut S) -> Result<(), S::Error> {
+    let Some(name) = args.first() else {
+        return generic(reply, out);
+    };
+    let is = |other: &[u8]| name.eq_ignore_ascii_case(other);
     let option = |start: usize, flag: &[u8]| {
         args.get(start..)
             .is_some_and(|a| a.iter().any(|v| v.eq_ignore_ascii_case(flag)))
     };
     if is(b"ZSCORE") || is(b"ZINCRBY") || is(b"ZADD") {
-        double(reply, out);
-        return;
+        return double(reply, out);
     }
     let Reply::Array(values) = reply else {
-        generic(reply, out);
-        return;
+        return generic(reply, out);
     };
     if is(b"GEOSEARCH") || name.to_ascii_lowercase().starts_with(b"georadius") {
-        header(b'*', values.len(), out);
+        out.start(Container::Array, values.len())?;
         for value in values {
             if let Reply::Array(row) = value {
-                header(b'*', row.len(), out);
+                out.start(Container::Array, row.len())?;
                 for field in row {
-                    if let Reply::Array(coordinates) = field {
-                        header(b'*', coordinates.len(), out);
-                        for coordinate in coordinates {
-                            double(coordinate, out);
-                        }
-                    } else {
-                        generic(field, out);
-                    }
+                    doubles(field, out)?;
                 }
+                out.end()?;
             } else {
-                generic(value, out);
+                generic(value, out)?;
             }
         }
+        out.end()
     } else if is(b"GEOPOS") {
-        header(b'*', values.len(), out);
+        out.start(Container::Array, values.len())?;
         for value in values {
-            if let Reply::Array(coordinates) = value {
-                header(b'*', coordinates.len(), out);
-                for coordinate in coordinates {
-                    double(coordinate, out);
-                }
-            } else {
-                generic(value, out);
-            }
+            doubles(value, out)?;
         }
-    } else if is(b"COMMAND")
-        && (args.len() == 1 || args.get(1).is_some_and(|s| s.eq_ignore_ascii_case(b"INFO")))
-    {
-        generic(reply, out);
+        out.end()
     } else if is(b"COMMAND")
         && args
             .get(1)
             .is_some_and(|s| s.eq_ignore_ascii_case(b"GETKEYSANDFLAGS"))
     {
-        header(b'*', values.len(), out);
+        out.start(Container::Array, values.len())?;
         for key in values {
             if let Reply::Array(pair) = key {
-                header(b'*', pair.len(), out);
-                generic(&pair[0], out);
+                out.start(Container::Array, pair.len())?;
+                generic(&pair[0], out)?;
                 if let Reply::Array(flags) = &pair[1] {
-                    header(b'~', flags.len(), out);
-                    for flag in flags {
-                        generic(flag, out);
-                    }
+                    sequence(Container::Set, flags, out)?;
                 } else {
-                    generic(&pair[1], out);
+                    generic(&pair[1], out)?;
                 }
+                out.end()?;
             } else {
-                generic(key, out);
+                generic(key, out)?;
             }
         }
+        out.end()
     } else if is(b"HELLO") || is(b"HGETALL") || (is(b"LCS") && option(3, b"IDX")) {
-        header(b'%', values.len() / 2, out);
+        out.start(Container::Map, values.len() / 2)?;
         for value in values {
-            generic(value, out);
+            generic(value, out)?;
         }
+        out.end()
     } else if is(b"SMEMBERS")
         || is(b"SUNION")
         || is(b"SINTER")
         || is(b"SDIFF")
         || (is(b"SPOP") && args.len() == 3)
     {
-        header(b'~', values.len(), out);
-        for value in values {
-            generic(value, out);
-        }
+        sequence(Container::Set, values, out)
     } else if is(b"ZMSCORE") {
-        header(b'*', values.len(), out);
-        for value in values {
-            double(value, out);
-        }
+        doubles(reply, out)
     } else if (is(b"ZRANK") || is(b"ZREVRANK")) && args.len() == 4 && values.len() == 2 {
-        header(b'*', 2, out);
-        generic(&values[0], out);
-        double(&values[1], out);
+        out.start(Container::Array, 2)?;
+        generic(&values[0], out)?;
+        double(&values[1], out)?;
+        out.end()
     } else if is(b"HRANDFIELD") && args.len() == 4 {
-        pairs(values, false, true, out);
+        pairs(values, false, true, out)
     } else if is(b"ZRANDMEMBER") && args.len() == 4 {
-        pairs(values, true, true, out);
+        pairs(values, true, true, out)
     } else if is(b"ZPOPMIN") || is(b"ZPOPMAX") {
-        pairs(values, true, args.len() == 3, out);
+        pairs(values, true, args.len() == 3, out)
     } else if (is(b"ZRANGE") || is(b"ZREVRANGE") || is(b"ZRANGEBYSCORE") || is(b"ZREVRANGEBYSCORE"))
         && option(4, b"WITHSCORES")
         || (is(b"ZUNION") || is(b"ZINTER") || is(b"ZDIFF"))
@@ -175,32 +234,34 @@ pub(crate) fn encode(args: &[&[u8]], reply: &Reply, out: &mut Vec<u8>) {
                 .and_then(|s| s.parse::<usize>().ok())
                 .is_some_and(|n| option(2 + n, b"WITHSCORES"))
     {
-        pairs(values, true, true, out);
+        pairs(values, true, true, out)
     } else if (is(b"BZPOPMIN") || is(b"BZPOPMAX")) && values.len() == 3 {
-        header(b'*', 3, out);
-        generic(&values[0], out);
-        generic(&values[1], out);
-        double(&values[2], out);
+        out.start(Container::Array, 3)?;
+        generic(&values[0], out)?;
+        generic(&values[1], out)?;
+        double(&values[2], out)?;
+        out.end()
     } else if (is(b"ZMPOP") || is(b"BZMPOP")) && values.len() == 2 {
-        header(b'*', 2, out);
-        generic(&values[0], out);
+        out.start(Container::Array, 2)?;
+        generic(&values[0], out)?;
         if let Reply::Array(members) = &values[1] {
-            header(b'*', members.len(), out);
+            out.start(Container::Array, members.len())?;
             for member in members {
                 if let Reply::Array(pair) = member {
-                    pairs(pair, true, false, out);
+                    pairs(pair, true, false, out)?;
                 } else {
-                    generic(member, out);
+                    generic(member, out)?;
                 }
             }
+            out.end()?;
         } else {
-            generic(&values[1], out);
+            generic(&values[1], out)?;
         }
+        out.end()
     } else {
-        generic(reply, out);
+        generic(reply, out)
     }
 }
-
 #[cfg(test)]
 mod tests {
     use super::*;

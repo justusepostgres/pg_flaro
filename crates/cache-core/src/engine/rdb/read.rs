@@ -2,7 +2,7 @@
 use crate::protocol::Reply;
 pub(super) const BAD: Reply = Reply::Error("ERR Bad data format");
 pub(super) type Result<T> = std::result::Result<T, Reply>;
-pub(super) struct Reader<'a> {
+pub(in crate::engine) struct Reader<'a> {
     pub bytes: &'a [u8],
     pub pos: usize,
     budget: usize,

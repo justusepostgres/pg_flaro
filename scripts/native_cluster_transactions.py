@@ -66,6 +66,15 @@ def check_native_cluster_transactions(shards, work, redis_server, protocol=2):
             assert actual==expected,(index,args,actual,expected)
             counts+=1
             return actual
+        # MIGRATE returns NOKEY before opening a connection or checking a
+        # destination DB/port when the source key is absent. Stable remote slots
+        # still redirect before handler-specific validation.
+        for index in [0, 2]:
+            for db in [0, 1, -1, 9223372036854775807]:
+                compare(index, 'MIGRATE', 'unused.invalid', 'not-a-port', '{foo}native-no-key', db, 0)
+            compare(index, 'MIGRATE', 'unused.invalid', 1, '{foo}native-no-key', 0, 'bad-timeout')
+            compare(index, 'MIGRATE', 'unused.invalid', 1, '{foo}native-no-key', 0, 1, 'unknown-option')
+            compare(index, 'MIGRATE', 'unused.invalid', 1, '', 0, 1, 'KEYS', '{foo}a', '{bar}b')
         other=next(f'native-high:{i}' for i in range(1000) if 10923<=key_slot(f'native-high:{i}'.encode()) and key_slot(f'native-high:{i}'.encode())!=12182)
         remote=next(f'native-mid:{i}' for i in range(1000) if 5461<=key_slot(f'native-mid:{i}'.encode())<=10922)
         for command in [
@@ -85,10 +94,14 @@ def check_native_cluster_transactions(shards, work, redis_server, protocol=2):
         admin_ours=[Client(s.port) for s in shards]
         admin_refs=[Client(p) for p in ports]
         for peer in admin_ours+admin_refs:stack.callback(peer.close)
+        for peers in [admin_ours, admin_refs]:
+            assert peers[2].cmd('SET', '{foo}native-auth', 'value') == b'OK'
         for peers,nodeids in [(admin_ours,[s.id for s in shards]),(admin_refs,ids)]:
             assert peers[1].cmd('CLUSTER','SETSLOT',12182,'IMPORTING',nodeids[2])==b'OK'
             assert peers[2].cmd('CLUSTER','SETSLOT',12182,'MIGRATING',nodeids[1])==b'OK'
         compare(2,'EXEC')
+        for index in [1, 2]:
+            compare(index, 'MIGRATE', 'unused.invalid', 'bad-port', '{foo}native-no-key', -1, -1)
         # ASKING survives MULTI and queued commands, then clears after EXEC.
         for command in [('ASKING',),('MULTI',),('SET','{foo}native-import','v'),
                         ('GET','{foo}native-import'),('EXEC',),('GET','{foo}native-import')]:
@@ -97,4 +110,7 @@ def check_native_cluster_transactions(shards, work, redis_server, protocol=2):
                         ('ASKING',),('MULTI',),('GET','{foo}native-import'),
                         ('GET','{foo}native-missing'),('EXEC',)]:
             compare(1,*command)
+        from migration_auth_compatibility import check_native_auth
+        counts += check_native_auth(ours, [s.port for s in shards])
+        check_native_auth(refs, ports, native=True)
         return counts

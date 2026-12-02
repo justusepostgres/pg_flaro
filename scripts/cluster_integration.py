@@ -5,6 +5,7 @@ Run after building pg-cache (journal-prototype feature for --journal).
 Never connects to existing PostgreSQL instances. Requires redis==6.4.0.
 """
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -147,6 +148,22 @@ def main():
             shards.append(Shard(work, i, nodes, bindir, options.journal))
         clients = [s.client() for s in shards]
         a, b, c = clients
+        from info_compatibility import check_mode
+        from client_info_compatibility import WireClient
+        for shard in shards:
+            info_client = WireClient(shard.port)
+            try:
+                info_client.cmd("HELLO", options.protocol)
+                check_mode(info_client, True)
+            finally:
+                info_client.close()
+        script_sha = hashlib.sha1(b'return 314159').hexdigest()
+        assert a.cmd('SCRIPT', 'LOAD', 'return 314159') == script_sha.encode()
+        assert a.cmd('SCRIPT', 'EXISTS', script_sha) == [1]
+        assert b.cmd('SCRIPT', 'EXISTS', script_sha) == [0]
+        assert c.cmd('SCRIPT', 'EXISTS', script_sha) == [0]
+        assert b.cmd('SCRIPT', 'FLUSH', 'ASYNC') == b'OK'
+        assert a.cmd('SCRIPT', 'EXISTS', script_sha) == [1]
         assert a.cmd('CLIENT','SETNAME','cluster-probe') == b'OK'
         assert a.cmd('CLIENT','GETNAME') == b'cluster-probe'
         assert b.cmd('CLIENT','GETNAME') is None
@@ -188,6 +205,36 @@ def main():
 
 
         assert cluster.get("foo") == b"binary\x00\xff" and cluster.get("bar") == b"left"
+        script = 'return redis.call("GET",KEYS[1])'
+        assert cluster.eval(script, 1, 'foo') == b'binary\x00\xff'
+        assert cluster.eval(script, 1, 'bar') == b'left'
+        for peer in (a, c):
+            for command in [('CLUSTER','MYID'), ('CLUSTER','SLOTS'), ('CLUSTER','NODES'),
+                            ('CLUSTER','INFO'), ('CLUSTER','KEYSLOT','{foo}binary\0'),
+                            ('CLUSTER','COUNTKEYSINSLOT',12182),
+                            ('CLUSTER','GETKEYSINSLOT',12182,9223372036854775807)]:
+                body = 'return redis.call(unpack(ARGV))'
+                assert peer.cmd('EVAL_RO', body, 0, *command) == peer.cmd(*command), command
+            # Topology metadata remains readable inside a queued script.
+            assert peer.cmd('MULTI') == b'OK'
+            assert peer.cmd('EVAL_RO', "return redis.call('CLUSTER','MYID')", 0) == b'QUEUED'
+            assert peer.cmd('CLUSTER','MYID') == b'QUEUED'
+            assert peer.cmd('EXEC') == [peer.cmd('CLUSTER','MYID')]*2
+            peer.cmd('HELLO', 3)
+            for subcommand in ('INFO', 'NODES'):
+                peer.socket.sendall(frame('CLUSTER', subcommand))
+                header = peer.file.readline()
+                assert header.startswith(b'='), header
+                payload = peer.file.read(int(header[1:-2]))
+                assert payload.startswith(b'txt:') and peer.file.read(2) == b'\r\n'
+            peer.cmd('HELLO', 2)
+        expect_error(a.cmd('EVAL', script, 1, 'foo'), 'MOVED 12182 ')
+        expect_error(a.cmd('EVAL', script, 2, 'foo', 'bar'), 'CROSSSLOT')
+        expect_error(a.cmd('EVAL', 'return redis.call("GET","foo")', 0), 'ERR Script attempted to access a non local key')
+        assert c.cmd('MULTI') == b'OK'
+        assert c.cmd('EVAL', 'return redis.call("SET",KEYS[1],ARGV[1])', 1, '{foo}eval-tx', 'saved') == b'QUEUED'
+        assert c.cmd('EVAL_RO', script, 1, '{foo}eval-tx') == b'QUEUED'
+        assert c.cmd('EXEC') == [b'OK', b'saved']
         assert c.cmd('WATCH', '{foo}watched') == b'OK'
         assert cluster.set('{foo}watched', 'changed')
         assert c.cmd('MULTI') == b'OK'
@@ -395,7 +442,7 @@ def main():
         assert cluster.zadd("{bar}zset", {"a": 2, "b": 1}) == 2
         assert cluster.execute_command('GEOADD','{bar}geo',13.361389,38.115556,'Palermo') == 1
         geo_hash = cluster.execute_command('GEOHASH','{bar}geo','Palermo')
-        assert geo_hash == [b'sqc8b49rny0'], geo_hash
+        assert geo_hash == (['sqc8b49rny0'] if options.protocol == 2 else [b'sqc8b49rny0']), geo_hash
         expect_error(a.cmd('GEOPOS','{foo}geo','Palermo'), 'MOVED')
         assert cluster.execute_command('GEOSEARCHSTORE','{bar}geo-copy','{bar}geo','FROMMEMBER','Palermo','BYRADIUS',10,'km') == 1
         expect_error(a.cmd('GEORADIUSBYMEMBER','{bar}geo','Palermo',10,'km','STORE','{foo}geo-radius'), 'CROSSSLOT')
@@ -414,14 +461,69 @@ def main():
         assert cluster.execute_command('PFDEBUG','ENCODING','{bar}hll') == b'dense'
 
         expect_error(a.cmd("SUNION", "{bar}set", "{foo}set"), "CROSSSLOT")
+        from migration_batch_compatibility import seed as seed_migration_batch, check as check_migration_batch
+        seed_migration_batch(a)
+        from migration_auth_compatibility import seed as seed_migration_auth, check as check_migration_auth
+        seed_migration_auth(a)
+        assert a.cmd("SET", "{bar}copy-second", "second-copy-value") == b"OK"
+        assert a.cmd("SET", "{bar}batch-after-crash", "remaining-batch-value") == b"OK"
+        assert a.cmd("SET", "{bar}copy", "copy-value", "PX", 60000) == b"OK"
         assert a.cmd("SET", "{bar}ttl", "expiring", "PX", 60000) == b"OK"
         assert a.cmd("SET", "{bar}late-expiry", "old-expired-copy") == b"OK"
         assert a.cmd("SET", b"{bar}large\x00", b"x" * (1024 * 1024 - 60)) == b"OK"
         assert c.cmd("CLUSTER", "SETSLOT", slot, "IMPORTING", source.id) == b"OK"
         assert a.cmd("CLUSTER", "SETSLOT", slot, "MIGRATING", target.id) == b"OK"
+        check_migration_batch(a, c, target.port, importing=True)
+        c = check_migration_auth(a, c, target); clients[2] = c
+        # COPY preserves both value and absolute expiry on the source. Recovery
+        # persists copy mode so an omitted COPY on retry cannot delete it.
+        assert a.cmd("MIGRATE", "127.0.0.1", target.port, "{bar}copy", 0, 5000, "COPY") == b"OK"
+        assert a.cmd("GET", "{bar}copy") == b"copy-value"
+        assert c.cmd("ASKING") == b"OK"
+        assert c.cmd("GET", "{bar}copy") == b"copy-value"
+        # A complete BUSYKEY rejection is not an uncertain transfer and must
+        # leave the source available, with no durable pending intent.
+        busykey = a.cmd("MIGRATE", "127.0.0.1", target.port, "{bar}copy", 0, 5000, "COPY")
+        assert isinstance(busykey, RedisError) and str(busykey) == "ERR Target instance replied with error: BUSYKEY Target key name already exists.", busykey
+        assert a.cmd("PGCACHE.MIGRATION") is None
+        assert a.cmd("GET", "{bar}copy") == b"copy-value"
+        for timeout in [0, -1, -9223372036854775808, 30001, 9223372036854775807]:
+            result = a.cmd("MIGRATE", "127.0.0.1", target.port, "{bar}copy", 0, timeout, "COPY", "REPLACE")
+            assert result == b"OK", (timeout, result)
+        for timeout in ["+1", "01", "-0", " 1", "1.0", "9223372036854775808", b"1\0"]:
+            expect_error(a.cmd("MIGRATE", "127.0.0.1", target.port, "{bar}copy", 0, timeout), "ERR value is not an integer or out of range")
+        source_ttl = a.cmd("PTTL", "{bar}copy")
+        assert c.cmd("ASKING") == b"OK"
+        assert 0 < c.cmd("PTTL", "{bar}copy") <= source_ttl
+        assert a.cmd("MIGRATE", "127.0.0.1", target.port, "{bar}copy", 0, 5000, "REPLACE", "COPY", "COPY") == b"OK"
+        c.close(); target.stop("immediate")
+        expect_error(a.cmd("MIGRATE", "127.0.0.1", target.port, "", 0, 100, "COPY", "KEYS", "{bar}copy", "{bar}copy-second"), "IOERR")
+        assert json.loads(source.sql("SELECT state FROM cache_store.cluster_state"))["pending"]["copy"] is True
+        a.close(); source.crash_restart()
+        a = source.client(); clients[0] = a
+        expect_error(a.cmd("MIGRATE", "127.0.0.1", target.port, "{bar}copy", 0, 5000, "REPLACE"), "TRYAGAIN Resume the pending transfer with the same COPY mode")
+        target.start(); c = target.client(); clients[2] = c
+        # Rejection of a retry cannot prove that an earlier uncertain request
+        # will not arrive later, so this case retains the recovery fence.
+        expect_error(a.cmd("MIGRATE", "127.0.0.1", target.port, "{bar}copy", 0, 5000, "COPY"), "ERR Target instance replied with error: BUSYKEY")
+        assert a.cmd("PGCACHE.MIGRATION") is not None
+        expect_error(a.cmd("GET", "{bar}copy"), "TRYAGAIN")
+        assert a.cmd("MIGRATE", "127.0.0.1", target.port, "", 0, 5000, "COPY", "REPLACE", "KEYS", "{bar}copy-second", "{bar}copy") == b"OK"
+        assert a.cmd("GET", "{bar}copy-second") == b"second-copy-value"
+        assert c.cmd("ASKING") == b"OK"
+        assert c.cmd("GET", "{bar}copy-second") == b"second-copy-value"
+        assert a.cmd("GET", "{bar}copy") == b"copy-value"
+        assert a.cmd("PGCACHE.MIGRATION") is None
+        assert a.cmd("MIGRATE", "127.0.0.1", target.port, "", 0, 5000, "REPLACE", "KEYS", "{bar}copy", "{bar}copy-second") == b"OK"
+        assert cluster.get("{bar}copy") == b"copy-value"
         expect_error(a.cmd("MGET", "{bar}a", "{bar}missing"), "TRYAGAIN")
         expect_error(a.cmd("GET", "{bar}missing"), "ASK 5061 ")
         expect_error(c.cmd("GET", "{bar}missing"), "MOVED 5061 ")
+        expect_error(a.cmd('EVAL_RO', script, 1, '{bar}missing'), 'ASK 5061 ')
+        expect_error(a.cmd('EVAL', script, 2, '{bar}a', '{bar}missing'), 'TRYAGAIN')
+        assert c.cmd('ASKING') == b'OK'
+        assert c.cmd('EVAL_RO', script, 1, '{bar}missing') is None
+        expect_error(c.cmd('EVAL_RO', script, 1, '{bar}missing'), 'MOVED 5061 ')
         # ASKING is per-connection, exactly once, including pipelines and PING.
         client_id=c.cmd('CLIENT','ID')
         c.socket.sendall(frame('ASKING')+frame('RESET')+frame('GET','{bar}missing'))
@@ -438,10 +540,12 @@ def main():
         assert cluster.set("{bar}new", "created-at-target")
         assert cluster.get("{bar}new") == b"created-at-target"
         expect_error(a.cmd("CLUSTER", "SETSLOT", slot, "NODE", target.id), "ERR")
-        expect_error(a.cmd("CLUSTER", "SETSLOT", slot, "STABLE"), "ERR")
+        assert a.cmd("CLUSTER", "SETSLOT", slot, "STABLE") == b"OK"
+        assert a.cmd("CLUSTER", "SETSLOT", slot, "MIGRATING", target.id) == b"OK"
         expect_error(a.cmd("MIGRATE", "127.0.0.1", shards[1].port, "bar", 0, 100), "ERR")
         before = a.cmd("PTTL", "{bar}ttl")
-        assert a.cmd("MIGRATE", "127.0.0.1", target.port, "{bar}ttl", 0, 5000) == b"OK"
+        migrated = a.cmd("MIGRATE", "127.0.0.1", target.port, "{bar}ttl", 0, 5000)
+        assert migrated == b"OK", (before, migrated)
         assert 0 < cluster.pttl("{bar}ttl") <= before
         assert cluster.get("{bar}ttl") == b"expiring"
 
@@ -450,12 +554,18 @@ def main():
         target.stop("immediate")
         expect_error(a.cmd("MIGRATE", "127.0.0.1", target.port, "bar", 0, 100), "IOERR")
         expect_error(a.cmd("GET", "bar"), "TRYAGAIN")
+        expect_error(a.cmd("CLUSTER", "SETSLOT", slot, "STABLE"), "TRYAGAIN Resume pending key transfer")
+        expect_error(a.cmd("FLUSHDB"), "TRYAGAIN Resume pending key transfer")
+        expect_error(a.cmd("EVAL", "return redis.call('FLUSHALL')", 0), "ERR Unable to execute command")
         assert a.cmd("PGCACHE.MIGRATION") == [slot, b"bar", target.id.encode()]
         first_token = json.loads(source.sql("SELECT state FROM cache_store.cluster_state"))["pending"]["token"]
         a.close()
         source.crash_restart()
         a = source.client(); clients[0] = a
         expect_error(a.cmd("SET", "bar", "must-not-overwrite"), "TRYAGAIN")
+        expect_error(a.cmd("CLUSTER", "SETSLOT", slot, "STABLE"), "TRYAGAIN Resume pending key transfer")
+        expect_error(a.cmd("FLUSHDB"), "TRYAGAIN Resume pending key transfer")
+        expect_error(a.cmd("EVAL", "return redis.call('FLUSHALL')", 0), "ERR Unable to execute command")
         target.start()
         c = target.client(); clients[2] = c
         assert a.cmd("MIGRATE", "127.0.0.1", target.port, "bar", 0, 5000, "REPLACE") == b"OK"
@@ -506,7 +616,7 @@ def main():
             transfer_client = source.client()
             transfer_client.socket.settimeout(20)
             try:
-                return transfer_client.cmd("MIGRATE", "127.0.0.1", target.port, "{bar}b", 0, 10000, "REPLACE")
+                return transfer_client.cmd("MIGRATE", "127.0.0.1", target.port, "", 0, 10000, "REPLACE", "KEYS", "{bar}b", "{bar}batch-after-crash")
             except (EOFError, OSError):
                 return "disconnected"
             finally:
@@ -528,8 +638,13 @@ def main():
                     metadata_lock.communicate(timeout=5)
         a.close(); source.start(); a = source.client(); clients[0] = a
         expect_error(a.cmd("GET", "{bar}b"), "TRYAGAIN")
+        # Retry the interrupted batch in reverse order: recover the absent
+        # pending key first, then finish the key that had not started transferring.
+        assert a.cmd("MIGRATE", "127.0.0.1", target.port, "", 0, 5000, "REPLACE", "KEYS", "{bar}batch-after-crash", "{bar}b") == b"OK"
+        assert a.cmd("PGCACHE.MIGRATION") is None
         assert a.cmd("MIGRATE", "127.0.0.1", target.port, "{bar}b", 0, 5000, "REPLACE") == b"NOKEY"
         assert cluster.get("{bar}b") == b"two"
+        assert cluster.get("{bar}batch-after-crash") == b"remaining-batch-value"
         while keys := a.cmd("CLUSTER", "GETKEYSINSLOT", slot, 1):
             for key in keys:
                 assert a.cmd("MIGRATE", "127.0.0.1", target.port, key, 0, 5000, "REPLACE") == b"OK"
@@ -551,6 +666,11 @@ def main():
         cluster.close(); cluster = None
         for shard in shards:
             shard.crash_restart()
+            probe = shard.client()
+            try:
+                assert probe.cmd('SCRIPT', 'EXISTS', script_sha) == [0]
+            finally:
+                probe.close()
         cluster = RedisCluster(host="127.0.0.1", port=source.port, socket_timeout=10, protocol=options.protocol)
         assert cluster.get("bar") == b"after-move"
         replay_client = target.client()
@@ -568,7 +688,7 @@ def main():
         assert cluster.pfcount('{bar}hll','{bar}hll-union') == 3
         assert cluster.type('{bar}hll') == b'string'
         geo_hash = cluster.execute_command('GEOHASH','{bar}geo','Palermo')
-        assert geo_hash == [b'sqc8b49rny0'], geo_hash
+        assert geo_hash == (['sqc8b49rny0'] if options.protocol == 2 else [b'sqc8b49rny0']), geo_hash
         assert cluster.type('{bar}geo') == b'zset'
         assert cluster.execute_command('GEORADIUSBYMEMBER_RO','{bar}geo-radius','Palermo',10,'km') == [b'Palermo']
         assert cluster.execute_command('GEOSEARCH','{bar}geo-copy','FROMMEMBER','Palermo','BYBOX',10,10,'km') == [b'Palermo']
@@ -578,14 +698,53 @@ def main():
         assert cluster.get_node_from_key("bar").port == target.port
         # Exercise the operator itself, including idempotent completion, moving
         # the slot back while this client's cached topology still points at C.
-        from reshard import move_slot
-        assert move_slot(nodes, target.id, source.id, slot) >= 4
-        assert move_slot(nodes, target.id, source.id, slot) == 0
+        from migration_auth_compatibility import check_authenticated_resharding
+        check_authenticated_resharding(nodes, shards, target, source, slot, password_only=options.protocol == 2)
         assert cluster.get("bar") == b"after-move"
         assert cluster.get("{bar}a") == b"one"
+        assert dict(cluster.hscan_iter("{bar}hash", count=1)) == {b"f\x00": b"v\xff"}
+        assert set(cluster.sscan_iter("{bar}set", count=1)) == {b"a", b"b"}
+        assert dict(cluster.zscan_iter("{bar}zset", count=1)) == {b"a": 2.0, b"b": 1.0}
+        # Each resident-key index must recover and remove transferred keys.
+        for shard in shards:
+            peer = shard.client()
+            try:
+                local_keys = set(peer.cmd('KEYS', '*'))
+                cursor = b'0'
+                scanned = set()
+                for _ in range(1000):
+                    cursor, page = peer.cmd('SCAN', cursor, 'COUNT', 3)
+                    scanned.update(page)
+                    if cursor == b'0':
+                        break
+                else:
+                    raise AssertionError('local SCAN failed to terminate')
+                assert scanned == local_keys
+                for _ in range(100):
+                    sampled = peer.cmd('RANDOMKEY')
+                    assert sampled in local_keys if local_keys else sampled is None
+            finally:
+                peer.close()
+        # Flush is node-local on the wire; RedisCluster broadcasts FLUSHALL.
+        cluster.set('{bar}flush-check', 'left')
+        cluster.set('{foo}flush-check', 'right')
+        peer = shards[0].client()
+        try:
+            assert peer.cmd('FLUSHDB', 'ASYNC') == b'OK'
+        finally:
+            peer.close()
+        assert cluster.get('{bar}flush-check') is None
+        assert cluster.get('{foo}flush-check') == b'right'
+        cluster.flushall()
+        for shard in shards:
+            peer = shard.client()
+            try:
+                assert peer.cmd('DBSIZE') == 0
+            finally:
+                peer.close()
         if options.native_redis:
             native_checks=check_native_cluster_transactions(shards,work,options.native_redis.resolve(),options.protocol)
-            print(f"PASS: {native_checks} native Redis cluster RESP{options.protocol} transaction comparisons")
+            print(f"PASS: {native_checks} native Redis cluster RESP{options.protocol} routing/transaction comparisons")
         print(f"PASS: RESP{options.protocol}, redis-py {redis.__version__}, three PostgreSQL shards, discovery, MOVED/ASK/ASKING, CROSSSLOT, pipeline, TTL migration, interrupted transfers, durable topology and crash recovery ({'journal' if options.journal else 'direct'})")
     except Exception:
         for shard in shards:

@@ -47,10 +47,14 @@ fn run(
             String::from_utf8_lossy(&op)
         ));
     }
+    let checkpoints: Vec<_> = args[2..]
+        .iter()
+        .map(|key| (*key, engine.access_checkpoint(key)))
+        .collect();
     let mut inputs = Vec::with_capacity(args.len() - 3);
     let mut length = 0;
     for key in &args[3..] {
-        let value = match engine.get(key, now) {
+        let value = match engine.lookup_key(key, now) {
             Some(entry) if entry.value.kind() != 0 => return WRONGTYPE,
             Some(entry) => entry.value.as_ref(),
             None => &[],
@@ -59,11 +63,12 @@ fn run(
         inputs.push(value);
     }
     if length == 0 {
-        return if engine.get(args[2], now).is_some() {
+        let reply = if engine.get(args[2], now).is_some() {
             engine.apply_typed(vec![(args[2].to_vec(), None)], Reply::Integer(0), submit)
         } else {
             Reply::Integer(0)
         };
+        return restore_on_error(engine, checkpoints, reply);
     }
     if length > crate::protocol::MAX_FRAME.saturating_sub(args[2].len()) {
         return Reply::Error("ERR string exceeds maximum size");
@@ -97,10 +102,25 @@ fn run(
             _ => value,
         };
     }
-    match engine.put(args[2], &result, None, submit) {
+    engine.lookup_key(args[2], now);
+    let reply = match engine.put(args[2], &result, None, submit) {
         Reply::Simple("OK") => Reply::Integer(length as i64),
         error => error,
+    };
+    restore_on_error(engine, checkpoints, reply)
+}
+
+fn restore_on_error(
+    engine: &mut Engine,
+    checkpoints: Vec<(&[u8], Option<super::access::Access>)>,
+    reply: Reply,
+) -> Reply {
+    if matches!(reply, Reply::Error(_) | Reply::OwnedError(_)) {
+        for (key, access) in checkpoints {
+            engine.restore_access(key, access);
+        }
     }
+    reply
 }
 
 #[cfg(test)]

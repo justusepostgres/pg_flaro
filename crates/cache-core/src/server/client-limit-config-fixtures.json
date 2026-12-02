@@ -1,0 +1,2018 @@
+{
+  "reference": "Redis 8.2.11",
+  "platform": "macos",
+  "cases": [
+    {
+      "value": "",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "00",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "2d30",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "2d31",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "2b31",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "3031",
+      "reply": "OK",
+      "after": "1"
+    },
+    {
+      "value": "30303031",
+      "reply": "OK",
+      "after": "1"
+    },
+    {
+      "value": "2031",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "3120",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "312e30",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "316533",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "6b62",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "4762",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "314b6942",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "317462",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "310069676e6f726564",
+      "reply": "OK",
+      "after": "1"
+    },
+    {
+      "value": "31302500",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "310025",
+      "reply": "OK",
+      "after": "1"
+    },
+    {
+      "value": "3025",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "3125",
+      "reply": "OK",
+      "after": "1%"
+    },
+    {
+      "value": "303125",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "2b3125",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "2d3025",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "2d3125",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "31303025",
+      "reply": "OK",
+      "after": "100%"
+    },
+    {
+      "value": "31303125",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "312e3025",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "203125",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "312025",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "3130302525",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "3932323333373230333638353437373538303725",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "3932323333373230333638353437373538303825",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "30",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "3062",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "306b",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "304b42",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "306d",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "304d62",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "3067",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "306742",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "31",
+      "reply": "OK",
+      "after": "1"
+    },
+    {
+      "value": "3162",
+      "reply": "OK",
+      "after": "1"
+    },
+    {
+      "value": "316b",
+      "reply": "OK",
+      "after": "1000"
+    },
+    {
+      "value": "314b42",
+      "reply": "OK",
+      "after": "1024"
+    },
+    {
+      "value": "316d",
+      "reply": "OK",
+      "after": "1000000"
+    },
+    {
+      "value": "314d62",
+      "reply": "OK",
+      "after": "1048576"
+    },
+    {
+      "value": "3167",
+      "reply": "OK",
+      "after": "1000000000"
+    },
+    {
+      "value": "316742",
+      "reply": "OK",
+      "after": "1073741824"
+    },
+    {
+      "value": "313030",
+      "reply": "OK",
+      "after": "100"
+    },
+    {
+      "value": "31303062",
+      "reply": "OK",
+      "after": "100"
+    },
+    {
+      "value": "3130306b",
+      "reply": "OK",
+      "after": "100000"
+    },
+    {
+      "value": "3130304b42",
+      "reply": "OK",
+      "after": "102400"
+    },
+    {
+      "value": "3130306d",
+      "reply": "OK",
+      "after": "100000000"
+    },
+    {
+      "value": "3130304d62",
+      "reply": "OK",
+      "after": "104857600"
+    },
+    {
+      "value": "31303067",
+      "reply": "OK",
+      "after": "100000000000"
+    },
+    {
+      "value": "3130306742",
+      "reply": "OK",
+      "after": "107374182400"
+    },
+    {
+      "value": "313331303731",
+      "reply": "OK",
+      "after": "131071"
+    },
+    {
+      "value": "31333130373162",
+      "reply": "OK",
+      "after": "131071"
+    },
+    {
+      "value": "3133313037316b",
+      "reply": "OK",
+      "after": "131071000"
+    },
+    {
+      "value": "3133313037314b42",
+      "reply": "OK",
+      "after": "134216704"
+    },
+    {
+      "value": "3133313037316d",
+      "reply": "OK",
+      "after": "131071000000"
+    },
+    {
+      "value": "3133313037314d62",
+      "reply": "OK",
+      "after": "137437904896"
+    },
+    {
+      "value": "31333130373167",
+      "reply": "OK",
+      "after": "131071000000000"
+    },
+    {
+      "value": "3133313037316742",
+      "reply": "OK",
+      "after": "140736414613504"
+    },
+    {
+      "value": "313331303732",
+      "reply": "OK",
+      "after": "131072"
+    },
+    {
+      "value": "31333130373262",
+      "reply": "OK",
+      "after": "131072"
+    },
+    {
+      "value": "3133313037326b",
+      "reply": "OK",
+      "after": "131072000"
+    },
+    {
+      "value": "3133313037324b42",
+      "reply": "OK",
+      "after": "134217728"
+    },
+    {
+      "value": "3133313037326d",
+      "reply": "OK",
+      "after": "131072000000"
+    },
+    {
+      "value": "3133313037324d62",
+      "reply": "OK",
+      "after": "137438953472"
+    },
+    {
+      "value": "31333130373267",
+      "reply": "OK",
+      "after": "131072000000000"
+    },
+    {
+      "value": "3133313037326742",
+      "reply": "OK",
+      "after": "140737488355328"
+    },
+    {
+      "value": "313331303733",
+      "reply": "OK",
+      "after": "131073"
+    },
+    {
+      "value": "31333130373362",
+      "reply": "OK",
+      "after": "131073"
+    },
+    {
+      "value": "3133313037336b",
+      "reply": "OK",
+      "after": "131073000"
+    },
+    {
+      "value": "3133313037334b42",
+      "reply": "OK",
+      "after": "134218752"
+    },
+    {
+      "value": "3133313037336d",
+      "reply": "OK",
+      "after": "131073000000"
+    },
+    {
+      "value": "3133313037334d62",
+      "reply": "OK",
+      "after": "137440002048"
+    },
+    {
+      "value": "31333130373367",
+      "reply": "OK",
+      "after": "131073000000000"
+    },
+    {
+      "value": "3133313037336742",
+      "reply": "OK",
+      "after": "140738562097152"
+    },
+    {
+      "value": "39323233333732303336383534373735383037",
+      "reply": "OK",
+      "after": "9223372036854775807"
+    },
+    {
+      "value": "3932323333373230333638353437373538303762",
+      "reply": "OK",
+      "after": "9223372036854775807"
+    },
+    {
+      "value": "393232333337323033363835343737353830376b",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "393232333337323033363835343737353830374b42",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "393232333337323033363835343737353830376d",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "393232333337323033363835343737353830374d62",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "3932323333373230333638353437373538303767",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "393232333337323033363835343737353830376742",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "39323233333732303336383534373735383038",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "3932323333373230333638353437373538303862",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "393232333337323033363835343737353830386b",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "393232333337323033363835343737353830384b42",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "393232333337323033363835343737353830386d",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "393232333337323033363835343737353830384d62",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "3932323333373230333638353437373538303867",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "393232333337323033363835343737353830386742",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "3138343436373434303733373039353531353135",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "313834343637343430373337303935353135313562",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "31383434363734343037333730393535313531356b",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "31383434363734343037333730393535313531354b42",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "31383434363734343037333730393535313531356d",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "31383434363734343037333730393535313531354d62",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "313834343637343430373337303935353135313567",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "31383434363734343037333730393535313531356742",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "3138343436373434303733373039353531353136",
+      "reply": "OK",
+      "after": "100%"
+    },
+    {
+      "value": "313834343637343430373337303935353135313662",
+      "reply": "OK",
+      "after": "100%"
+    },
+    {
+      "value": "31383434363734343037333730393535313531366b",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "31383434363734343037333730393535313531364b42",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "31383434363734343037333730393535313531366d",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "31383434363734343037333730393535313531364d62",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "313834343637343430373337303935353135313667",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "31383434363734343037333730393535313531366742",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "3138343436373434303733373039353531363135",
+      "reply": "OK",
+      "after": "1%"
+    },
+    {
+      "value": "313834343637343430373337303935353136313562",
+      "reply": "OK",
+      "after": "1%"
+    },
+    {
+      "value": "31383434363734343037333730393535313631356b",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "31383434363734343037333730393535313631354b42",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "31383434363734343037333730393535313631356d",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "31383434363734343037333730393535313631354d62",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "313834343637343430373337303935353136313567",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "31383434363734343037333730393535313631356742",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "3138343436373434303733373039353531363136",
+      "reply": "OK",
+      "after": "1%"
+    },
+    {
+      "value": "313834343637343430373337303935353136313662",
+      "reply": "OK",
+      "after": "1%"
+    },
+    {
+      "value": "31383434363734343037333730393535313631366b",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "31383434363734343037333730393535313631364b42",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "31383434363734343037333730393535313631366d",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "31383434363734343037333730393535313631364d62",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "313834343637343430373337303935353136313667",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "31383434363734343037333730393535313631366742",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "3336383933343838313437343139313033323332",
+      "reply": "OK",
+      "after": "1%"
+    },
+    {
+      "value": "333638393334383831343734313931303332333262",
+      "reply": "OK",
+      "after": "1%"
+    },
+    {
+      "value": "33363839333438383134373431393130333233326b",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "33363839333438383134373431393130333233324b42",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "33363839333438383134373431393130333233326d",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "33363839333438383134373431393130333233324d62",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "333638393334383831343734313931303332333267",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "33363839333438383134373431393130333233326742",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - percentage argument must be less or equal to 100",
+      "after": "4096"
+    },
+    {
+      "value": "303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "3030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030306b62",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "30303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303031",
+      "reply": "OK",
+      "after": "1"
+    },
+    {
+      "value": "30303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303025",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "30303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030306b62",
+      "reply": "OK",
+      "after": "0"
+    },
+    {
+      "value": "3030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303031",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "3030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303025",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "3030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "30303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030306b62",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303031",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303025",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "3030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030306b62",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "30303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303031",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    },
+    {
+      "value": "30303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303025",
+      "reply": "ERR CONFIG SET failed (possibly related to argument 'maxmemory-clients') - argument must be a memory or percent value",
+      "after": "4096"
+    }
+  ],
+  "commands": [
+    {
+      "args": [
+        "434f4e464947",
+        "474554",
+        "6d61786d656d6f72792d636c69656e7473"
+      ],
+      "reply": "2a320d0a2431370d0a6d61786d656d6f72792d636c69656e74730d0a24340d0a343039360d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "474554",
+        "4d41584d454d4f52592d434c49454e5453"
+      ],
+      "reply": "2a320d0a2431370d0a4d41584d454d4f52592d434c49454e54530d0a24340d0a343039360d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "474554",
+        "4d41584d454d4f52592d434c49454e5453",
+        "6d61786d656d6f72792d636c69656e7473"
+      ],
+      "reply": "2a320d0a2431370d0a4d41584d454d4f52592d434c49454e54530d0a24340d0a343039360d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "474554",
+        "6d61786d656d6f72792d636c69656e743f",
+        "4d41584d454d4f52592d434c49454e5453"
+      ],
+      "reply": "2a320d0a2431370d0a6d61786d656d6f72792d636c69656e74730d0a24340d0a343039360d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "474554",
+        "4d41584d454d4f52592d434c49454e5453",
+        "6d61786d656d6f72792d636c69656e743f"
+      ],
+      "reply": "2a320d0a2431370d0a4d41584d454d4f52592d434c49454e54530d0a24340d0a343039360d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "474554",
+        "4d41584d454d4f52592d434c49454e543f"
+      ],
+      "reply": "2a320d0a2431370d0a6d61786d656d6f72792d636c69656e74730d0a24340d0a343039360d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "474554",
+        "6d61786d656d6f72792d636c69656e745b735d"
+      ],
+      "reply": "2a320d0a2431370d0a6d61786d656d6f72792d636c69656e74730d0a24340d0a343039360d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "474554",
+        "6d61786d656d6f72792d636c69656e745b5e785d"
+      ],
+      "reply": "2a320d0a2431370d0a6d61786d656d6f72792d636c69656e74730d0a24340d0a343039360d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "474554",
+        "6d61786d656d6f72792d636c69656e747300"
+      ],
+      "reply": "2a300d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": true
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "474554",
+        "6d61786d656d6f72792d636c69656e743f0069676e6f726564"
+      ],
+      "reply": "2a320d0a2431370d0a6d61786d656d6f72792d636c69656e74730d0a24340d0a343039360d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "474554",
+        "756e6b6e6f776e"
+      ],
+      "reply": "2a300d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "474554"
+      ],
+      "reply": "2d4552522077726f6e67206e756d626572206f6620617267756d656e747320666f722027636f6e6669677c6765742720636f6d6d616e640d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d61786d656d6f72792d636c69656e7473",
+        "36346b62"
+      ],
+      "reply": "2b4f4b0d0a",
+      "after": "65536",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "4d41584d454d4f52592d434c49454e5453",
+        "333225"
+      ],
+      "reply": "2b4f4b0d0a",
+      "after": "32%",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d61786d656d6f72792d636c69656e7473",
+        "626164"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d61786d656d6f72792d636c69656e74732729202d20617267756d656e74206d7573742062652061206d656d6f7279206f722070657263656e742076616c75650d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d61786d656d6f72792d636c69656e7473",
+        "626164",
+        "4d41584d454d4f52592d434c49454e5453",
+        "32"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420274d41584d454d4f52592d434c49454e54532729202d206475706c696361746520706172616d657465720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d61786d656d6f72792d636c69656e7473",
+        "626164",
+        "756e6b6e6f776e",
+        "32"
+      ],
+      "reply": "2d45525220556e6b6e6f776e206f7074696f6e206f72206e756d626572206f6620617267756d656e747320666f7220434f4e46494720534554202d2027756e6b6e6f776e270d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "756e6b6e6f776e",
+        "31",
+        "6d61786d656d6f72792d636c69656e7473",
+        "626164"
+      ],
+      "reply": "2d45525220556e6b6e6f776e206f7074696f6e206f72206e756d626572206f6620617267756d656e747320666f7220434f4e46494720534554202d2027756e6b6e6f776e270d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d61786d656d6f72792d636c69656e7473",
+        "31",
+        "6d61786d656d6f72792d636c69656e7473",
+        "32",
+        "756e6b6e6f776e",
+        "33"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d61786d656d6f72792d636c69656e74732729202d206475706c696361746520706172616d657465720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d61786d656d6f72792d636c69656e74730069676e6f726564",
+        "31"
+      ],
+      "reply": "2d45525220556e6b6e6f776e206f7074696f6e206f72206e756d626572206f6620617267756d656e747320666f7220434f4e46494720534554202d20276d61786d656d6f72792d636c69656e7473270d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": true
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "756e6b6e6f776e0d0a6e616d65",
+        "31"
+      ],
+      "reply": "2d45525220556e6b6e6f776e206f7074696f6e206f72206e756d626572206f6620617267756d656e747320666f7220434f4e46494720534554202d2027756e6b6e6f776e20206e616d65270d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "756e6b6e6f776e0069676e6f726564",
+        "31"
+      ],
+      "reply": "2d45525220556e6b6e6f776e206f7074696f6e206f72206e756d626572206f6620617267756d656e747320666f7220434f4e46494720534554202d2027756e6b6e6f776e270d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d61786d656d6f72792d636c69656e7473",
+        "31",
+        "756e6b6e6f776e"
+      ],
+      "reply": "2d4552522073796e746178206572726f720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d61786d656d6f72792d636c69656e7473"
+      ],
+      "reply": "2d4552522077726f6e67206e756d626572206f6620617267756d656e747320666f722027636f6e6669677c7365742720636f6d6d616e640d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554"
+      ],
+      "reply": "2d4552522077726f6e67206e756d626572206f6620617267756d656e747320666f722027636f6e6669677c7365742720636f6d6d616e640d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "31"
+      ],
+      "reply": "2b4f4b0d0a",
+      "after": "4096",
+      "maxclients": "1",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "32"
+      ],
+      "reply": "2b4f4b0d0a",
+      "after": "4096",
+      "maxclients": "2",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "313238"
+      ],
+      "reply": "2b4f4b0d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "323536"
+      ],
+      "reply": "2b4f4b0d0a",
+      "after": "4096",
+      "maxclients": "256",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "3130303030"
+      ],
+      "reply": "2b4f4b0d0a",
+      "after": "4096",
+      "maxclients": "10000",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "30"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d6178636c69656e74732729202d20617267756d656e74206d757374206265206265747765656e203120616e64203432393439363732393520696e636c75736976650d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "2d31"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d6178636c69656e74732729202d20617267756d656e74206d7573742062652067726561746572206f7220657175616c20746f20300d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "2d30"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d6178636c69656e74732729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "3031"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d6178636c69656e74732729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "2b31"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d6178636c69656e74732729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "2031"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d6178636c69656e74732729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "3120"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d6178636c69656e74732729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "316b62"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d6178636c69656e74732729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "3125"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d6178636c69656e74732729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "3100"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d6178636c69656e74732729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        ""
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d6178636c69656e74732729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "34323934393637323936"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d6178636c69656e74732729202d20617267756d656e74206d757374206265206265747765656e203120616e64203432393439363732393520696e636c75736976650d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "39323233333732303336383534373735383037"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d6178636c69656e74732729202d20617267756d656e74206d757374206265206265747765656e203120616e64203432393439363732393520696e636c75736976650d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "39323233333732303336383534373735383038"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d6178636c69656e74732729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "474554",
+        "4d4158434c49454e5453"
+      ],
+      "reply": "2a320d0a2431300d0a4d4158434c49454e54530d0a24330d0a3132380d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "474554",
+        "4d4158434c49454e543f"
+      ],
+      "reply": "2a320d0a2431300d0a6d6178636c69656e74730d0a24330d0a3132380d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "3634",
+        "6d61786d656d6f72792d636c69656e7473",
+        "3235366b62"
+      ],
+      "reply": "2b4f4b0d0a",
+      "after": "262144",
+      "maxclients": "64",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d61786d656d6f72792d636c69656e7473",
+        "3235366b62",
+        "6d6178636c69656e7473",
+        "626164"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d6178636c69656e74732729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "3634",
+        "6d61786d656d6f72792d636c69656e7473",
+        "626164"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d61786d656d6f72792d636c69656e74732729202d20617267756d656e74206d7573742062652061206d656d6f7279206f722070657263656e742076616c75650d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "626164",
+        "6d61786d656d6f72792d636c69656e7473",
+        "626164"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d6178636c69656e74732729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "626164",
+        "4d4158434c49454e5453",
+        "3332"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420274d4158434c49454e54532729202d206475706c696361746520706172616d657465720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "3634",
+        "756e6b6e6f776e",
+        "32"
+      ],
+      "reply": "2d45525220556e6b6e6f776e206f7074696f6e206f72206e756d626572206f6620617267756d656e747320666f7220434f4e46494720534554202d2027756e6b6e6f776e270d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "74696d656f7574",
+        "30"
+      ],
+      "reply": "2b4f4b0d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "74696d656f7574",
+        "31"
+      ],
+      "reply": "2b4f4b0d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "1",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "74696d656f7574",
+        "32313437343833363437"
+      ],
+      "reply": "2b4f4b0d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "2147483647",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "74696d656f7574",
+        "32313437343833363438"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e74202774696d656f75742729202d20617267756d656e74206d757374206265206265747765656e203020616e64203231343734383336343720696e636c75736976650d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "74696d656f7574",
+        "2d31"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e74202774696d656f75742729202d20617267756d656e74206d757374206265206265747765656e203020616e64203231343734383336343720696e636c75736976650d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "74696d656f7574",
+        "2d30"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e74202774696d656f75742729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "74696d656f7574",
+        "3031"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e74202774696d656f75742729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "74696d656f7574",
+        "2b31"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e74202774696d656f75742729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "74696d656f7574",
+        "2031"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e74202774696d656f75742729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "74696d656f7574",
+        "3120"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e74202774696d656f75742729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "74696d656f7574",
+        "3173"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e74202774696d656f75742729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "74696d656f7574",
+        "3100"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e74202774696d656f75742729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "74696d656f7574",
+        ""
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e74202774696d656f75742729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "74696d656f7574",
+        "39323233333732303336383534373735383038"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e74202774696d656f75742729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "474554",
+        "54494d454f5554"
+      ],
+      "reply": "2a320d0a24370d0a54494d454f55540d0a24310d0a300d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "74696d656f7574",
+        "3130",
+        "6d6178636c69656e7473",
+        "3634",
+        "6d61786d656d6f72792d636c69656e7473",
+        "3235366b62"
+      ],
+      "reply": "2b4f4b0d0a",
+      "after": "262144",
+      "maxclients": "64",
+      "timeout": "10",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "74696d656f7574",
+        "3130",
+        "6d6178636c69656e7473",
+        "626164"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420276d6178636c69656e74732729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "6d6178636c69656e7473",
+        "3634",
+        "74696d656f7574",
+        "2d31"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e74202774696d656f75742729202d20617267756d656e74206d757374206265206265747765656e203020616e64203231343734383336343720696e636c75736976650d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "7463702d6b656570616c697665",
+        "30"
+      ],
+      "reply": "2b4f4b0d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "0",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "7463702d6b656570616c697665",
+        "31"
+      ],
+      "reply": "2b4f4b0d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "1",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "7463702d6b656570616c697665",
+        "36"
+      ],
+      "reply": "2b4f4b0d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "6",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "7463702d6b656570616c697665",
+        "333030"
+      ],
+      "reply": "2b4f4b0d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "7463702d6b656570616c697665",
+        "32313437343833363437"
+      ],
+      "reply": "2b4f4b0d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "2147483647",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "7463702d6b656570616c697665",
+        "32313437343833363438"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420277463702d6b656570616c6976652729202d20617267756d656e74206d757374206265206265747765656e203020616e64203231343734383336343720696e636c75736976650d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "7463702d6b656570616c697665",
+        "2d31"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420277463702d6b656570616c6976652729202d20617267756d656e74206d757374206265206265747765656e203020616e64203231343734383336343720696e636c75736976650d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "7463702d6b656570616c697665",
+        "2d30"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420277463702d6b656570616c6976652729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "7463702d6b656570616c697665",
+        "3031"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420277463702d6b656570616c6976652729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "7463702d6b656570616c697665",
+        "2b31"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420277463702d6b656570616c6976652729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "7463702d6b656570616c697665",
+        "2031"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420277463702d6b656570616c6976652729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "7463702d6b656570616c697665",
+        "3120"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420277463702d6b656570616c6976652729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "7463702d6b656570616c697665",
+        "3173"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420277463702d6b656570616c6976652729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "7463702d6b656570616c697665",
+        "3100"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420277463702d6b656570616c6976652729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "7463702d6b656570616c697665",
+        ""
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420277463702d6b656570616c6976652729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "474554",
+        "5443502d4b454550414c495645"
+      ],
+      "reply": "2a320d0a2431330d0a5443502d4b454550414c4956450d0a24330d0a3330300d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "7463702d6b656570616c697665",
+        "36",
+        "74696d656f7574",
+        "2d31"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e74202774696d656f75742729202d20617267756d656e74206d757374206265206265747765656e203020616e64203231343734383336343720696e636c75736976650d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    },
+    {
+      "args": [
+        "434f4e464947",
+        "534554",
+        "74696d656f7574",
+        "3130",
+        "7463702d6b656570616c697665",
+        "626164"
+      ],
+      "reply": "2d45525220434f4e46494720534554206661696c65642028706f737369626c792072656c6174656420746f20617267756d656e7420277463702d6b656570616c6976652729202d20617267756d656e7420636f756c646e27742062652070617273656420696e746f20616e20696e74656765720d0a",
+      "after": "4096",
+      "maxclients": "128",
+      "timeout": "0",
+      "tcp_keepalive": "300",
+      "unstable_name": false
+    }
+  ]
+}

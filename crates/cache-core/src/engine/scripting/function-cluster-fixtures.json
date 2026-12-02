@@ -1,0 +1,1282 @@
+{
+  "redis_version": "8.2.11",
+  "moving_slot": 4292,
+  "cases": [
+    {
+      "command": [
+        "FCALL",
+        "f",
+        0,
+        "key-0",
+        "key-1"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={},callback=function(keys,args) redis.call('GET',args[1]);redis.call('GET',args[2]);return 42 end}",
+      "wire": "2d4552522053637269707420617474656d7074656420746f20616363657373206b657973207468617420646f206e6f74206861736820746f207468652073616d6520736c6f74207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        0,
+        "key-0",
+        "key-2"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={},callback=function(keys,args) redis.call('GET',args[1]);redis.call('GET',args[2]);return 42 end}",
+      "wire": "2d4552522053637269707420617474656d7074656420746f206163636573732061206e6f6e206c6f63616c206b657920696e206120636c7573746572206e6f6465207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        0,
+        "key-0",
+        "key-1"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={},callback=function(keys,args) redis.call('GET',args[1]);redis.call('GET',args[2]);return 42 end}",
+      "wire": "2d4552522053637269707420617474656d7074656420746f20616363657373206b657973207468617420646f206e6f74206861736820746f207468652073616d6520736c6f74207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        0,
+        "key-0",
+        "key-2"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={},callback=function(keys,args) redis.call('GET',args[1]);redis.call('GET',args[2]);return 42 end}",
+      "wire": "2d4552522053637269707420617474656d7074656420746f206163636573732061206e6f6e206c6f63616c206b657920696e206120636c7573746572206e6f6465207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        0,
+        "key-0",
+        "key-1"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'allow-cross-slot-keys'},callback=function(keys,args) redis.call('GET',args[1]);redis.call('GET',args[2]);return 42 end}",
+      "wire": "3a34320d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        0,
+        "key-0",
+        "key-2"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'allow-cross-slot-keys'},callback=function(keys,args) redis.call('GET',args[1]);redis.call('GET',args[2]);return 42 end}",
+      "wire": "2d4552522053637269707420617474656d7074656420746f206163636573732061206e6f6e206c6f63616c206b657920696e206120636c7573746572206e6f6465207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        1,
+        "key-0",
+        "key-1"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={},callback=function(keys,args) return redis.call('GET',args[1]) end}",
+      "wire": "2d4552522053637269707420617474656d7074656420746f20616363657373206b657973207468617420646f206e6f74206861736820746f207468652073616d6520736c6f74207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        0,
+        "key-0",
+        "key-1"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={},callback=function(keys,args) return redis.call('MGET',args[1],args[2]) end}",
+      "wire": "2d45525220436f6d6d616e6420276d6765742720696e2073637269707420617474656d7074656420746f20616363657373206b657973207468617420646f6e2774206861736820746f207468652073616d6520736c6f74207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0,
+        "key-2"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) return redis.call('SET',args[1],'value') end}",
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        2,
+        "key-0",
+        "key-1"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'allow-cross-slot-keys'},callback=function(keys,args) return 1 end}",
+      "wire": "2d43524f5353534c4f54204b65797320696e207265717565737420646f6e2774206861736820746f207468652073616d6520736c6f740d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        1,
+        "key-0"
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-cluster'},callback=function(keys,args) return 1 end}",
+      "wire": "2d4552522043616e206e6f742072756e20736372697074206f6e20636c75737465722c20276e6f2d636c75737465722720666c6167206973207365742e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','KEYSLOT','0') end}",
+      "wire": "3a31333930370d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','KEYSLOT','16383') end}",
+      "wire": "3a31353135380d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','KEYSLOT','16384') end}",
+      "wire": "3a333032350d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','KEYSLOT','-1') end}",
+      "wire": "3a353833320d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','KEYSLOT','bad') end}",
+      "wire": "3a383439380d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','KEYSLOT','01') end}",
+      "wire": "3a393139310d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','KEYSLOT','+1') end}",
+      "wire": "3a31353437300d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','COUNTKEYSINSLOT','0') end}",
+      "wire": "3a300d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','COUNTKEYSINSLOT','16383') end}",
+      "wire": "3a300d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','COUNTKEYSINSLOT','16384') end}",
+      "wire": "2d45525220496e76616c696420736c6f74207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','COUNTKEYSINSLOT','-1') end}",
+      "wire": "2d45525220496e76616c696420736c6f74207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','COUNTKEYSINSLOT','bad') end}",
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','COUNTKEYSINSLOT','01') end}",
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','COUNTKEYSINSLOT','+1') end}",
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','GETKEYSINSLOT','0', '9223372036854775807') end}",
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','GETKEYSINSLOT','16383', '9223372036854775807') end}",
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','GETKEYSINSLOT','16384', '9223372036854775807') end}",
+      "wire": "2d45525220496e76616c696420736c6f74206f72206e756d626572206f66206b657973207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','GETKEYSINSLOT','-1', '9223372036854775807') end}",
+      "wire": "2d45525220496e76616c696420736c6f74206f72206e756d626572206f66206b657973207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','GETKEYSINSLOT','bad', '9223372036854775807') end}",
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','GETKEYSINSLOT','01', '9223372036854775807') end}",
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','GETKEYSINSLOT','+1', '9223372036854775807') end}",
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);local r=redis.call('CLUSTER','MYID');return #r end}",
+      "wire": "3a34300d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);local r=redis.call('CLUSTER','NODES');local n=0;for _ in string.gmatch(r,'[^\\n]+') do n=n+1 end;return n end}",
+      "wire": "3a320d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);local r=redis.call('CLUSTER','INFO');return string.match(r,'cluster_known_nodes:(%d+)') end}",
+      "wire": "24310d0a320d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);local r=redis.call('CLUSTER','SLOTS');return #r end}",
+      "wire": "3a320d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);local r=redis.call('CLUSTER','SHARDS');return #r end}",
+      "wire": "3a320d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','0');table.sort(r);return r end}",
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','1');table.sort(r);return r end}",
+      "wire": "2a310d0a24350d0a6b65792d300d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','1025');table.sort(r);return r end}",
+      "wire": "2a310d0a24350d0a6b65792d300d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','-1');table.sort(r);return r end}",
+      "wire": "2d45525220496e76616c696420736c6f74206f72206e756d626572206f66206b657973207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','bad');table.sort(r);return r end}",
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','01');table.sort(r);return r end}",
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(2);return redis.call('CLUSTER','COUNTKEYSINSLOT','4292') end}",
+      "wire": "3a310d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','KEYSLOT','0') end}",
+      "wire": "3a31333930370d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','KEYSLOT','16383') end}",
+      "wire": "3a31353135380d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','KEYSLOT','16384') end}",
+      "wire": "3a333032350d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','KEYSLOT','-1') end}",
+      "wire": "3a353833320d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','KEYSLOT','bad') end}",
+      "wire": "3a383439380d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','KEYSLOT','01') end}",
+      "wire": "3a393139310d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','KEYSLOT','+1') end}",
+      "wire": "3a31353437300d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','COUNTKEYSINSLOT','0') end}",
+      "wire": "3a300d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','COUNTKEYSINSLOT','16383') end}",
+      "wire": "3a300d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','COUNTKEYSINSLOT','16384') end}",
+      "wire": "2d45525220496e76616c696420736c6f74207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','COUNTKEYSINSLOT','-1') end}",
+      "wire": "2d45525220496e76616c696420736c6f74207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','COUNTKEYSINSLOT','bad') end}",
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','COUNTKEYSINSLOT','01') end}",
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','COUNTKEYSINSLOT','+1') end}",
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','GETKEYSINSLOT','0', '9223372036854775807') end}",
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','GETKEYSINSLOT','16383', '9223372036854775807') end}",
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','GETKEYSINSLOT','16384', '9223372036854775807') end}",
+      "wire": "2d45525220496e76616c696420736c6f74206f72206e756d626572206f66206b657973207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','GETKEYSINSLOT','-1', '9223372036854775807') end}",
+      "wire": "2d45525220496e76616c696420736c6f74206f72206e756d626572206f66206b657973207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','GETKEYSINSLOT','bad', '9223372036854775807') end}",
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','GETKEYSINSLOT','01', '9223372036854775807') end}",
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','GETKEYSINSLOT','+1', '9223372036854775807') end}",
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);local r=redis.call('CLUSTER','MYID');return #r end}",
+      "wire": "3a34300d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);local r=redis.call('CLUSTER','NODES');assert(r.verbatim_string.format=='txt');r=r.verbatim_string.string;local n=0;for _ in string.gmatch(r,'[^\\n]+') do n=n+1 end;return n end}",
+      "wire": "3a320d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);local r=redis.call('CLUSTER','INFO');assert(r.verbatim_string.format=='txt');r=r.verbatim_string.string;return string.match(r,'cluster_known_nodes:(%d+)') end}",
+      "wire": "24310d0a320d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);local r=redis.call('CLUSTER','SLOTS');return #r end}",
+      "wire": "3a320d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);local r=redis.call('CLUSTER','SHARDS');return #r end}",
+      "wire": "3a320d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','0');table.sort(r);return r end}",
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','1');table.sort(r);return r end}",
+      "wire": "2a310d0a24350d0a6b65792d300d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','1025');table.sort(r);return r end}",
+      "wire": "2a310d0a24350d0a6b65792d300d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','-1');table.sort(r);return r end}",
+      "wire": "2d45525220496e76616c696420736c6f74206f72206e756d626572206f66206b657973207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','bad');table.sort(r);return r end}",
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);local r=redis.call('CLUSTER','GETKEYSINSLOT','4292','01');table.sort(r);return r end}",
+      "wire": "2d4552522076616c7565206973206e6f7420616e20696e7465676572206f72206f7574206f662072616e6765207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL_RO",
+        "f",
+        0
+      ],
+      "phase": "stable",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "key-0",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={'no-writes'},callback=function(keys,args) redis.setresp(3);return redis.call('CLUSTER','COUNTKEYSINSLOT','4292') end}",
+      "wire": "3a310d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        1,
+        "{key-0}:b"
+      ],
+      "phase": "migration",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "{key-0}:a",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={},callback=function(keys,args) return 1 end}",
+      "wire": "2d41534b2034323932203132372e302e302e313a363338310d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        0,
+        "{key-0}:b"
+      ],
+      "phase": "migration",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "{key-0}:a",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={},callback=function(keys,args) return redis.call('GET',args[1]) end}",
+      "wire": "2d4552522053637269707420617474656d7074656420746f206163636573732061206e6f6e206c6f63616c206b657920696e206120636c7573746572206e6f6465207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        0,
+        "{key-0}:a",
+        "{key-0}:b"
+      ],
+      "phase": "migration",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "{key-0}:a",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={},callback=function(keys,args) return redis.call('MGET',args[1],args[2]) end}",
+      "wire": "2d45525220556e61626c6520746f206578656375746520636f6d6d616e6420276d6765742720696e20736372697074206265636175736520756e6465636c61726564206b657973207765726520616363657373656420647572696e6720726568617368696e67206f662074686520736c6f74207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        1,
+        "{key-0}:a"
+      ],
+      "phase": "migration",
+      "node": 0,
+      "asking": false,
+      "initial": [
+        [
+          "{key-0}:a",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={},callback=function(keys,args) return redis.call('GET',keys[1]) end}",
+      "wire": "24370d0a70726573656e740d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        0,
+        "{key-0}:a"
+      ],
+      "phase": "migration",
+      "node": 1,
+      "asking": false,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={},callback=function(keys,args) return redis.call('SET',args[1],'imported') end}",
+      "wire": "2d4552522053637269707420617474656d7074656420746f206163636573732061206e6f6e206c6f63616c206b657920696e206120636c7573746572206e6f6465207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        2,
+        "{key-0}:a",
+        "{key-0}:b"
+      ],
+      "phase": "migration",
+      "node": 1,
+      "asking": false,
+      "initial": [
+        [
+          "{key-0}:a",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={},callback=function(keys,args) return 1 end}",
+      "wire": "2d4d4f5645442034323932203132372e302e302e313a363338300d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        0,
+        "{key-0}:a",
+        "{key-0}:b"
+      ],
+      "phase": "migration",
+      "node": 1,
+      "asking": false,
+      "initial": [
+        [
+          "{key-0}:a",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={},callback=function(keys,args) return redis.call('MGET',args[1],args[2]) end}",
+      "wire": "2d4552522053637269707420617474656d7074656420746f206163636573732061206e6f6e206c6f63616c206b657920696e206120636c7573746572206e6f6465207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        0,
+        "{key-0}:a"
+      ],
+      "phase": "migration",
+      "node": 1,
+      "asking": true,
+      "initial": [],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={},callback=function(keys,args) return redis.call('SET',args[1],'imported') end}",
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        2,
+        "{key-0}:a",
+        "{key-0}:b"
+      ],
+      "phase": "migration",
+      "node": 1,
+      "asking": true,
+      "initial": [
+        [
+          "{key-0}:a",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={},callback=function(keys,args) return 1 end}",
+      "wire": "2d545259414741494e204d756c7469706c65206b657973207265717565737420647572696e6720726568617368696e67206f6620736c6f740d0a"
+    },
+    {
+      "command": [
+        "FCALL",
+        "f",
+        0,
+        "{key-0}:a",
+        "{key-0}:b"
+      ],
+      "phase": "migration",
+      "node": 1,
+      "asking": true,
+      "initial": [
+        [
+          "{key-0}:a",
+          "present"
+        ]
+      ],
+      "source": "#!lua name=cluster_functions\nredis.register_function{function_name='f',flags={},callback=function(keys,args) return redis.call('MGET',args[1],args[2]) end}",
+      "wire": "2d45525220556e61626c6520746f206578656375746520636f6d6d616e6420276d6765742720696e20736372697074206265636175736520756e6465636c61726564206b657973207765726520616363657373656420647572696e6720726568617368696e67206f662074686520736c6f74207363726970743a20662c206f6e2040757365725f66756e6374696f6e3a322e0d0a"
+    }
+  ]
+}

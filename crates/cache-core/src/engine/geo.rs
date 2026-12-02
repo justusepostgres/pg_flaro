@@ -80,7 +80,7 @@ fn run(
             unit = self::unit(a[4])?;
         }
     }
-    let zset = match engine.get(a[1], now) {
+    let zset = match engine.lookup_key(a[1], now) {
         None => None,
         Some(entry) => match entry.value.collection() {
             Some(Collection::ZSet(zset)) => Some(zset),

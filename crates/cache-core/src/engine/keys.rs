@@ -8,26 +8,15 @@ pub(super) fn execute(
     now: i64,
     submit: &mut impl FnMut(Mutations) -> bool,
 ) -> Option<Reply> {
+    if eq(args[0], b"FLUSHDB") || eq(args[0], b"FLUSHALL") {
+        return Some(super::flush::execute(engine, args, submit));
+    }
     if eq(args[0], b"UNLINK") {
         return Some(super::lazyfree::unlink(engine, args, now, submit));
     }
     if eq(args[0], b"RANDOMKEY") {
         return Some(if args.len() == 1 {
-            // Reservoir sampling is uniform over live keys, with O(1) storage.
-            // An indexed key table is still needed for Redis's O(1) draw cost.
-            let mut random = crate::random::Random::new();
-            let mut selected = None;
-            let mut count = 0;
-            for key in engine.entries.keys() {
-                if engine.get(key, now).is_none() {
-                    continue;
-                }
-                count += 1;
-                if random.below(count) == 0 {
-                    selected = Some(key);
-                }
-            }
-            Reply::Bulk(selected.map(|key| key.to_vec()))
+            engine.random_key(now)
         } else {
             Reply::Error("ERR wrong number of arguments for 'randomkey' command")
         });
@@ -49,10 +38,17 @@ pub(super) fn execute(
     }
     if eq(args[0], b"TOUCH") {
         return Some(if args.len() >= 2 {
+            let mut random = matches!(engine.access_policy, super::access::Policy::Lfu { .. })
+                .then(crate::random::Random::new);
             Reply::Integer(
                 args[1..]
                     .iter()
-                    .filter(|key| engine.get(key, now).is_some())
+                    .filter(|key| {
+                        let sample = random
+                            .as_mut()
+                            .map_or(0.0, |random| random.below(1 << 31) as f64 / 2_147_483_647.0);
+                        engine.lookup_access(key, now, true, sample).is_some()
+                    })
                     .count() as i64,
             )
         } else {
@@ -69,7 +65,11 @@ pub(super) fn execute(
     if args.len() != 3 {
         return Some(ARITY);
     }
-    let Some(source) = engine.get(args[1], now) else {
+    let before = [
+        engine.access_checkpoint(args[1]),
+        engine.access_checkpoint(args[2]),
+    ];
+    let Some(source) = engine.lookup_key(args[1], now) else {
         return Some(Reply::Error("ERR no such key"));
     };
     if args[1] == args[2] {
@@ -79,11 +79,12 @@ pub(super) fn execute(
             Reply::Simple("OK")
         });
     }
-    if nx && engine.get(args[2], now).is_some() {
+    let destination = engine.lookup_key(args[2], now);
+    if nx && destination.is_some() {
         return Some(Reply::Integer(0));
     }
     let source = source.clone();
-    Some(engine.apply_typed(
+    let reply = engine.apply_typed(
         vec![(args[1].to_vec(), None), (args[2].to_vec(), Some(source))],
         if nx {
             Reply::Integer(1)
@@ -91,7 +92,28 @@ pub(super) fn execute(
             Reply::Simple("OK")
         },
         submit,
-    ))
+    );
+    Some(finish_transfer(engine, args, before, now, reply))
+}
+
+fn finish_transfer(
+    engine: &mut Engine,
+    args: &[&[u8]],
+    before: [Option<super::access::Access>; 2],
+    now: i64,
+    reply: Reply,
+) -> Reply {
+    if matches!(reply, Reply::Error(_) | Reply::OwnedError(_)) {
+        engine.restore_access(args[1], before[0]);
+        engine.restore_access(args[2], before[1]);
+    } else if let Some(entry) = engine.entries.get(args[2]) {
+        // Native COPY/RENAME delete the old destination and create a fresh key.
+        // The destination does not inherit either key's access history.
+        entry
+            .access
+            .set(super::access::Access::new(engine.access_policy, now));
+    }
+    reply
 }
 
 fn keys(engine: &Engine, pattern: &[u8], now: i64) -> Reply {
@@ -142,19 +164,25 @@ fn copy(
     if args[1] == args[2] {
         return Reply::Error("ERR source and destination objects are the same");
     }
-    let Some(source) = engine.get(args[1], now) else {
+    let before = [
+        engine.access_checkpoint(args[1]),
+        engine.access_checkpoint(args[2]),
+    ];
+    let Some(source) = engine.lookup_key(args[1], now) else {
         return Reply::Integer(0);
     };
-    if !replace && engine.get(args[2], now).is_some() {
+    let destination = engine.lookup_key(args[2], now);
+    if !replace && destination.is_some() {
         return Reply::Integer(0);
     }
     // Immutable value sharing is safe: collection writes use copy-on-write.
     let source = source.clone();
-    engine.apply_typed(
+    let reply = engine.apply_typed(
         vec![(args[2].to_vec(), Some(source))],
         Reply::Integer(1),
         submit,
-    )
+    );
+    finish_transfer(engine, args, before, now, reply)
 }
 
 #[cfg(test)]
@@ -200,7 +228,7 @@ mod tests {
 
     #[test]
     fn keys_bounds_reply_without_changing_entries() {
-        let mut engine = Engine::new(4_000_000);
+        let mut engine = Engine::new(6_000_000);
         for n in 0..8 {
             let mut key = vec![b'x'; 300_000];
             key[0] = n;
@@ -268,7 +296,7 @@ mod tests {
 
     #[test]
     fn larger_destination_key_can_reject_without_losing_source() {
-        let mut engine = Engine::new(140);
+        let mut engine = Engine::new(304);
         assert_eq!(
             engine.execute(&[b"SET", b"a", b"v"], 0, |_| true),
             Reply::Simple("OK")

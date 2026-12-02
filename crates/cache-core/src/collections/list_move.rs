@@ -21,7 +21,9 @@ fn run(
     } else {
         (false, true)
     };
-    let Some(source) = engine.get(a[1], now) else {
+    let source_access = engine.access_checkpoint(a[1]);
+    let destination_access = engine.access_checkpoint(a[2]);
+    let Some(source) = engine.lookup_key(a[1], now) else {
         return Ok(Reply::Bulk(None));
     };
     let Some(Collection::List(list)) = source.value.collection() else {
@@ -30,7 +32,7 @@ fn run(
     if list.is_empty() {
         return Ok(Reply::Bulk(None));
     }
-    let destination = engine.get(a[2], now);
+    let destination = engine.lookup_key(a[2], now);
     if destination.is_some_and(|e| e.value.kind() != 2) {
         return Err(WRONGTYPE);
     }
@@ -66,7 +68,12 @@ fn run(
             (a[2].to_vec(), entry(target_list, destination_expiry)?),
         ]
     };
-    Ok(engine.apply_typed(changes, reply, submit))
+    let reply = engine.apply_typed(changes, reply, submit);
+    if matches!(reply, Reply::Error(_) | Reply::OwnedError(_)) {
+        engine.restore_access(a[1], source_access);
+        engine.restore_access(a[2], destination_access);
+    }
+    Ok(reply)
 }
 fn side(value: &[u8]) -> Result<bool> {
     if value.eq_ignore_ascii_case(b"LEFT") {

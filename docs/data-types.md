@@ -94,8 +94,14 @@ not partially mutate a collection.
 Cursors are opaque; iterate until cursor zero, including after an empty page.
 Scan ordering and page boundaries are not Redis cursor encodings. Stateless hash
 ordering preserves continuously present entries across insertions and deletions.
-Selection retains at most 1,025 hash groups, but each page currently examines the
-whole source. A persistent scan index is still needed for Redis complexity parity.
+Selection retains at most 1,025 hash groups. Keyspace SCAN uses an ordered
+resident-key index to visit only its page range, keeping collision groups together.
+Expired groups advance the cursor even when they return no keys. HSCAN, SSCAN and
+ZSCAN use corresponding member indexes, maintained by collection mutations and
+rebuilt from persisted values. Hash-field expiration removes fields from the member
+index too. Index memory is accounted in cache capacity, but excluded from the stable
+journal byte ledger. Tree-operation costs, collection cloning on writes and broader
+complexity/performance comparisons remain pending.
 
 ## Persistence and upgrade
 
@@ -172,7 +178,11 @@ and absolute expiry using the same durable commit/replay protocol as strings.
 - Redis performance depends on collection size, command, pipeline depth, and flush
   settings. See the [Linux ARM64 collection results](collection-performance-arm64.md)
   for throughput, tail latency, exact workloads, and limits.
-- Hash-field TTLs and Lua remain unsupported. WATCH/UNWATCH support optimistic transactions. MULTI/EXEC/DISCARD support
+- EVAL/EVALSHA and their read-only variants execute Lua over supported commands;
+  SCRIPT LOAD/EXISTS/FLUSH manage an ephemeral per-node cache. SCRIPT KILL can
+  stop busy scripts that have not attempted an admitted write command. See the README
+  for execution limits and remaining scripting gaps. WATCH/UNWATCH support
+  optimistic transactions. MULTI/EXEC/DISCARD support
   transactions over implemented commands. RESP3 command replies and HELLO
   negotiation are supported; push notifications and client tracking are not.
 
@@ -296,7 +306,7 @@ negative indexes, score ordering, random collection selection, conditional updat
 TTL preservation, old-schema upgrade, and crash recovery in direct and journal
 modes. Journal tests include both unmaterialized records and compacted rows.
 Three-shard tests migrate every collection kind and verify it after restart.
-The current compatibility implementation passes 140 Rust tests and 21,751 checks in
+The current compatibility implementation passes 200 Rust tests and 21,872 checks in
 RESP2 direct and RESP3 journal modes, including HyperLogLog self-tests, command
 discovery and geospatial crash recovery. The three-shard RESP3 journal suite also
 passes geospatial routing, online migration and recovery.
@@ -369,9 +379,14 @@ logical deletion, and persistence snapshots or copied keys may keep values alive
 longer. The worker falls back to ordinary destruction if its channel has failed.
 
 RANDOMKEY returns a uniformly selected live key on the addressed shard, or null
-when none exists. It filters expired keys and handles binary names. Reservoir
-sampling uses constant auxiliary storage but scans the local key table; Redis
-complexity parity requires a random-access key index.
+when none exists. It samples a dense resident-key index and removes expired
+samples without persistence admission. Deletion swaps the last indexed key into
+the vacated slot. Persistent vector/map snapshots restore the index on transaction
+rollback without copying the entire database at transaction setup. Ordinary draws
+no longer scan the key table; all-expired databases may still require removing all
+resident keys. Tree operations and reclamation costs remain, so Redis performance
+parity still requires measurement. Memory accounting includes index storage and
+uses the same per-key calculation for ordinary and optimized collection writes.
 
 
 ## Redis DUMP export

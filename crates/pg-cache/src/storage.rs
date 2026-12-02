@@ -4,6 +4,26 @@ use pg_cache_core::{engine::Bytes, metrics::PersistenceMetrics, server::PendingW
 use pgrx::{bgworkers::BackgroundWorker, prelude::*};
 use std::collections::HashMap;
 
+/// Catalog changes share the data transaction, including journal capacity retries.
+#[derive(Clone, Copy, Default)]
+pub(crate) struct CatalogUpdates<'a> {
+    pub functions: Option<&'a [u8]>,
+    pub acl: Option<&'a [u8]>,
+}
+impl CatalogUpdates<'_> {
+    pub fn is_empty(self) -> bool {
+        self.functions.is_none() && self.acl.is_none()
+    }
+    pub fn save_in_transaction(self) {
+        if let Some(payload) = self.functions {
+            super::function_store::save_in_transaction(payload);
+        }
+        if let Some(payload) = self.acl {
+            super::acl_store::save_in_transaction(payload);
+        }
+    }
+}
+
 /// Upgrade old string-only tables without rewriting or interpreting their bytes.
 /// Called once by the main worker before restore/listen; compaction waits for it.
 pub(crate) fn ensure_value_types() {
@@ -53,12 +73,25 @@ impl Store {
         }
     }
     pub fn persist(&mut self, writes: &PendingWrites, metrics: &PersistenceMetrics) {
-        #[cfg(feature = "journal-prototype")]
-        if super::JOURNAL.get() {
-            super::journal_worker::persist(writes, metrics);
+        self.persist_with_catalog(writes, metrics, CatalogUpdates::default());
+    }
+    /// Commit an ordered data batch and optional Function and ACL catalogs together.
+    /// The caller must establish the queue barrier before using this for EXEC.
+    pub fn persist_with_catalog(
+        &mut self,
+        writes: &PendingWrites,
+        metrics: &PersistenceMetrics,
+        catalog: CatalogUpdates<'_>,
+    ) {
+        if writes.is_empty() {
+            if !catalog.is_empty() {
+                BackgroundWorker::transaction(|| catalog.save_in_transaction());
+            }
             return;
         }
-        if writes.is_empty() {
+        #[cfg(feature = "journal-prototype")]
+        if super::JOURNAL.get() {
+            super::journal_worker::persist_with_catalog(writes, metrics, catalog);
             return;
         }
         let started = std::time::Instant::now();
@@ -146,6 +179,7 @@ impl Store {
                 &[sequence.into()],
             )
             .expect("persist checkpoint");
+            catalog.save_in_transaction();
             (
                 sql_started.elapsed().as_micros() as u64,
                 learned,

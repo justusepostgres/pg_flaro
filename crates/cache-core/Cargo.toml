@@ -17,6 +17,11 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 libc = "=0.2.191"
 im = "=15.1.0"
+mlua = { version = "=0.12.2", features = ["lua51", "vendored"] }
+sha1 = "=0.10.7"
+sha2 = "=0.10.9"
+ctutils = "=0.4.7"
+getrandom = "=0.4.3"
 
 [build-dependencies]
 cc = "=1.10.0"

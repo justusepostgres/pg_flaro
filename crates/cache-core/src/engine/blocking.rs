@@ -117,16 +117,46 @@ pub(super) fn execute(
     if let Err(error) = deadline(a, now) {
         return error;
     }
-    if is_move(a[0]) || is_mpop(a[0]) {
+    if is_move(a[0]) {
+        let before = engine.access_checkpoint(a[1]);
+        let Some(source) = engine.lookup_key(a[1], now) else {
+            return Reply::Bulk(None);
+        };
+        if source.value.kind() != 2 {
+            return WRONGTYPE;
+        }
+        let reply = crate::collections::execute(engine, &immediate(a), now, submit)
+            .expect("known blocking move");
+        if reply != WRONGTYPE && matches!(reply, Reply::Error(_) | Reply::OwnedError(_)) {
+            engine.restore_access(a[1], before);
+        }
+        return reply;
+    }
+    if is_mpop(a[0]) && kind(a[0]) == 2 {
         return crate::collections::execute(engine, &immediate(a), now, submit)
             .expect("known blocking counterpart");
     }
-    for key in &a[1..a.len() - 1] {
+    for key in waiting_keys(a) {
         let Some(entry) = engine.get(key, now) else {
             continue;
         };
         if entry.value.kind() != kind(a[0]) {
+            engine.lookup_key(key, now);
             return WRONGTYPE;
+        }
+        let access_before = engine.access_checkpoint(key);
+        // Native sorted-set blocking pops look up the selected key again in
+        // genericZpopCommand. Lists pop directly after their first lookup.
+        if kind(a[0]) == 4 {
+            engine.lookup_key(key, now);
+        }
+        if is_mpop(a[0]) {
+            let reply = crate::collections::execute(engine, &immediate(a), now, submit)
+                .expect("known blocking counterpart");
+            if matches!(reply, Reply::Error(_) | Reply::OwnedError(_)) {
+                engine.restore_access(key, access_before);
+            }
+            return reply;
         }
         let command: &[u8] = if a[0].eq_ignore_ascii_case(b"BLPOP") {
             b"LPOP"
@@ -139,6 +169,9 @@ pub(super) fn execute(
         };
         let reply = crate::collections::execute(engine, &[command, key], now, submit)
             .expect("known list pop");
+        if matches!(reply, Reply::Error(_) | Reply::OwnedError(_)) {
+            engine.restore_access(key, access_before);
+        }
         return match reply {
             Reply::Bulk(Some(value)) => Reply::Array(vec![
                 Reply::Bulk(Some(key.to_vec())),

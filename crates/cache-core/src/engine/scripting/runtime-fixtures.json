@@ -1,0 +1,515 @@
+{
+  "redis_version": "8.2.11",
+  "cases": [
+    {
+      "script": "return redis.pcall('definitely_unknown')",
+      "client_resp": 2,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a"
+    },
+    {
+      "script": "local function pack(...) return {select('#',...),...} end;return pack(pcall(function() return 1,nil,3,nil end))",
+      "client_resp": 2,
+      "wire": "2a330d0a3a350d0a3a310d0a3a310d0a"
+    },
+    {
+      "script": "local function pack(...) return {select('#',...),...} end;return pack(pcall(function() error({}) end))",
+      "client_resp": 2,
+      "wire": "2a330d0a3a330d0a242d310d0a2a300d0a"
+    },
+    {
+      "script": "local function pack(...) return {select('#',...),...} end;return pack(pcall(function() error({err=false}) end))",
+      "client_resp": 2,
+      "wire": "2a340d0a3a330d0a242d310d0a2a300d0a242d310d0a"
+    },
+    {
+      "script": "return {pcall(function() error({err=42}) end)}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a3a34320d0a"
+    },
+    {
+      "script": "return {pcall(function() error({err='test'}) end)}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a24340d0a746573740d0a"
+    },
+    {
+      "script": "local ok,e=xpcall(function() redis.call('GET') end,function(e) return type(e) end);return {ok,e}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a24350d0a7461626c650d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.call,'GET');return type(e)",
+      "client_resp": 2,
+      "wire": "24360d0a737472696e670d0a"
+    },
+    {
+      "script": "return redis.pcall()",
+      "client_resp": 2,
+      "wire": "2d45525220506c656173652073706563696679206174206c65617374206f6e6520617267756d656e7420666f722074686973207265646973206c69622063616c6c0d0a"
+    },
+    {
+      "script": "return redis.pcall('SET','key',{})",
+      "client_resp": 2,
+      "wire": "2d455252204c7561207265646973206c696220636f6d6d616e6420617267756d656e7473206d75737420626520737472696e6773206f7220696e7465676572730d0a"
+    },
+    {
+      "script": "return redis.pcall('SET','key',true)",
+      "client_resp": 2,
+      "wire": "2d455252204c7561207265646973206c696220636f6d6d616e6420617267756d656e7473206d75737420626520737472696e6773206f7220696e7465676572730d0a"
+    },
+    {
+      "script": "return redis.pcall('SET','key',nil)",
+      "client_resp": 2,
+      "wire": "2d455252204c7561207265646973206c696220636f6d6d616e6420617267756d656e7473206d75737420626520737472696e6773206f7220696e7465676572730d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.call,'GET');return {ok,e.err}",
+      "client_resp": 2,
+      "wire": "2a310d0a242d310d0a"
+    },
+    {
+      "script": "return redis.pcall('SET','key')",
+      "client_resp": 2,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d207363726970740d0a"
+    },
+    {
+      "script": "return redis.call('ECHO','a\\000b\\255')",
+      "client_resp": 2,
+      "wire": "24340d0a610062ff0d0a"
+    },
+    {
+      "script": "redis.call('SET','key','value');return redis.call('GET','key')",
+      "client_resp": 2,
+      "wire": "24350d0a76616c75650d0a"
+    },
+    {
+      "script": "redis.call('SET','key','value');return redis.pcall('LPUSH','key','x')",
+      "client_resp": 2,
+      "wire": "2d57524f4e4754595045204f7065726174696f6e20616761696e73742061206b657920686f6c64696e67207468652077726f6e67206b696e64206f662076616c75650d0a"
+    },
+    {
+      "script": "redis.setresp(3);return redis.call('GET','missing')==nil",
+      "client_resp": 2,
+      "wire": "3a310d0a"
+    },
+    {
+      "script": "return redis.call('GET','missing')==false",
+      "client_resp": 2,
+      "wire": "3a310d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',0)",
+      "client_resp": 2,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',-0)",
+      "client_resp": 2,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1)",
+      "client_resp": 2,
+      "wire": "24310d0a310d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',-1)",
+      "client_resp": 2,
+      "wire": "24320d0a2d310d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1.25)",
+      "client_resp": 2,
+      "wire": "24340d0a312e32350d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1e9)",
+      "client_resp": 2,
+      "wire": "2431300d0a313030303030303030300d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1e20)",
+      "client_resp": 2,
+      "wire": "24350d0a31652b32300d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1e-10)",
+      "client_resp": 2,
+      "wire": "24350d0a31652d31300d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',math.huge)",
+      "client_resp": 2,
+      "wire": "24330d0a696e660d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',-math.huge)",
+      "client_resp": 2,
+      "wire": "24340d0a2d696e660d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',0/0)",
+      "client_resp": 2,
+      "wire": "24330d0a6e616e0d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',4503599627370495)",
+      "client_resp": 2,
+      "wire": "2431360d0a343530333539393632373337303439350d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',4503599627370496)",
+      "client_resp": 2,
+      "wire": "2431360d0a343530333539393632373337303439360d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',4611686018427387904)",
+      "client_resp": 2,
+      "wire": "2431390d0a343631313638363031383432373338373930340d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',-4611686018427387904)",
+      "client_resp": 2,
+      "wire": "2432300d0a2d343631313638363031383432373338373930340d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',9223372036854775808)",
+      "client_resp": 2,
+      "wire": "2431390d0a393232333337323033363835343737363030300d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1e-6)",
+      "client_resp": 2,
+      "wire": "24380d0a302e3030303030310d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1e-7)",
+      "client_resp": 2,
+      "wire": "24340d0a31652d370d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1e15)",
+      "client_resp": 2,
+      "wire": "2431360d0a313030303030303030303030303030300d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1e16)",
+      "client_resp": 2,
+      "wire": "2431370d0a31303030303030303030303030303030300d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1e17)",
+      "client_resp": 2,
+      "wire": "2431380d0a3130303030303030303030303030303030300d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',5e-324)",
+      "client_resp": 2,
+      "wire": "24360d0a35652d3332340d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1.7976931348623157e308)",
+      "client_resp": 2,
+      "wire": "2432330d0a312e37393736393331333438363233313537652b3330380d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.setresp);if ok then return 'ok' else return e.err end",
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.setresp,1);if ok then return 'ok' else return e.err end",
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.setresp,4);if ok then return 'ok' else return e.err end",
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.setresp,nil);if ok then return 'ok' else return e.err end",
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.setresp,true);if ok then return 'ok' else return e.err end",
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.setresp,2,3);if ok then return 'ok' else return e.err end",
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.setresp,'3');if ok then return 'ok' else return e.err end",
+      "client_resp": 2,
+      "wire": "24320d0a6f6b0d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.setresp,2.9);if ok then return 'ok' else return e.err end",
+      "client_resp": 2,
+      "wire": "24320d0a6f6b0d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.setresp,3.1);if ok then return 'ok' else return e.err end",
+      "client_resp": 2,
+      "wire": "24320d0a6f6b0d0a"
+    },
+    {
+      "script": "return redis.pcall('definitely_unknown')",
+      "client_resp": 3,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a"
+    },
+    {
+      "script": "local function pack(...) return {select('#',...),...} end;return pack(pcall(function() return 1,nil,3,nil end))",
+      "client_resp": 3,
+      "wire": "2a330d0a3a350d0a3a310d0a3a310d0a"
+    },
+    {
+      "script": "local function pack(...) return {select('#',...),...} end;return pack(pcall(function() error({}) end))",
+      "client_resp": 3,
+      "wire": "2a330d0a3a330d0a5f0d0a2a300d0a"
+    },
+    {
+      "script": "local function pack(...) return {select('#',...),...} end;return pack(pcall(function() error({err=false}) end))",
+      "client_resp": 3,
+      "wire": "2a340d0a3a330d0a5f0d0a2a300d0a5f0d0a"
+    },
+    {
+      "script": "return {pcall(function() error({err=42}) end)}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a3a34320d0a"
+    },
+    {
+      "script": "return {pcall(function() error({err='test'}) end)}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a24340d0a746573740d0a"
+    },
+    {
+      "script": "local ok,e=xpcall(function() redis.call('GET') end,function(e) return type(e) end);return {ok,e}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a24350d0a7461626c650d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.call,'GET');return type(e)",
+      "client_resp": 3,
+      "wire": "24360d0a737472696e670d0a"
+    },
+    {
+      "script": "return redis.pcall()",
+      "client_resp": 3,
+      "wire": "2d45525220506c656173652073706563696679206174206c65617374206f6e6520617267756d656e7420666f722074686973207265646973206c69622063616c6c0d0a"
+    },
+    {
+      "script": "return redis.pcall('SET','key',{})",
+      "client_resp": 3,
+      "wire": "2d455252204c7561207265646973206c696220636f6d6d616e6420617267756d656e7473206d75737420626520737472696e6773206f7220696e7465676572730d0a"
+    },
+    {
+      "script": "return redis.pcall('SET','key',true)",
+      "client_resp": 3,
+      "wire": "2d455252204c7561207265646973206c696220636f6d6d616e6420617267756d656e7473206d75737420626520737472696e6773206f7220696e7465676572730d0a"
+    },
+    {
+      "script": "return redis.pcall('SET','key',nil)",
+      "client_resp": 3,
+      "wire": "2d455252204c7561207265646973206c696220636f6d6d616e6420617267756d656e7473206d75737420626520737472696e6773206f7220696e7465676572730d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.call,'GET');return {ok,e.err}",
+      "client_resp": 3,
+      "wire": "2a310d0a5f0d0a"
+    },
+    {
+      "script": "return redis.pcall('SET','key')",
+      "client_resp": 3,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d207363726970740d0a"
+    },
+    {
+      "script": "return redis.call('ECHO','a\\000b\\255')",
+      "client_resp": 3,
+      "wire": "24340d0a610062ff0d0a"
+    },
+    {
+      "script": "redis.call('SET','key','value');return redis.call('GET','key')",
+      "client_resp": 3,
+      "wire": "24350d0a76616c75650d0a"
+    },
+    {
+      "script": "redis.call('SET','key','value');return redis.pcall('LPUSH','key','x')",
+      "client_resp": 3,
+      "wire": "2d57524f4e4754595045204f7065726174696f6e20616761696e73742061206b657920686f6c64696e67207468652077726f6e67206b696e64206f662076616c75650d0a"
+    },
+    {
+      "script": "redis.setresp(3);return redis.call('GET','missing')==nil",
+      "client_resp": 3,
+      "wire": "23740d0a"
+    },
+    {
+      "script": "return redis.call('GET','missing')==false",
+      "client_resp": 3,
+      "wire": "3a310d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',0)",
+      "client_resp": 3,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',-0)",
+      "client_resp": 3,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1)",
+      "client_resp": 3,
+      "wire": "24310d0a310d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',-1)",
+      "client_resp": 3,
+      "wire": "24320d0a2d310d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1.25)",
+      "client_resp": 3,
+      "wire": "24340d0a312e32350d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1e9)",
+      "client_resp": 3,
+      "wire": "2431300d0a313030303030303030300d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1e20)",
+      "client_resp": 3,
+      "wire": "24350d0a31652b32300d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1e-10)",
+      "client_resp": 3,
+      "wire": "24350d0a31652d31300d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',math.huge)",
+      "client_resp": 3,
+      "wire": "24330d0a696e660d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',-math.huge)",
+      "client_resp": 3,
+      "wire": "24340d0a2d696e660d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',0/0)",
+      "client_resp": 3,
+      "wire": "24330d0a6e616e0d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',4503599627370495)",
+      "client_resp": 3,
+      "wire": "2431360d0a343530333539393632373337303439350d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',4503599627370496)",
+      "client_resp": 3,
+      "wire": "2431360d0a343530333539393632373337303439360d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',4611686018427387904)",
+      "client_resp": 3,
+      "wire": "2431390d0a343631313638363031383432373338373930340d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',-4611686018427387904)",
+      "client_resp": 3,
+      "wire": "2432300d0a2d343631313638363031383432373338373930340d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',9223372036854775808)",
+      "client_resp": 3,
+      "wire": "2431390d0a393232333337323033363835343737363030300d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1e-6)",
+      "client_resp": 3,
+      "wire": "24380d0a302e3030303030310d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1e-7)",
+      "client_resp": 3,
+      "wire": "24340d0a31652d370d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1e15)",
+      "client_resp": 3,
+      "wire": "2431360d0a313030303030303030303030303030300d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1e16)",
+      "client_resp": 3,
+      "wire": "2431370d0a31303030303030303030303030303030300d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1e17)",
+      "client_resp": 3,
+      "wire": "2431380d0a3130303030303030303030303030303030300d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',5e-324)",
+      "client_resp": 3,
+      "wire": "24360d0a35652d3332340d0a"
+    },
+    {
+      "script": "return redis.call('ECHO',1.7976931348623157e308)",
+      "client_resp": 3,
+      "wire": "2432330d0a312e37393736393331333438363233313537652b3330380d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.setresp);if ok then return 'ok' else return e.err end",
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.setresp,1);if ok then return 'ok' else return e.err end",
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.setresp,4);if ok then return 'ok' else return e.err end",
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.setresp,nil);if ok then return 'ok' else return e.err end",
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.setresp,true);if ok then return 'ok' else return e.err end",
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.setresp,2,3);if ok then return 'ok' else return e.err end",
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.setresp,'3');if ok then return 'ok' else return e.err end",
+      "client_resp": 3,
+      "wire": "24320d0a6f6b0d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.setresp,2.9);if ok then return 'ok' else return e.err end",
+      "client_resp": 3,
+      "wire": "24320d0a6f6b0d0a"
+    },
+    {
+      "script": "local ok,e=pcall(redis.setresp,3.1);if ok then return 'ok' else return e.err end",
+      "client_resp": 3,
+      "wire": "24320d0a6f6b0d0a"
+    }
+  ]
+}

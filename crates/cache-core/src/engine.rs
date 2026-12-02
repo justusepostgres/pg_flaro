@@ -1,18 +1,25 @@
+mod access;
 mod bitfield;
 mod bitmap;
 mod bitop;
 pub(crate) mod blocking;
 mod collection_write;
+mod expiration_pause;
 mod expiry;
 mod float;
+mod flush;
 mod geo;
 mod hash_expiry;
 mod hyperloglog;
+mod key_index;
 mod keys;
+mod keyspace_info;
 mod lazyfree;
 mod lcs;
+mod object;
 mod rdb;
 pub(crate) mod scan;
+pub(crate) mod scripting;
 pub(crate) mod sort;
 mod string_options;
 mod strings;
@@ -45,7 +52,7 @@ impl Mutation {
                 if e.value.kind() == 0 {
                     0
                 } else {
-                    crate::value::COLLECTION_BASE_MEMORY
+                    crate::value::COLLECTION_BASE_MEMORY + e.value.scan_index_bytes()
                 }
             })
     }
@@ -55,9 +62,17 @@ impl Mutation {
     }
 }
 pub struct Engine {
+    pub(crate) info: crate::server_info::Context,
+    pub(crate) expiration_paused: bool,
     undo: Option<transaction::Undo>,
+    scripts: scripting::Cache,
     watches: HashMap<Bytes, watch::Version>,
-    entries: HashMap<Bytes, Entry>,
+    expired_watch_keys: HashSet<Bytes>,
+    entries: HashMap<Bytes, access::Resident>,
+    access_policy: access::Policy,
+    access_time: i64,
+    pub(crate) access_no_touch: bool,
+    key_index: key_index::KeyIndex,
     used: usize,
     limit: usize,
     // Conservative earliest deadline: deletes/overwrites may leave an earlier
@@ -65,8 +80,12 @@ pub struct Engine {
     next_expiry: Option<i64>,
     hash_expirations: im::OrdSet<(i64, Bytes)>,
 }
+fn resident_cost(key: &[u8], value_bytes: usize) -> usize {
+    // Index keys have shared storage within the index, separate from the table.
+    2 * key.len() + value_bytes + 288
+}
 fn cost(k: &[u8], e: &Entry) -> usize {
-    k.len() + e.value.memory_bytes() + 128
+    resident_cost(k, e.value.memory_bytes())
 }
 fn integer(b: &[u8]) -> Option<i64> {
     let s = std::str::from_utf8(b).ok()?;
@@ -81,14 +100,25 @@ const ARITY: Reply = Reply::Error("ERR wrong number of arguments");
 
 impl Engine {
     pub(crate) fn snapshot(&self, key: &[u8]) -> Option<Entry> {
-        self.entries.get(key).cloned()
+        self.entries.get(key).map(|resident| resident.entry.clone())
     }
 
+    pub(crate) fn memory_limit(&self) -> usize {
+        self.limit
+    }
     pub fn new(limit: usize) -> Self {
         Self {
+            info: crate::server_info::Context::default(),
+            expiration_paused: false,
             undo: None,
+            scripts: scripting::Cache::default(),
             watches: HashMap::new(),
+            expired_watch_keys: HashSet::new(),
             entries: HashMap::new(),
+            access_policy: access::Policy::Lru,
+            access_time: 0,
+            access_no_touch: false,
+            key_index: key_index::KeyIndex::default(),
             used: 0,
             limit,
             next_expiry: None,
@@ -101,6 +131,8 @@ impl Engine {
         mut entry: Entry,
         now: i64,
     ) -> Result<(), &'static str> {
+        self.access_time = now;
+        self.refresh_expired_watches(now);
         if entry.expires_at_ms.is_some_and(|t| t <= now) {
             return Ok(());
         }
@@ -120,15 +152,20 @@ impl Engine {
         }
         self.used = used;
         self.track_expiry(entry.expires_at_ms);
-        self.sync_hash_expiry(&key, Some(&entry));
+        self.sync_indices(&key, Some(&entry));
         self.touch_watch(&key);
-        self.entries.insert(key.into(), entry);
+        self.store_entry(key.into(), entry);
         Ok(())
     }
     pub(crate) fn get(&self, key: &[u8], now: i64) -> Option<&Entry> {
         self.entries
             .get(key)
-            .filter(|e| e.expires_at_ms.is_none_or(|t| t > now) && e.value.has_live_fields(now))
+            .map(|resident| &resident.entry)
+            .filter(|e| self.entry_visible(e, now))
+    }
+    fn entry_visible(&self, e: &Entry, now: i64) -> bool {
+        e.expires_at_ms.is_none_or(|t| t > now)
+            && (self.expiration_paused || e.value.has_live_fields(now))
     }
     pub fn validate_cluster_ownership(
         &self,
@@ -171,9 +208,14 @@ impl Engine {
             })
             .count()
     }
-    /// Exactly one deadline per expiring hash. Persistent tree snapshots keep
-    /// transaction setup constant-time and rollback restores the full schedule.
-    fn sync_hash_expiry(&mut self, key: &[u8], entry: Option<&Entry>) {
+    /// Synchronize the resident-key and hash-deadline indexes before mutation.
+    /// Persistent snapshots preserve constant-time transaction setup.
+    fn sync_indices(&mut self, key: &[u8], entry: Option<&Entry>) {
+        match (self.entries.contains_key(key), entry.is_some()) {
+            (false, true) => self.key_index.insert(key),
+            (true, false) => self.key_index.remove(key),
+            _ => {}
+        }
         let old = self
             .entries
             .get(key)
@@ -196,6 +238,9 @@ impl Engine {
     /// Deadlines are durable already; removing expired fields, like whole-key
     /// reaping, requires no new persistence admission. Recovery repeats cleanup.
     pub(crate) fn expire_hash_fields(&mut self, now: i64) {
+        if self.expiration_paused {
+            return;
+        }
         while let Some((deadline, key)) = self.hash_expirations.iter().next().cloned() {
             if deadline > now {
                 break;
@@ -214,11 +259,11 @@ impl Engine {
             } else {
                 self.touch_watch(&key);
             }
-            self.sync_hash_expiry(&key, entry.as_ref());
+            self.sync_indices(&key, entry.as_ref());
             self.used -= self.entries.get(&key).map_or(0, |old| cost(&key, old));
             if let Some(entry) = entry {
                 self.used += cost(&key, &entry);
-                self.entries.insert(key, entry);
+                self.store_entry(key, entry);
             } else {
                 self.entries.remove(&key);
             }
@@ -230,10 +275,11 @@ impl Engine {
         }
     }
     pub fn get_into(&self, key: &[u8], now: i64, output: &mut Vec<u8>) {
-        if self.get(key, now).is_some_and(|e| e.value.kind() != 0) {
+        let entry = self.lookup_key(key, now);
+        if entry.is_some_and(|e| e.value.kind() != 0) {
             crate::collections::WRONGTYPE.encode(output);
         } else {
-            crate::protocol::bulk(self.get(key, now).map(|e| e.value.as_ref()), output);
+            crate::protocol::bulk(entry.map(|e| e.value.as_ref()), output);
         }
     }
     pub(crate) fn put(
@@ -256,7 +302,7 @@ impl Engine {
     ) -> Reply {
         let existing = self.entries.get_key_value(key);
         let used =
-            self.used - existing.map_or(0, |(_, e)| cost(key, e)) + key.len() + value.len() + 128;
+            self.used - existing.map_or(0, |(_, e)| cost(key, e)) + resident_cost(key, value.len());
         if used > self.limit {
             return Reply::Error("OOM command not allowed when used memory > 'maxmemory'");
         }
@@ -272,13 +318,13 @@ impl Engine {
             return Reply::Error("MISCONF persistence backlog full or unavailable");
         }
         self.track_expiry(entry.expires_at_ms);
-        self.sync_hash_expiry(&key, Some(&entry));
+        self.sync_indices(&key, Some(&entry));
         if logical_change {
             self.touch_watch(&key);
         } else {
             self.record_change(&key);
         }
-        self.entries.insert(key, entry);
+        self.store_entry(key, entry);
         self.used = used;
         Reply::Simple("OK")
     }
@@ -314,7 +360,7 @@ impl Engine {
             return Reply::Error("MISCONF persistence backlog full or unavailable");
         }
         for (key, entry) in changes {
-            self.sync_hash_expiry(&key, entry.as_ref());
+            self.sync_indices(&key, entry.as_ref());
             if entry.is_some() {
                 self.touch_watch(&key);
             } else {
@@ -322,7 +368,7 @@ impl Engine {
             }
             if let Some(entry) = entry {
                 self.track_expiry(entry.expires_at_ms);
-                self.entries.insert(key.into(), entry);
+                self.store_entry(key.into(), entry);
             } else {
                 self.entries.remove(key.as_slice());
             }
@@ -331,7 +377,7 @@ impl Engine {
         reply
     }
     pub fn reap(&mut self, now: i64) {
-        if self.undo.is_some() {
+        if self.undo.is_some() || self.expiration_paused {
             return;
         }
         self.expire_hash_fields(now);
@@ -345,6 +391,7 @@ impl Engine {
                 if let Some(deadline) = e.value.hash_expiration() {
                     self.hash_expirations.remove(&(deadline, k.clone()));
                 }
+                self.key_index.remove(k);
                 self.used -= cost(k, e);
                 false
             } else {
@@ -362,9 +409,26 @@ impl Engine {
         now: i64,
         mut submit: impl FnMut(Mutations) -> bool,
     ) -> Reply {
+        self.access_time = now;
+        self.refresh_expired_watches(now);
         self.expire_hash_fields(now);
         if a.is_empty() {
             return ARITY;
+        }
+        if eq(a[0], b"INFO") {
+            return self
+                .info
+                .reply(a, self.used, self.limit, || self.keyspace_info(now));
+        }
+        if eq(a[0], b"OBJECT") {
+            return object::execute(self, a, now);
+        }
+        if eq(a[0], b"CONFIG") && a.get(1).is_some_and(|sub| eq(sub, b"HELP")) {
+            return crate::cluster::validate_command(a)
+                .map_or_else(|error| error, |_| crate::cluster::config_help_reply());
+        }
+        if let Some(reply) = scripting::execute(self, a) {
+            return reply;
         }
         if let Some(reply) = rdb::execute(self, a, now, &mut submit) {
             return reply;
@@ -411,30 +475,28 @@ impl Engine {
         if let Some(reply) = strings::execute(self, a, now, &mut submit) {
             return reply;
         }
+        if eq(a[0], b"GET") || eq(a[0], b"STRLEN") {
+            if a.len() != 2 {
+                return ARITY;
+            }
+            let entry = self.lookup_key(a[1], now);
+            if entry.is_some_and(|entry| entry.value.kind() != 0) {
+                return crate::collections::WRONGTYPE;
+            }
+            return if eq(a[0], b"GET") {
+                Reply::Bulk(entry.map(|entry| entry.value.to_vec()))
+            } else {
+                Reply::Integer(entry.map_or(0, |entry| entry.value.len()) as i64)
+            };
+        }
         if a.len() == 3 && eq(a[0], b"SET") {
-            return self.put(a[1], a[2], None, &mut submit);
+            return string_options::set_value(self, a[1], a[2], None, now, &mut submit);
         }
         if let Some(reply) = string_options::execute(self, a, now, &mut submit) {
             return reply;
         }
         if let Some(reply) = crate::collections::execute(self, a, now, &mut submit) {
             return reply;
-        }
-        if a.len() >= 2
-            && [
-                b"GET".as_slice(),
-                b"INCR",
-                b"INCRBY",
-                b"DECR",
-                b"DECRBY",
-                b"APPEND",
-                b"STRLEN",
-            ]
-            .iter()
-            .any(|cmd| eq(a[0], cmd))
-            && self.get(a[1], now).is_some_and(|e| e.value.kind() != 0)
-        {
-            return crate::collections::WRONGTYPE;
         }
         if eq(a[0], b"TYPE") {
             return if a.len() == 2 {
@@ -448,12 +510,12 @@ impl Engine {
         let reply = match cmd.as_slice() {
             b"PING" if a.len() == 1 => Reply::Simple("PONG"),
             b"PING" | b"ECHO" if a.len() == 2 => Reply::Bulk(Some(a[1].to_vec())),
-            b"GET" if a.len() == 2 => Reply::Bulk(self.get(a[1], now).map(|e| e.value.to_vec())),
-            b"STRLEN" if a.len() == 2 => {
-                Reply::Integer(self.get(a[1], now).map_or(0, |e| e.value.len()) as i64)
-            }
             b"APPEND" if a.len() == 3 => {
-                let old = self.get(a[1], now);
+                let access_before = self.access_checkpoint(a[1]);
+                let old = self.lookup_key(a[1], now);
+                if old.is_some_and(|e| e.value.kind() != 0) {
+                    return crate::collections::WRONGTYPE;
+                }
                 let len = old.map_or(0, |e| e.value.len()).saturating_add(a[2].len());
                 if len > crate::protocol::MAX_FRAME - a[1].len().min(crate::protocol::MAX_FRAME) {
                     return Reply::Error("ERR string exceeds maximum size");
@@ -464,10 +526,11 @@ impl Engine {
                     value.extend_from_slice(&old.value);
                 }
                 value.extend_from_slice(a[2]);
-                return match self.put(a[1], &value, expiry, &mut submit) {
+                let reply = match self.put(a[1], &value, expiry, &mut submit) {
                     Reply::Simple("OK") => Reply::Integer(len as i64),
                     error => error,
                 };
+                return strings::restore_on_error(self, a[1], access_before, reply);
             }
             b"MGET" if a.len() >= 2 => {
                 // Bound before cloning values: repeated keys can amplify a tiny
@@ -488,7 +551,7 @@ impl Engine {
                         .iter()
                         .map(|k| {
                             Reply::Bulk(
-                                self.get(k, now)
+                                self.lookup_key(k, now)
                                     .filter(|e| e.value.kind() == 0)
                                     .map(|e| e.value.to_vec()),
                             )
@@ -515,19 +578,7 @@ impl Engine {
                         "ERR invalid expire time in 'psetex' command"
                     });
                 };
-                return self.put(a[1], a[3], Some(expiry), &mut submit);
-            }
-            b"MSET" if a.len() >= 3 && a.len() % 2 == 1 => {
-                for pair in a[1..].chunks_exact(2) {
-                    changes.insert(
-                        pair[0].to_vec(),
-                        Some(Entry {
-                            value: pair[1].into(),
-                            expires_at_ms: None,
-                        }),
-                    );
-                }
-                Reply::Simple("OK")
+                return string_options::set_value(self, a[1], a[3], Some(expiry), now, &mut submit);
             }
             b"DEL" if a.len() >= 2 => {
                 let mut count = 0;
@@ -558,7 +609,11 @@ impl Engine {
                 if cmd == b"DECRBY" && increment == i64::MIN {
                     return Reply::Error("ERR decrement would overflow");
                 }
-                let old = self.get(a[1], now);
+                let access_before = self.access_checkpoint(a[1]);
+                let old = self.lookup_key(a[1], now);
+                if old.is_some_and(|e| e.value.kind() != 0) {
+                    return crate::collections::WRONGTYPE;
+                }
                 let Some(n) = old.map_or(Some(0), |e| integer(&e.value)) else {
                     return Reply::Error("ERR value is not an integer or out of range");
                 };
@@ -570,27 +625,31 @@ impl Engine {
                 let Some(n) = result else {
                     return Reply::Error("ERR increment or decrement would overflow");
                 };
-                changes.insert(
-                    a[1].to_vec(),
-                    Some(Entry {
-                        value: n.to_string().into_bytes().into(),
-                        expires_at_ms: old.and_then(|e| e.expires_at_ms),
-                    }),
-                );
-                Reply::Integer(n)
+                let expiry = old.and_then(|e| e.expires_at_ms);
+                let reply = match self.put(a[1], n.to_string().as_bytes(), expiry, &mut submit) {
+                    Reply::Simple("OK") => Reply::Integer(n),
+                    error => error,
+                };
+                return strings::restore_on_error(self, a[1], access_before, reply);
             }
             b"PERSIST" if a.len() == 2 => {
-                let Some(old) = self.get(a[1], now).filter(|e| e.expires_at_ms.is_some()) else {
+                let access_before = self.access_checkpoint(a[1]);
+                let Some(old) = self
+                    .lookup_key(a[1], now)
+                    .filter(|e| e.expires_at_ms.is_some())
+                else {
                     return Reply::Integer(0);
                 };
-                changes.insert(
-                    a[1].to_vec(),
-                    Some(Entry {
-                        value: old.value.clone(),
-                        expires_at_ms: None,
-                    }),
+                let entry = Entry {
+                    value: old.value.clone(),
+                    expires_at_ms: None,
+                };
+                let reply = self.apply_typed(
+                    vec![(a[1].to_vec(), Some(entry))],
+                    Reply::Integer(1),
+                    &mut submit,
                 );
-                Reply::Integer(1)
+                return strings::restore_on_error(self, a[1], access_before, reply);
             }
             b"SELECT" if a.len() == 2 => {
                 if a[1] == b"0" {
@@ -629,7 +688,7 @@ impl Engine {
             return Reply::Error("MISCONF persistence backlog full or unavailable");
         }
         for (k, v) in changes {
-            self.sync_hash_expiry(&k, v.as_ref());
+            self.sync_indices(&k, v.as_ref());
             if v.is_some() {
                 self.touch_watch(&k);
             } else {
@@ -637,7 +696,7 @@ impl Engine {
             }
             if let Some(e) = v {
                 self.track_expiry(e.expires_at_ms);
-                self.entries.insert(k.into(), e);
+                self.store_entry(k.into(), e);
             } else {
                 self.entries.remove(k.as_slice());
             }
@@ -904,7 +963,7 @@ mod tests {
     }
     #[test]
     fn memory_rejection_and_duplicates() {
-        let mut e = Engine::new(260);
+        let mut e = Engine::new(340);
         assert!(matches!(
             run(&mut e, &["MSET", "a", "1", "b", "22"], 0),
             Reply::Error(_)

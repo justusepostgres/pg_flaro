@@ -6,8 +6,8 @@ pub(super) fn execute(engine: &Engine, args: &[&[u8]], now: i64) -> Reply {
     if args.len() < 3 {
         return ARITY;
     }
-    let left = engine.get(args[1], now);
-    let right = engine.get(args[2], now);
+    let left = engine.lookup_key(args[1], now);
+    let right = engine.lookup_key(args[2], now);
     // Unlike most string commands, Redis returns ERR rather than WRONGTYPE.
     if [left, right].iter().flatten().any(|e| e.value.kind() != 0) {
         return Reply::Error("ERR The specified keys must contain string values");

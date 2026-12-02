@@ -61,6 +61,9 @@ pub(super) fn run(cmd: &str, a: &[&[u8]], data: &mut Cow<'_, Collection>) -> Res
         }
         "llen" => return Ok((Reply::Integer(list.len() as i64), false)),
         "lindex" => {
+            if list.is_empty() {
+                return Ok((Reply::Bulk(None), false));
+            }
             let n = integer(a[2])?;
             let i = if n < 0 {
                 (list.len() as i64).saturating_add(n)
@@ -145,10 +148,10 @@ pub(super) fn run(cmd: &str, a: &[&[u8]], data: &mut Cow<'_, Collection>) -> Res
             Ok((reply, n > 0))
         }
         "lset" => {
-            let n = integer(a[2])?;
             if list.is_empty() {
                 return Err(Reply::Error("ERR no such key"));
             }
+            let n = integer(a[2])?;
             let n = if n < 0 {
                 (list.len() as i64).saturating_add(n)
             } else {
@@ -198,6 +201,25 @@ pub(super) fn run(cmd: &str, a: &[&[u8]], data: &mut Cow<'_, Collection>) -> Res
 
 // Validate before key lookup, matching Redis's syntax/type error precedence.
 pub(super) fn validate(cmd: &str, a: &[&[u8]]) -> Result<()> {
+    if matches!(cmd, "lrange" | "ltrim") {
+        integer(a[2])?;
+        integer(a[3])?;
+    }
+    if cmd == "lrem" {
+        integer(a[2])?;
+    }
+    if matches!(cmd, "lpop" | "rpop") {
+        if a.len() > 3 {
+            return Err(SYNTAX);
+        }
+        if a.len() == 3 {
+            let error = "ERR value is out of range, must be positive";
+            let count = integer(a[2]).map_err(|_| Reply::Error(error))?;
+            if count < 0 {
+                return Err(Reply::Error(error));
+            }
+        }
+    }
     if cmd == "lpos" {
         position_options(a)?;
     }

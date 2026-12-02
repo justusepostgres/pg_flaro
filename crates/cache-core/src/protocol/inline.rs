@@ -35,6 +35,10 @@ pub(super) fn parse(buf: &[u8]) -> Parsed {
     } else {
         end
     }];
+    Ok(Some((split_line(line)?, end + 1)))
+}
+
+pub(crate) fn split_line(line: &[u8]) -> Result<Vec<Vec<u8>>, &'static str> {
     let mut args = Vec::new();
     let mut pos = 0;
     while pos < line.len() {
@@ -54,7 +58,7 @@ pub(super) fn parse(buf: &[u8]) -> Parsed {
             match (quote, byte) {
                 (Some(_), None) => return Err(QUOTES),
                 (None, None) => break,
-                (None, Some(b' ' | b'\t' | b'\r')) => {
+                (None, Some(b' ' | b'\t' | b'\r' | b'\n')) => {
                     pos += 1;
                     break;
                 }
@@ -104,7 +108,7 @@ pub(super) fn parse(buf: &[u8]) -> Parsed {
         }
         args.push(arg);
     }
-    Ok(Some((args, end + 1)))
+    Ok(args)
 }
 
 #[cfg(test)]

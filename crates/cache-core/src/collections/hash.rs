@@ -1,5 +1,21 @@
 use super::*;
-pub(super) fn run(cmd: &str, a: &[&[u8]], data: &mut Cow<'_, Collection>) -> Result<(Reply, bool)> {
+pub(super) fn validate(cmd: &str, a: &[&[u8]]) -> Result<()> {
+    if matches!(cmd, "hset" | "hmset") && !a.len().is_multiple_of(2) {
+        return Err(Reply::OwnedError(format!(
+            "ERR wrong number of arguments for '{cmd}' command"
+        )));
+    }
+    if cmd == "hincrby" {
+        integer(a[3])?;
+    }
+    Ok(())
+}
+pub(super) fn run(
+    cmd: &str,
+    a: &[&[u8]],
+    data: &mut Cow<'_, Collection>,
+    paused_now: Option<i64>,
+) -> Result<(Reply, bool)> {
     let Collection::Hash(h) = data.as_ref() else {
         unreachable!()
     };
@@ -42,25 +58,35 @@ pub(super) fn run(cmd: &str, a: &[&[u8]], data: &mut Cow<'_, Collection>) -> Res
         }
         return Ok((reply, changed));
     }
+    // Paused expiration retains storage. Filter reads without cloning or
+    // deleting fields; HLEN intentionally reports the physical field count.
+    let live = |field: &[u8]| {
+        paused_now.is_none_or(|now| h.expiration(field).is_none_or(|deadline| deadline > now))
+    };
+    let get = |field: &[u8]| h.get(field).filter(|_| live(field));
     let read = match cmd {
-        "hget" => Some(Reply::Bulk(h.get(a[2]).map(|v| v.to_vec()))),
-        "hmget" => Some(array(a[2..].iter().map(|k| h.get(*k).map(|v| v.as_ref())))?),
-        "hexists" => Some(Reply::Integer(i64::from(h.contains_key(a[2])))),
+        "hget" => Some(Reply::Bulk(get(a[2]).map(|v| v.to_vec()))),
+        "hmget" => Some(array(a[2..].iter().map(|k| get(k).map(|v| v.as_ref())))?),
+        "hexists" => Some(Reply::Integer(i64::from(get(a[2]).is_some()))),
         "hlen" => Some(Reply::Integer(h.len() as i64)),
-        "hstrlen" => Some(Reply::Integer(h.get(a[2]).map_or(0, |v| v.len()) as i64)),
-        "hkeys" => Some(array(h.keys().map(|k| Some(k.as_ref())))?),
-        "hvals" => Some(array(h.values().map(|v| Some(v.as_ref())))?),
+        "hstrlen" => Some(Reply::Integer(get(a[2]).map_or(0, |v| v.len()) as i64)),
+        "hkeys" => Some(array(
+            h.keys().filter(|k| live(k)).map(|k| Some(k.as_ref())),
+        )?),
+        "hvals" => Some(array(
+            h.iter()
+                .filter(|(k, _)| live(k))
+                .map(|(_, v)| Some(v.as_ref())),
+        )?),
         "hgetall" => Some(array(
             h.iter()
+                .filter(|(k, _)| live(k))
                 .flat_map(|(k, v)| [Some(k.as_ref()), Some(v.as_ref())]),
         )?),
         _ => None,
     };
     if let Some(r) = read {
         return Ok((r, false));
-    }
-    if matches!(cmd, "hset" | "hmset") && !a.len().is_multiple_of(2) {
-        return Err(SYNTAX);
     }
     let Collection::Hash(h) = data.to_mut() else {
         unreachable!()

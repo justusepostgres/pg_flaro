@@ -30,7 +30,32 @@ pub(super) fn execute(
     {
         return None;
     }
-    Some(run(engine, a, now, submit).unwrap_or_else(|error| error))
+    if let Err(error) = crate::cluster::validate_command(a) {
+        return Some(error);
+    }
+    let keys = if eq(a[0], b"PFSELFTEST") {
+        &a[0..0]
+    } else if eq(a[0], b"PFDEBUG") {
+        &a[2..3]
+    } else if eq(a[0], b"PFADD") {
+        &a[1..2]
+    } else {
+        &a[1..]
+    };
+    let checkpoints: Vec<_> = keys
+        .iter()
+        .map(|key| (*key, engine.access_checkpoint(key)))
+        .collect();
+    let reply = run(engine, a, now, submit).unwrap_or_else(|error| error);
+    // Validation errors retain native lookup effects; rejected engine admission
+    // must undo them so retrying the command does not count extra accesses.
+    if matches!(&reply, Reply::Error(error) if error.starts_with("OOM ") || error.starts_with("MISCONF "))
+    {
+        for (key, access) in checkpoints {
+            engine.restore_access(key, access);
+        }
+    }
+    Some(reply)
 }
 fn run(
     engine: &mut Engine,
@@ -38,7 +63,6 @@ fn run(
     now: i64,
     submit: &mut impl FnMut(Mutations) -> bool,
 ) -> Result<Reply, Reply> {
-    crate::cluster::validate_command(a)?;
     if eq(a[0], b"PFSELFTEST") {
         return Ok(selftest::execute());
     }
@@ -46,7 +70,7 @@ fn run(
         return debug::execute(engine, a, now, submit);
     }
     if eq(a[0], b"PFCOUNT") && a.len() == 2 {
-        let Some(old) = engine.get(a[1], now) else {
+        let Some(old) = engine.lookup_key(a[1], now) else {
             return Ok(Reply::Integer(0));
         };
         let bytes = validate(old)?;
@@ -61,7 +85,7 @@ fn run(
         let expiry = old.expires_at_ms;
         return persist(engine, a[1], next, expiry, Reply::Integer(count), submit);
     }
-    let old = engine.get(a[1], now);
+    let old = engine.lookup_key(a[1], now);
     let expiry = old.and_then(|e| e.expires_at_ms);
     let mut header = [0; HEADER];
     header[..4].copy_from_slice(b"HYLL");
@@ -110,8 +134,11 @@ fn run(
     }
     // PFMERGE includes the destination's existing sketch in its union.
     // Multi-key PFCOUNT never changes the input caches.
-    for key in &a[1..] {
-        let Some(entry) = engine.get(key, now) else {
+    if let Some(old) = old {
+        registers = decode(old.value.as_ref())?;
+    }
+    for key in &a[2..] {
+        let Some(entry) = engine.lookup_key(key, now) else {
             continue;
         };
         let bytes = validate(entry)?;
@@ -123,6 +150,7 @@ fn run(
     if eq(a[0], b"PFCOUNT") {
         return Ok(Reply::Integer(estimate(&registers)));
     }
+    engine.lookup_key(a[1], now);
     persist(
         engine,
         a[1],

@@ -1,0 +1,39 @@
+{
+  "redis_version": "8.2.11",
+  "cases": [
+    {
+      "write_after": false,
+      "exec_wire": "2a310d0a2b4f4b0d0a"
+    },
+    {
+      "write_after": true,
+      "exec_wire": "2a2d310d0a"
+    }
+  ],
+  "expiry_cases": [
+    {
+      "field": false,
+      "write_after": false,
+      "script_wire": "24360d0a6265666f72650d0a",
+      "exec_wire": "2a310d0a2b4f4b0d0a"
+    },
+    {
+      "field": false,
+      "write_after": true,
+      "script_wire": "24350d0a61667465720d0a",
+      "exec_wire": "2a310d0a2b4f4b0d0a"
+    },
+    {
+      "field": true,
+      "write_after": false,
+      "script_wire": "24360d0a6265666f72650d0a",
+      "exec_wire": "2a2d310d0a"
+    },
+    {
+      "field": true,
+      "write_after": true,
+      "script_wire": "24350d0a61667465720d0a",
+      "exec_wire": "2a2d310d0a"
+    }
+  ]
+}

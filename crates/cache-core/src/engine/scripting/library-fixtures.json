@@ -1,0 +1,3905 @@
+{
+  "redis_version": "8.2.11",
+  "cases": [
+    {
+      "script": "return bit.tobit(0)",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bnot(0)",
+      "client_resp": 2,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bswap(0)",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.tohex(0,0)",
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(0,1)",
+      "client_resp": 2,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return bit.tohex(0,4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0,8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0,9)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0,-4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0,-8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0,-2147483648)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0,0),bit.rshift(0,0),bit.arshift(0,0),bit.rol(0,0),bit.ror(0,0)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0,1),bit.rshift(0,1),bit.arshift(0,1),bit.rol(0,1),bit.ror(0,1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0,31),bit.rshift(0,31),bit.arshift(0,31),bit.rol(0,31),bit.ror(0,31)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0,32),bit.rshift(0,32),bit.arshift(0,32),bit.rol(0,32),bit.ror(0,32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0,33),bit.rshift(0,33),bit.arshift(0,33),bit.rol(0,33),bit.ror(0,33)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0,-1),bit.rshift(0,-1),bit.arshift(0,-1),bit.rol(0,-1),bit.ror(0,-1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0,-32),bit.rshift(0,-32),bit.arshift(0,-32),bit.rol(0,-32),bit.ror(0,-32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0,1.5),bit.rshift(0,1.5),bit.arshift(0,1.5),bit.rol(0,1.5),bit.ror(0,1.5)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return bit.tobit(1)",
+      "client_resp": 2,
+      "wire": "3a310d0a"
+    },
+    {
+      "script": "return bit.bnot(1)",
+      "client_resp": 2,
+      "wire": "3a2d320d0a"
+    },
+    {
+      "script": "return bit.bswap(1)",
+      "client_resp": 2,
+      "wire": "3a31363737373231360d0a"
+    },
+    {
+      "script": "return bit.tohex(1,0)",
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(1,1)",
+      "client_resp": 2,
+      "wire": "24310d0a310d0a"
+    },
+    {
+      "script": "return bit.tohex(1,4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030310d0a"
+    },
+    {
+      "script": "return bit.tohex(1,8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030310d0a"
+    },
+    {
+      "script": "return bit.tohex(1,9)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030310d0a"
+    },
+    {
+      "script": "return bit.tohex(1,-4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030310d0a"
+    },
+    {
+      "script": "return bit.tohex(1,-8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030310d0a"
+    },
+    {
+      "script": "return bit.tohex(1,-2147483648)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030310d0a"
+    },
+    {
+      "script": "return {bit.lshift(1,0),bit.rshift(1,0),bit.arshift(1,0),bit.rol(1,0),bit.ror(1,0)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a310d0a3a310d0a3a310d0a3a310d0a3a310d0a"
+    },
+    {
+      "script": "return {bit.lshift(1,1),bit.rshift(1,1),bit.arshift(1,1),bit.rol(1,1),bit.ror(1,1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a320d0a3a300d0a3a300d0a3a320d0a3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return {bit.lshift(1,31),bit.rshift(1,31),bit.arshift(1,31),bit.rol(1,31),bit.ror(1,31)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a300d0a3a300d0a3a2d323134373438333634380d0a3a320d0a"
+    },
+    {
+      "script": "return {bit.lshift(1,32),bit.rshift(1,32),bit.arshift(1,32),bit.rol(1,32),bit.ror(1,32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a310d0a3a310d0a3a310d0a3a310d0a3a310d0a"
+    },
+    {
+      "script": "return {bit.lshift(1,33),bit.rshift(1,33),bit.arshift(1,33),bit.rol(1,33),bit.ror(1,33)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a320d0a3a300d0a3a300d0a3a320d0a3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return {bit.lshift(1,-1),bit.rshift(1,-1),bit.arshift(1,-1),bit.rol(1,-1),bit.ror(1,-1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a300d0a3a300d0a3a2d323134373438333634380d0a3a320d0a"
+    },
+    {
+      "script": "return {bit.lshift(1,-32),bit.rshift(1,-32),bit.arshift(1,-32),bit.rol(1,-32),bit.ror(1,-32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a310d0a3a310d0a3a310d0a3a310d0a3a310d0a"
+    },
+    {
+      "script": "return {bit.lshift(1,1.5),bit.rshift(1,1.5),bit.arshift(1,1.5),bit.rol(1,1.5),bit.ror(1,1.5)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a340d0a3a300d0a3a300d0a3a340d0a3a313037333734313832340d0a"
+    },
+    {
+      "script": "return bit.tobit(-1)",
+      "client_resp": 2,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bnot(-1)",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bswap(-1)",
+      "client_resp": 2,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.tohex(-1,0)",
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(-1,1)",
+      "client_resp": 2,
+      "wire": "24310d0a660d0a"
+    },
+    {
+      "script": "return bit.tohex(-1,4)",
+      "client_resp": 2,
+      "wire": "24340d0a666666660d0a"
+    },
+    {
+      "script": "return bit.tohex(-1,8)",
+      "client_resp": 2,
+      "wire": "24380d0a66666666666666660d0a"
+    },
+    {
+      "script": "return bit.tohex(-1,9)",
+      "client_resp": 2,
+      "wire": "24380d0a66666666666666660d0a"
+    },
+    {
+      "script": "return bit.tohex(-1,-4)",
+      "client_resp": 2,
+      "wire": "24340d0a464646460d0a"
+    },
+    {
+      "script": "return bit.tohex(-1,-8)",
+      "client_resp": 2,
+      "wire": "24380d0a46464646464646460d0a"
+    },
+    {
+      "script": "return bit.tohex(-1,-2147483648)",
+      "client_resp": 2,
+      "wire": "24380d0a46464646464646460d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1,0),bit.rshift(-1,0),bit.arshift(-1,0),bit.rol(-1,0),bit.ror(-1,0)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1,1),bit.rshift(-1,1),bit.arshift(-1,1),bit.rol(-1,1),bit.ror(-1,1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d320d0a3a323134373438333634370d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1,31),bit.rshift(-1,31),bit.arshift(-1,31),bit.rol(-1,31),bit.ror(-1,31)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1,32),bit.rshift(-1,32),bit.arshift(-1,32),bit.rol(-1,32),bit.ror(-1,32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1,33),bit.rshift(-1,33),bit.arshift(-1,33),bit.rol(-1,33),bit.ror(-1,33)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d320d0a3a323134373438333634370d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1,-1),bit.rshift(-1,-1),bit.arshift(-1,-1),bit.rol(-1,-1),bit.ror(-1,-1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1,-32),bit.rshift(-1,-32),bit.arshift(-1,-32),bit.rol(-1,-32),bit.ror(-1,-32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1,1.5),bit.rshift(-1,1.5),bit.arshift(-1,1.5),bit.rol(-1,1.5),bit.ror(-1,1.5)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d340d0a3a313037333734313832330d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return bit.tobit(2147483647)",
+      "client_resp": 2,
+      "wire": "3a323134373438333634370d0a"
+    },
+    {
+      "script": "return bit.bnot(2147483647)",
+      "client_resp": 2,
+      "wire": "3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return bit.bswap(2147483647)",
+      "client_resp": 2,
+      "wire": "3a2d3132390d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483647,0)",
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483647,1)",
+      "client_resp": 2,
+      "wire": "24310d0a660d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483647,4)",
+      "client_resp": 2,
+      "wire": "24340d0a666666660d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483647,8)",
+      "client_resp": 2,
+      "wire": "24380d0a37666666666666660d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483647,9)",
+      "client_resp": 2,
+      "wire": "24380d0a37666666666666660d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483647,-4)",
+      "client_resp": 2,
+      "wire": "24340d0a464646460d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483647,-8)",
+      "client_resp": 2,
+      "wire": "24380d0a37464646464646460d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483647,-2147483648)",
+      "client_resp": 2,
+      "wire": "24380d0a37464646464646460d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483647,0),bit.rshift(2147483647,0),bit.arshift(2147483647,0),bit.rol(2147483647,0),bit.ror(2147483647,0)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a323134373438333634370d0a3a323134373438333634370d0a3a323134373438333634370d0a3a323134373438333634370d0a3a323134373438333634370d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483647,1),bit.rshift(2147483647,1),bit.arshift(2147483647,1),bit.rol(2147483647,1),bit.ror(2147483647,1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d320d0a3a313037333734313832330d0a3a313037333734313832330d0a3a2d320d0a3a2d313037333734313832350d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483647,31),bit.rshift(2147483647,31),bit.arshift(2147483647,31),bit.rol(2147483647,31),bit.ror(2147483647,31)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a300d0a3a300d0a3a2d313037333734313832350d0a3a2d320d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483647,32),bit.rshift(2147483647,32),bit.arshift(2147483647,32),bit.rol(2147483647,32),bit.ror(2147483647,32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a323134373438333634370d0a3a323134373438333634370d0a3a323134373438333634370d0a3a323134373438333634370d0a3a323134373438333634370d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483647,33),bit.rshift(2147483647,33),bit.arshift(2147483647,33),bit.rol(2147483647,33),bit.ror(2147483647,33)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d320d0a3a313037333734313832330d0a3a313037333734313832330d0a3a2d320d0a3a2d313037333734313832350d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483647,-1),bit.rshift(2147483647,-1),bit.arshift(2147483647,-1),bit.rol(2147483647,-1),bit.ror(2147483647,-1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a300d0a3a300d0a3a2d313037333734313832350d0a3a2d320d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483647,-32),bit.rshift(2147483647,-32),bit.arshift(2147483647,-32),bit.rol(2147483647,-32),bit.ror(2147483647,-32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a323134373438333634370d0a3a323134373438333634370d0a3a323134373438333634370d0a3a323134373438333634370d0a3a323134373438333634370d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483647,1.5),bit.rshift(2147483647,1.5),bit.arshift(2147483647,1.5),bit.rol(2147483647,1.5),bit.ror(2147483647,1.5)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d340d0a3a3533363837303931310d0a3a3533363837303931310d0a3a2d330d0a3a2d3533363837303931330d0a"
+    },
+    {
+      "script": "return bit.tobit(2147483648)",
+      "client_resp": 2,
+      "wire": "3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return bit.bnot(2147483648)",
+      "client_resp": 2,
+      "wire": "3a323134373438333634370d0a"
+    },
+    {
+      "script": "return bit.bswap(2147483648)",
+      "client_resp": 2,
+      "wire": "3a3132380d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483648,0)",
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483648,1)",
+      "client_resp": 2,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483648,4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483648,8)",
+      "client_resp": 2,
+      "wire": "24380d0a38303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483648,9)",
+      "client_resp": 2,
+      "wire": "24380d0a38303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483648,-4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483648,-8)",
+      "client_resp": 2,
+      "wire": "24380d0a38303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483648,-2147483648)",
+      "client_resp": 2,
+      "wire": "24380d0a38303030303030300d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483648,0),bit.rshift(2147483648,0),bit.arshift(2147483648,0),bit.rol(2147483648,0),bit.ror(2147483648,0)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483648,1),bit.rshift(2147483648,1),bit.arshift(2147483648,1),bit.rol(2147483648,1),bit.ror(2147483648,1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a313037333734313832340d0a3a2d313037333734313832340d0a3a310d0a3a313037333734313832340d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483648,31),bit.rshift(2147483648,31),bit.arshift(2147483648,31),bit.rol(2147483648,31),bit.ror(2147483648,31)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a310d0a3a2d310d0a3a313037333734313832340d0a3a310d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483648,32),bit.rshift(2147483648,32),bit.arshift(2147483648,32),bit.rol(2147483648,32),bit.ror(2147483648,32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483648,33),bit.rshift(2147483648,33),bit.arshift(2147483648,33),bit.rol(2147483648,33),bit.ror(2147483648,33)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a313037333734313832340d0a3a2d313037333734313832340d0a3a310d0a3a313037333734313832340d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483648,-1),bit.rshift(2147483648,-1),bit.arshift(2147483648,-1),bit.rol(2147483648,-1),bit.ror(2147483648,-1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a310d0a3a2d310d0a3a313037333734313832340d0a3a310d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483648,-32),bit.rshift(2147483648,-32),bit.arshift(2147483648,-32),bit.rol(2147483648,-32),bit.ror(2147483648,-32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483648,1.5),bit.rshift(2147483648,1.5),bit.arshift(2147483648,1.5),bit.rol(2147483648,1.5),bit.ror(2147483648,1.5)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a3533363837303931320d0a3a2d3533363837303931320d0a3a320d0a3a3533363837303931320d0a"
+    },
+    {
+      "script": "return bit.tobit(4294967295)",
+      "client_resp": 2,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bnot(4294967295)",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bswap(4294967295)",
+      "client_resp": 2,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967295,0)",
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967295,1)",
+      "client_resp": 2,
+      "wire": "24310d0a660d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967295,4)",
+      "client_resp": 2,
+      "wire": "24340d0a666666660d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967295,8)",
+      "client_resp": 2,
+      "wire": "24380d0a66666666666666660d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967295,9)",
+      "client_resp": 2,
+      "wire": "24380d0a66666666666666660d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967295,-4)",
+      "client_resp": 2,
+      "wire": "24340d0a464646460d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967295,-8)",
+      "client_resp": 2,
+      "wire": "24380d0a46464646464646460d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967295,-2147483648)",
+      "client_resp": 2,
+      "wire": "24380d0a46464646464646460d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967295,0),bit.rshift(4294967295,0),bit.arshift(4294967295,0),bit.rol(4294967295,0),bit.ror(4294967295,0)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967295,1),bit.rshift(4294967295,1),bit.arshift(4294967295,1),bit.rol(4294967295,1),bit.ror(4294967295,1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d320d0a3a323134373438333634370d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967295,31),bit.rshift(4294967295,31),bit.arshift(4294967295,31),bit.rol(4294967295,31),bit.ror(4294967295,31)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967295,32),bit.rshift(4294967295,32),bit.arshift(4294967295,32),bit.rol(4294967295,32),bit.ror(4294967295,32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967295,33),bit.rshift(4294967295,33),bit.arshift(4294967295,33),bit.rol(4294967295,33),bit.ror(4294967295,33)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d320d0a3a323134373438333634370d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967295,-1),bit.rshift(4294967295,-1),bit.arshift(4294967295,-1),bit.rol(4294967295,-1),bit.ror(4294967295,-1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967295,-32),bit.rshift(4294967295,-32),bit.arshift(4294967295,-32),bit.rol(4294967295,-32),bit.ror(4294967295,-32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967295,1.5),bit.rshift(4294967295,1.5),bit.arshift(4294967295,1.5),bit.rol(4294967295,1.5),bit.ror(4294967295,1.5)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d340d0a3a313037333734313832330d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return bit.tobit(4294967296)",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bnot(4294967296)",
+      "client_resp": 2,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bswap(4294967296)",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967296,0)",
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967296,1)",
+      "client_resp": 2,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967296,4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967296,8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967296,9)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967296,-4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967296,-8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967296,-2147483648)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967296,0),bit.rshift(4294967296,0),bit.arshift(4294967296,0),bit.rol(4294967296,0),bit.ror(4294967296,0)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967296,1),bit.rshift(4294967296,1),bit.arshift(4294967296,1),bit.rol(4294967296,1),bit.ror(4294967296,1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967296,31),bit.rshift(4294967296,31),bit.arshift(4294967296,31),bit.rol(4294967296,31),bit.ror(4294967296,31)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967296,32),bit.rshift(4294967296,32),bit.arshift(4294967296,32),bit.rol(4294967296,32),bit.ror(4294967296,32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967296,33),bit.rshift(4294967296,33),bit.arshift(4294967296,33),bit.rol(4294967296,33),bit.ror(4294967296,33)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967296,-1),bit.rshift(4294967296,-1),bit.arshift(4294967296,-1),bit.rol(4294967296,-1),bit.ror(4294967296,-1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967296,-32),bit.rshift(4294967296,-32),bit.arshift(4294967296,-32),bit.rol(4294967296,-32),bit.ror(4294967296,-32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967296,1.5),bit.rshift(4294967296,1.5),bit.arshift(4294967296,1.5),bit.rol(4294967296,1.5),bit.ror(4294967296,1.5)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return bit.tobit(0.5)",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bnot(0.5)",
+      "client_resp": 2,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bswap(0.5)",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.tohex(0.5,0)",
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(0.5,1)",
+      "client_resp": 2,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return bit.tohex(0.5,4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0.5,8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0.5,9)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0.5,-4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0.5,-8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0.5,-2147483648)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0.5,0),bit.rshift(0.5,0),bit.arshift(0.5,0),bit.rol(0.5,0),bit.ror(0.5,0)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0.5,1),bit.rshift(0.5,1),bit.arshift(0.5,1),bit.rol(0.5,1),bit.ror(0.5,1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0.5,31),bit.rshift(0.5,31),bit.arshift(0.5,31),bit.rol(0.5,31),bit.ror(0.5,31)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0.5,32),bit.rshift(0.5,32),bit.arshift(0.5,32),bit.rol(0.5,32),bit.ror(0.5,32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0.5,33),bit.rshift(0.5,33),bit.arshift(0.5,33),bit.rol(0.5,33),bit.ror(0.5,33)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0.5,-1),bit.rshift(0.5,-1),bit.arshift(0.5,-1),bit.rol(0.5,-1),bit.ror(0.5,-1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0.5,-32),bit.rshift(0.5,-32),bit.arshift(0.5,-32),bit.rol(0.5,-32),bit.ror(0.5,-32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0.5,1.5),bit.rshift(0.5,1.5),bit.arshift(0.5,1.5),bit.rol(0.5,1.5),bit.ror(0.5,1.5)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return bit.tobit(1.5)",
+      "client_resp": 2,
+      "wire": "3a320d0a"
+    },
+    {
+      "script": "return bit.bnot(1.5)",
+      "client_resp": 2,
+      "wire": "3a2d330d0a"
+    },
+    {
+      "script": "return bit.bswap(1.5)",
+      "client_resp": 2,
+      "wire": "3a33333535343433320d0a"
+    },
+    {
+      "script": "return bit.tohex(1.5,0)",
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(1.5,1)",
+      "client_resp": 2,
+      "wire": "24310d0a320d0a"
+    },
+    {
+      "script": "return bit.tohex(1.5,4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(1.5,8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(1.5,9)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(1.5,-4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(1.5,-8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(1.5,-2147483648)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030320d0a"
+    },
+    {
+      "script": "return {bit.lshift(1.5,0),bit.rshift(1.5,0),bit.arshift(1.5,0),bit.rol(1.5,0),bit.ror(1.5,0)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a320d0a3a320d0a3a320d0a3a320d0a3a320d0a"
+    },
+    {
+      "script": "return {bit.lshift(1.5,1),bit.rshift(1.5,1),bit.arshift(1.5,1),bit.rol(1.5,1),bit.ror(1.5,1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a340d0a3a310d0a3a310d0a3a340d0a3a310d0a"
+    },
+    {
+      "script": "return {bit.lshift(1.5,31),bit.rshift(1.5,31),bit.arshift(1.5,31),bit.rol(1.5,31),bit.ror(1.5,31)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a310d0a3a340d0a"
+    },
+    {
+      "script": "return {bit.lshift(1.5,32),bit.rshift(1.5,32),bit.arshift(1.5,32),bit.rol(1.5,32),bit.ror(1.5,32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a320d0a3a320d0a3a320d0a3a320d0a3a320d0a"
+    },
+    {
+      "script": "return {bit.lshift(1.5,33),bit.rshift(1.5,33),bit.arshift(1.5,33),bit.rol(1.5,33),bit.ror(1.5,33)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a340d0a3a310d0a3a310d0a3a340d0a3a310d0a"
+    },
+    {
+      "script": "return {bit.lshift(1.5,-1),bit.rshift(1.5,-1),bit.arshift(1.5,-1),bit.rol(1.5,-1),bit.ror(1.5,-1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a310d0a3a340d0a"
+    },
+    {
+      "script": "return {bit.lshift(1.5,-32),bit.rshift(1.5,-32),bit.arshift(1.5,-32),bit.rol(1.5,-32),bit.ror(1.5,-32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a320d0a3a320d0a3a320d0a3a320d0a3a320d0a"
+    },
+    {
+      "script": "return {bit.lshift(1.5,1.5),bit.rshift(1.5,1.5),bit.arshift(1.5,1.5),bit.rol(1.5,1.5),bit.ror(1.5,1.5)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a380d0a3a300d0a3a300d0a3a380d0a3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return bit.tobit(2.5)",
+      "client_resp": 2,
+      "wire": "3a320d0a"
+    },
+    {
+      "script": "return bit.bnot(2.5)",
+      "client_resp": 2,
+      "wire": "3a2d330d0a"
+    },
+    {
+      "script": "return bit.bswap(2.5)",
+      "client_resp": 2,
+      "wire": "3a33333535343433320d0a"
+    },
+    {
+      "script": "return bit.tohex(2.5,0)",
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(2.5,1)",
+      "client_resp": 2,
+      "wire": "24310d0a320d0a"
+    },
+    {
+      "script": "return bit.tohex(2.5,4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(2.5,8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(2.5,9)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(2.5,-4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(2.5,-8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(2.5,-2147483648)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030320d0a"
+    },
+    {
+      "script": "return {bit.lshift(2.5,0),bit.rshift(2.5,0),bit.arshift(2.5,0),bit.rol(2.5,0),bit.ror(2.5,0)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a320d0a3a320d0a3a320d0a3a320d0a3a320d0a"
+    },
+    {
+      "script": "return {bit.lshift(2.5,1),bit.rshift(2.5,1),bit.arshift(2.5,1),bit.rol(2.5,1),bit.ror(2.5,1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a340d0a3a310d0a3a310d0a3a340d0a3a310d0a"
+    },
+    {
+      "script": "return {bit.lshift(2.5,31),bit.rshift(2.5,31),bit.arshift(2.5,31),bit.rol(2.5,31),bit.ror(2.5,31)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a310d0a3a340d0a"
+    },
+    {
+      "script": "return {bit.lshift(2.5,32),bit.rshift(2.5,32),bit.arshift(2.5,32),bit.rol(2.5,32),bit.ror(2.5,32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a320d0a3a320d0a3a320d0a3a320d0a3a320d0a"
+    },
+    {
+      "script": "return {bit.lshift(2.5,33),bit.rshift(2.5,33),bit.arshift(2.5,33),bit.rol(2.5,33),bit.ror(2.5,33)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a340d0a3a310d0a3a310d0a3a340d0a3a310d0a"
+    },
+    {
+      "script": "return {bit.lshift(2.5,-1),bit.rshift(2.5,-1),bit.arshift(2.5,-1),bit.rol(2.5,-1),bit.ror(2.5,-1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a310d0a3a340d0a"
+    },
+    {
+      "script": "return {bit.lshift(2.5,-32),bit.rshift(2.5,-32),bit.arshift(2.5,-32),bit.rol(2.5,-32),bit.ror(2.5,-32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a320d0a3a320d0a3a320d0a3a320d0a3a320d0a"
+    },
+    {
+      "script": "return {bit.lshift(2.5,1.5),bit.rshift(2.5,1.5),bit.arshift(2.5,1.5),bit.rol(2.5,1.5),bit.ror(2.5,1.5)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a380d0a3a300d0a3a300d0a3a380d0a3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return bit.tobit(-1.5)",
+      "client_resp": 2,
+      "wire": "3a2d320d0a"
+    },
+    {
+      "script": "return bit.bnot(-1.5)",
+      "client_resp": 2,
+      "wire": "3a310d0a"
+    },
+    {
+      "script": "return bit.bswap(-1.5)",
+      "client_resp": 2,
+      "wire": "3a2d31363737373231370d0a"
+    },
+    {
+      "script": "return bit.tohex(-1.5,0)",
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(-1.5,1)",
+      "client_resp": 2,
+      "wire": "24310d0a650d0a"
+    },
+    {
+      "script": "return bit.tohex(-1.5,4)",
+      "client_resp": 2,
+      "wire": "24340d0a666666650d0a"
+    },
+    {
+      "script": "return bit.tohex(-1.5,8)",
+      "client_resp": 2,
+      "wire": "24380d0a66666666666666650d0a"
+    },
+    {
+      "script": "return bit.tohex(-1.5,9)",
+      "client_resp": 2,
+      "wire": "24380d0a66666666666666650d0a"
+    },
+    {
+      "script": "return bit.tohex(-1.5,-4)",
+      "client_resp": 2,
+      "wire": "24340d0a464646450d0a"
+    },
+    {
+      "script": "return bit.tohex(-1.5,-8)",
+      "client_resp": 2,
+      "wire": "24380d0a46464646464646450d0a"
+    },
+    {
+      "script": "return bit.tohex(-1.5,-2147483648)",
+      "client_resp": 2,
+      "wire": "24380d0a46464646464646450d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1.5,0),bit.rshift(-1.5,0),bit.arshift(-1.5,0),bit.rol(-1.5,0),bit.ror(-1.5,0)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d320d0a3a2d320d0a3a2d320d0a3a2d320d0a3a2d320d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1.5,1),bit.rshift(-1.5,1),bit.arshift(-1.5,1),bit.rol(-1.5,1),bit.ror(-1.5,1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d340d0a3a323134373438333634370d0a3a2d310d0a3a2d330d0a3a323134373438333634370d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1.5,31),bit.rshift(-1.5,31),bit.arshift(-1.5,31),bit.rol(-1.5,31),bit.ror(-1.5,31)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a310d0a3a2d310d0a3a323134373438333634370d0a3a2d330d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1.5,32),bit.rshift(-1.5,32),bit.arshift(-1.5,32),bit.rol(-1.5,32),bit.ror(-1.5,32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d320d0a3a2d320d0a3a2d320d0a3a2d320d0a3a2d320d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1.5,33),bit.rshift(-1.5,33),bit.arshift(-1.5,33),bit.rol(-1.5,33),bit.ror(-1.5,33)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d340d0a3a323134373438333634370d0a3a2d310d0a3a2d330d0a3a323134373438333634370d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1.5,-1),bit.rshift(-1.5,-1),bit.arshift(-1.5,-1),bit.rol(-1.5,-1),bit.ror(-1.5,-1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a310d0a3a2d310d0a3a323134373438333634370d0a3a2d330d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1.5,-32),bit.rshift(-1.5,-32),bit.arshift(-1.5,-32),bit.rol(-1.5,-32),bit.ror(-1.5,-32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d320d0a3a2d320d0a3a2d320d0a3a2d320d0a3a2d320d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1.5,1.5),bit.rshift(-1.5,1.5),bit.arshift(-1.5,1.5),bit.rol(-1.5,1.5),bit.ror(-1.5,1.5)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d380d0a3a313037333734313832330d0a3a2d310d0a3a2d350d0a3a2d313037333734313832350d0a"
+    },
+    {
+      "script": "return bit.tobit(1e20)",
+      "client_resp": 2,
+      "wire": "3a323032353136333834300d0a"
+    },
+    {
+      "script": "return bit.bnot(1e20)",
+      "client_resp": 2,
+      "wire": "3a2d323032353136333834310d0a"
+    },
+    {
+      "script": "return bit.bswap(1e20)",
+      "client_resp": 2,
+      "wire": "3a313038323936333332300d0a"
+    },
+    {
+      "script": "return bit.tohex(1e20,0)",
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(1e20,1)",
+      "client_resp": 2,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return bit.tohex(1e20,4)",
+      "client_resp": 2,
+      "wire": "24340d0a386334300d0a"
+    },
+    {
+      "script": "return bit.tohex(1e20,8)",
+      "client_resp": 2,
+      "wire": "24380d0a37386235386334300d0a"
+    },
+    {
+      "script": "return bit.tohex(1e20,9)",
+      "client_resp": 2,
+      "wire": "24380d0a37386235386334300d0a"
+    },
+    {
+      "script": "return bit.tohex(1e20,-4)",
+      "client_resp": 2,
+      "wire": "24340d0a384334300d0a"
+    },
+    {
+      "script": "return bit.tohex(1e20,-8)",
+      "client_resp": 2,
+      "wire": "24380d0a37384235384334300d0a"
+    },
+    {
+      "script": "return bit.tohex(1e20,-2147483648)",
+      "client_resp": 2,
+      "wire": "24380d0a37384235384334300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1e20,0),bit.rshift(1e20,0),bit.arshift(1e20,0),bit.rol(1e20,0),bit.ror(1e20,0)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a323032353136333834300d0a3a323032353136333834300d0a3a323032353136333834300d0a3a323032353136333834300d0a3a323032353136333834300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1e20,1),bit.rshift(1e20,1),bit.arshift(1e20,1),bit.rol(1e20,1),bit.ror(1e20,1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d3234343633393631360d0a3a313031323538313932300d0a3a313031323538313932300d0a3a2d3234343633393631360d0a3a313031323538313932300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1e20,31),bit.rshift(1e20,31),bit.arshift(1e20,31),bit.rol(1e20,31),bit.ror(1e20,31)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a313031323538313932300d0a3a2d3234343633393631360d0a"
+    },
+    {
+      "script": "return {bit.lshift(1e20,32),bit.rshift(1e20,32),bit.arshift(1e20,32),bit.rol(1e20,32),bit.ror(1e20,32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a323032353136333834300d0a3a323032353136333834300d0a3a323032353136333834300d0a3a323032353136333834300d0a3a323032353136333834300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1e20,33),bit.rshift(1e20,33),bit.arshift(1e20,33),bit.rol(1e20,33),bit.ror(1e20,33)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d3234343633393631360d0a3a313031323538313932300d0a3a313031323538313932300d0a3a2d3234343633393631360d0a3a313031323538313932300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1e20,-1),bit.rshift(1e20,-1),bit.arshift(1e20,-1),bit.rol(1e20,-1),bit.ror(1e20,-1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a313031323538313932300d0a3a2d3234343633393631360d0a"
+    },
+    {
+      "script": "return {bit.lshift(1e20,-32),bit.rshift(1e20,-32),bit.arshift(1e20,-32),bit.rol(1e20,-32),bit.ror(1e20,-32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a323032353136333834300d0a3a323032353136333834300d0a3a323032353136333834300d0a3a323032353136333834300d0a3a323032353136333834300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1e20,1.5),bit.rshift(1e20,1.5),bit.arshift(1e20,1.5),bit.rol(1e20,1.5),bit.ror(1e20,1.5)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d3438393237393233320d0a3a3530363239303936300d0a3a3530363239303936300d0a3a2d3438393237393233310d0a3a3530363239303936300d0a"
+    },
+    {
+      "script": "return bit.tobit(0/0)",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bnot(0/0)",
+      "client_resp": 2,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bswap(0/0)",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.tohex(0/0,0)",
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(0/0,1)",
+      "client_resp": 2,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return bit.tohex(0/0,4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0/0,8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0/0,9)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0/0,-4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0/0,-8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0/0,-2147483648)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0/0,0),bit.rshift(0/0,0),bit.arshift(0/0,0),bit.rol(0/0,0),bit.ror(0/0,0)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0/0,1),bit.rshift(0/0,1),bit.arshift(0/0,1),bit.rol(0/0,1),bit.ror(0/0,1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0/0,31),bit.rshift(0/0,31),bit.arshift(0/0,31),bit.rol(0/0,31),bit.ror(0/0,31)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0/0,32),bit.rshift(0/0,32),bit.arshift(0/0,32),bit.rol(0/0,32),bit.ror(0/0,32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0/0,33),bit.rshift(0/0,33),bit.arshift(0/0,33),bit.rol(0/0,33),bit.ror(0/0,33)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0/0,-1),bit.rshift(0/0,-1),bit.arshift(0/0,-1),bit.rol(0/0,-1),bit.ror(0/0,-1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0/0,-32),bit.rshift(0/0,-32),bit.arshift(0/0,-32),bit.rol(0/0,-32),bit.ror(0/0,-32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0/0,1.5),bit.rshift(0/0,1.5),bit.arshift(0/0,1.5),bit.rol(0/0,1.5),bit.ror(0/0,1.5)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return bit.tobit(1/0)",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bnot(1/0)",
+      "client_resp": 2,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bswap(1/0)",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.tohex(1/0,0)",
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(1/0,1)",
+      "client_resp": 2,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return bit.tohex(1/0,4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(1/0,8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(1/0,9)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(1/0,-4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(1/0,-8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(1/0,-2147483648)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1/0,0),bit.rshift(1/0,0),bit.arshift(1/0,0),bit.rol(1/0,0),bit.ror(1/0,0)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1/0,1),bit.rshift(1/0,1),bit.arshift(1/0,1),bit.rol(1/0,1),bit.ror(1/0,1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1/0,31),bit.rshift(1/0,31),bit.arshift(1/0,31),bit.rol(1/0,31),bit.ror(1/0,31)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1/0,32),bit.rshift(1/0,32),bit.arshift(1/0,32),bit.rol(1/0,32),bit.ror(1/0,32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1/0,33),bit.rshift(1/0,33),bit.arshift(1/0,33),bit.rol(1/0,33),bit.ror(1/0,33)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1/0,-1),bit.rshift(1/0,-1),bit.arshift(1/0,-1),bit.rol(1/0,-1),bit.ror(1/0,-1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1/0,-32),bit.rshift(1/0,-32),bit.arshift(1/0,-32),bit.rol(1/0,-32),bit.ror(1/0,-32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1/0,1.5),bit.rshift(1/0,1.5),bit.arshift(1/0,1.5),bit.rol(1/0,1.5),bit.ror(1/0,1.5)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return bit.tobit(-1/0)",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bnot(-1/0)",
+      "client_resp": 2,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bswap(-1/0)",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.tohex(-1/0,0)",
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(-1/0,1)",
+      "client_resp": 2,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return bit.tohex(-1/0,4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(-1/0,8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(-1/0,9)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(-1/0,-4)",
+      "client_resp": 2,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(-1/0,-8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(-1/0,-2147483648)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1/0,0),bit.rshift(-1/0,0),bit.arshift(-1/0,0),bit.rol(-1/0,0),bit.ror(-1/0,0)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1/0,1),bit.rshift(-1/0,1),bit.arshift(-1/0,1),bit.rol(-1/0,1),bit.ror(-1/0,1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1/0,31),bit.rshift(-1/0,31),bit.arshift(-1/0,31),bit.rol(-1/0,31),bit.ror(-1/0,31)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1/0,32),bit.rshift(-1/0,32),bit.arshift(-1/0,32),bit.rol(-1/0,32),bit.ror(-1/0,32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1/0,33),bit.rshift(-1/0,33),bit.arshift(-1/0,33),bit.rol(-1/0,33),bit.ror(-1/0,33)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1/0,-1),bit.rshift(-1/0,-1),bit.arshift(-1/0,-1),bit.rol(-1/0,-1),bit.ror(-1/0,-1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1/0,-32),bit.rshift(-1/0,-32),bit.arshift(-1/0,-32),bit.rol(-1/0,-32),bit.ror(-1/0,-32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1/0,1.5),bit.rshift(-1/0,1.5),bit.arshift(-1/0,1.5),bit.rol(-1/0,1.5),bit.ror(-1/0,1.5)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return bit.tobit(\"0xff\")",
+      "client_resp": 2,
+      "wire": "3a3235350d0a"
+    },
+    {
+      "script": "return bit.bnot(\"0xff\")",
+      "client_resp": 2,
+      "wire": "3a2d3235360d0a"
+    },
+    {
+      "script": "return bit.bswap(\"0xff\")",
+      "client_resp": 2,
+      "wire": "3a2d31363737373231360d0a"
+    },
+    {
+      "script": "return bit.tohex(\"0xff\",0)",
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(\"0xff\",1)",
+      "client_resp": 2,
+      "wire": "24310d0a660d0a"
+    },
+    {
+      "script": "return bit.tohex(\"0xff\",4)",
+      "client_resp": 2,
+      "wire": "24340d0a303066660d0a"
+    },
+    {
+      "script": "return bit.tohex(\"0xff\",8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303066660d0a"
+    },
+    {
+      "script": "return bit.tohex(\"0xff\",9)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303066660d0a"
+    },
+    {
+      "script": "return bit.tohex(\"0xff\",-4)",
+      "client_resp": 2,
+      "wire": "24340d0a303046460d0a"
+    },
+    {
+      "script": "return bit.tohex(\"0xff\",-8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303046460d0a"
+    },
+    {
+      "script": "return bit.tohex(\"0xff\",-2147483648)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303046460d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"0xff\",0),bit.rshift(\"0xff\",0),bit.arshift(\"0xff\",0),bit.rol(\"0xff\",0),bit.ror(\"0xff\",0)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a3235350d0a3a3235350d0a3a3235350d0a3a3235350d0a3a3235350d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"0xff\",1),bit.rshift(\"0xff\",1),bit.arshift(\"0xff\",1),bit.rol(\"0xff\",1),bit.ror(\"0xff\",1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a3531300d0a3a3132370d0a3a3132370d0a3a3531300d0a3a2d323134373438333532310d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"0xff\",31),bit.rshift(\"0xff\",31),bit.arshift(\"0xff\",31),bit.rol(\"0xff\",31),bit.ror(\"0xff\",31)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a300d0a3a300d0a3a2d323134373438333532310d0a3a3531300d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"0xff\",32),bit.rshift(\"0xff\",32),bit.arshift(\"0xff\",32),bit.rol(\"0xff\",32),bit.ror(\"0xff\",32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a3235350d0a3a3235350d0a3a3235350d0a3a3235350d0a3a3235350d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"0xff\",33),bit.rshift(\"0xff\",33),bit.arshift(\"0xff\",33),bit.rol(\"0xff\",33),bit.ror(\"0xff\",33)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a3531300d0a3a3132370d0a3a3132370d0a3a3531300d0a3a2d323134373438333532310d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"0xff\",-1),bit.rshift(\"0xff\",-1),bit.arshift(\"0xff\",-1),bit.rol(\"0xff\",-1),bit.ror(\"0xff\",-1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a300d0a3a300d0a3a2d323134373438333532310d0a3a3531300d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"0xff\",-32),bit.rshift(\"0xff\",-32),bit.arshift(\"0xff\",-32),bit.rol(\"0xff\",-32),bit.ror(\"0xff\",-32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a3235350d0a3a3235350d0a3a3235350d0a3a3235350d0a3a3235350d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"0xff\",1.5),bit.rshift(\"0xff\",1.5),bit.arshift(\"0xff\",1.5),bit.rol(\"0xff\",1.5),bit.ror(\"0xff\",1.5)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a313032300d0a3a36330d0a3a36330d0a3a313032300d0a3a2d313037333734313736310d0a"
+    },
+    {
+      "script": "return bit.tobit(\"42\")",
+      "client_resp": 2,
+      "wire": "3a34320d0a"
+    },
+    {
+      "script": "return bit.bnot(\"42\")",
+      "client_resp": 2,
+      "wire": "3a2d34330d0a"
+    },
+    {
+      "script": "return bit.bswap(\"42\")",
+      "client_resp": 2,
+      "wire": "3a3730343634333037320d0a"
+    },
+    {
+      "script": "return bit.tohex(\"42\",0)",
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(\"42\",1)",
+      "client_resp": 2,
+      "wire": "24310d0a610d0a"
+    },
+    {
+      "script": "return bit.tohex(\"42\",4)",
+      "client_resp": 2,
+      "wire": "24340d0a303032610d0a"
+    },
+    {
+      "script": "return bit.tohex(\"42\",8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303032610d0a"
+    },
+    {
+      "script": "return bit.tohex(\"42\",9)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303032610d0a"
+    },
+    {
+      "script": "return bit.tohex(\"42\",-4)",
+      "client_resp": 2,
+      "wire": "24340d0a303032410d0a"
+    },
+    {
+      "script": "return bit.tohex(\"42\",-8)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303032410d0a"
+    },
+    {
+      "script": "return bit.tohex(\"42\",-2147483648)",
+      "client_resp": 2,
+      "wire": "24380d0a30303030303032410d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"42\",0),bit.rshift(\"42\",0),bit.arshift(\"42\",0),bit.rol(\"42\",0),bit.ror(\"42\",0)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a34320d0a3a34320d0a3a34320d0a3a34320d0a3a34320d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"42\",1),bit.rshift(\"42\",1),bit.arshift(\"42\",1),bit.rol(\"42\",1),bit.ror(\"42\",1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a38340d0a3a32310d0a3a32310d0a3a38340d0a3a32310d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"42\",31),bit.rshift(\"42\",31),bit.arshift(\"42\",31),bit.rol(\"42\",31),bit.ror(\"42\",31)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a32310d0a3a38340d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"42\",32),bit.rshift(\"42\",32),bit.arshift(\"42\",32),bit.rol(\"42\",32),bit.ror(\"42\",32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a34320d0a3a34320d0a3a34320d0a3a34320d0a3a34320d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"42\",33),bit.rshift(\"42\",33),bit.arshift(\"42\",33),bit.rol(\"42\",33),bit.ror(\"42\",33)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a38340d0a3a32310d0a3a32310d0a3a38340d0a3a32310d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"42\",-1),bit.rshift(\"42\",-1),bit.arshift(\"42\",-1),bit.rol(\"42\",-1),bit.ror(\"42\",-1)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a32310d0a3a38340d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"42\",-32),bit.rshift(\"42\",-32),bit.arshift(\"42\",-32),bit.rol(\"42\",-32),bit.ror(\"42\",-32)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a34320d0a3a34320d0a3a34320d0a3a34320d0a3a34320d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"42\",1.5),bit.rshift(\"42\",1.5),bit.arshift(\"42\",1.5),bit.rol(\"42\",1.5),bit.ror(\"42\",1.5)}",
+      "client_resp": 2,
+      "wire": "2a350d0a3a3136380d0a3a31300d0a3a31300d0a3a3136380d0a3a2d323134373438333633380d0a"
+    },
+    {
+      "script": "return bit.band(0)",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.band(-1)",
+      "client_resp": 2,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.band(0xff,0xf0,0xaa)",
+      "client_resp": 2,
+      "wire": "3a3136300d0a"
+    },
+    {
+      "script": "return bit.band(2147483648,4294967295)",
+      "client_resp": 2,
+      "wire": "3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return bit.band(1.5,3.5)",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.band(\"15\",7)",
+      "client_resp": 2,
+      "wire": "3a370d0a"
+    },
+    {
+      "script": "return bit.bor(0)",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bor(-1)",
+      "client_resp": 2,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bor(0xff,0xf0,0xaa)",
+      "client_resp": 2,
+      "wire": "3a3235350d0a"
+    },
+    {
+      "script": "return bit.bor(2147483648,4294967295)",
+      "client_resp": 2,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bor(1.5,3.5)",
+      "client_resp": 2,
+      "wire": "3a360d0a"
+    },
+    {
+      "script": "return bit.bor(\"15\",7)",
+      "client_resp": 2,
+      "wire": "3a31350d0a"
+    },
+    {
+      "script": "return bit.bxor(0)",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bxor(-1)",
+      "client_resp": 2,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bxor(0xff,0xf0,0xaa)",
+      "client_resp": 2,
+      "wire": "3a3136350d0a"
+    },
+    {
+      "script": "return bit.bxor(2147483648,4294967295)",
+      "client_resp": 2,
+      "wire": "3a323134373438333634370d0a"
+    },
+    {
+      "script": "return bit.bxor(1.5,3.5)",
+      "client_resp": 2,
+      "wire": "3a360d0a"
+    },
+    {
+      "script": "return bit.bxor(\"15\",7)",
+      "client_resp": 2,
+      "wire": "3a380d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return bit.tobit() end);return {ok,err}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2437330d0a757365725f7363726970743a313a2062616420617267756d656e7420233120746f2027746f6269742720286e756d6265722065787065637465642c20676f74206e6f2076616c7565290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return bit.band() end);return {ok,err}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2437320d0a757365725f7363726970743a313a2062616420617267756d656e7420233120746f202762616e642720286e756d6265722065787065637465642c20676f74206e6f2076616c7565290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return bit.band(1,{}) end);return {ok,err}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2436390d0a757365725f7363726970743a313a2062616420617267756d656e7420233220746f202762616e642720286e756d6265722065787065637465642c20676f74207461626c65290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return bit.lshift(1) end);return {ok,err}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2437340d0a757365725f7363726970743a313a2062616420617267756d656e7420233220746f20276c73686966742720286e756d6265722065787065637465642c20676f74206e6f2076616c7565290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return bit.bor(false) end);return {ok,err}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2437300d0a757365725f7363726970743a313a2062616420617267756d656e7420233120746f2027626f722720286e756d6265722065787065637465642c20676f7420626f6f6c65616e290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return bit.tohex(1,\"bad\") end);return {ok,err}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2437310d0a757365725f7363726970743a313a2062616420617267756d656e7420233220746f2027746f6865782720286e756d6265722065787065637465642c20676f7420737472696e67290d0a"
+    },
+    {
+      "script": "return struct.pack(\">i4\",-123456)",
+      "client_resp": 2,
+      "wire": "24340d0afffe1dc00d0a"
+    },
+    {
+      "script": "return {struct.unpack(\">i4\",struct.pack(\">i4\",-123456))}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a2d3132333435360d0a3a350d0a"
+    },
+    {
+      "script": "return struct.pack(\"<I4\",4294967295)",
+      "client_resp": 2,
+      "wire": "24340d0affffffff0d0a"
+    },
+    {
+      "script": "return {struct.unpack(\"<I4\",struct.pack(\"<I4\",4294967295))}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a343239343936373239350d0a3a350d0a"
+    },
+    {
+      "script": "return struct.pack(\"bB\",-128,255)",
+      "client_resp": 2,
+      "wire": "24320d0a80ff0d0a"
+    },
+    {
+      "script": "return {struct.unpack(\"bB\",struct.pack(\"bB\",-128,255))}",
+      "client_resp": 2,
+      "wire": "2a330d0a3a2d3132380d0a3a3235350d0a3a330d0a"
+    },
+    {
+      "script": "return struct.pack(\">hH\",-32768,65535)",
+      "client_resp": 2,
+      "wire": "24340d0a8000ffff0d0a"
+    },
+    {
+      "script": "return {struct.unpack(\">hH\",struct.pack(\">hH\",-32768,65535))}",
+      "client_resp": 2,
+      "wire": "2a330d0a3a2d33323736380d0a3a36353533350d0a3a350d0a"
+    },
+    {
+      "script": "return struct.pack(\"<i8\",-123456789)",
+      "client_resp": 2,
+      "wire": "24380d0aeb32a4f8ffffffff0d0a"
+    },
+    {
+      "script": "return {struct.unpack(\"<i8\",struct.pack(\"<i8\",-123456789))}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a2d3132333435363738390d0a3a390d0a"
+    },
+    {
+      "script": "return struct.pack(\">fd\",1.5,-3.25)",
+      "client_resp": 2,
+      "wire": "2431320d0a3fc00000c00a0000000000000d0a"
+    },
+    {
+      "script": "return {struct.unpack(\">fd\",struct.pack(\">fd\",1.5,-3.25))}",
+      "client_resp": 2,
+      "wire": "2a330d0a3a310d0a3a2d330d0a3a31330d0a"
+    },
+    {
+      "script": "return struct.pack(\"c3\",\"a\\000b\")",
+      "client_resp": 2,
+      "wire": "24330d0a6100620d0a"
+    },
+    {
+      "script": "return {struct.unpack(\"c3\",struct.pack(\"c3\",\"a\\000b\"))}",
+      "client_resp": 2,
+      "wire": "2a320d0a24330d0a6100620d0a3a340d0a"
+    },
+    {
+      "script": "return struct.pack(\"s\",\"hello\")",
+      "client_resp": 2,
+      "wire": "24360d0a68656c6c6f000d0a"
+    },
+    {
+      "script": "return {struct.unpack(\"s\",struct.pack(\"s\",\"hello\"))}",
+      "client_resp": 2,
+      "wire": "2a320d0a24350d0a68656c6c6f0d0a3a370d0a"
+    },
+    {
+      "script": "return struct.pack(\"!4bxi4\",1,42)",
+      "client_resp": 2,
+      "wire": "24380d0a010000002a0000000d0a"
+    },
+    {
+      "script": "return {struct.unpack(\"!4bxi4\",struct.pack(\"!4bxi4\",1,42))}",
+      "client_resp": 2,
+      "wire": "2a330d0a3a310d0a3a34320d0a3a390d0a"
+    },
+    {
+      "script": "return struct.pack(\"\")",
+      "client_resp": 2,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return {struct.unpack(\"\",struct.pack(\"\"))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a310d0a"
+    },
+    {
+      "script": "return struct.size(\"b\")",
+      "client_resp": 2,
+      "wire": "3a310d0a"
+    },
+    {
+      "script": "return struct.size(\"h\")",
+      "client_resp": 2,
+      "wire": "3a320d0a"
+    },
+    {
+      "script": "return struct.size(\"l\")",
+      "client_resp": 2,
+      "wire": "3a380d0a"
+    },
+    {
+      "script": "return struct.size(\"T\")",
+      "client_resp": 2,
+      "wire": "3a380d0a"
+    },
+    {
+      "script": "return struct.size(\"i8\")",
+      "client_resp": 2,
+      "wire": "3a380d0a"
+    },
+    {
+      "script": "return struct.size(\"I2\")",
+      "client_resp": 2,
+      "wire": "3a320d0a"
+    },
+    {
+      "script": "return struct.size(\"f\")",
+      "client_resp": 2,
+      "wire": "3a340d0a"
+    },
+    {
+      "script": "return struct.size(\"d\")",
+      "client_resp": 2,
+      "wire": "3a380d0a"
+    },
+    {
+      "script": "return struct.size(\"c3\")",
+      "client_resp": 2,
+      "wire": "3a330d0a"
+    },
+    {
+      "script": "return struct.size(\"!4bi4\")",
+      "client_resp": 2,
+      "wire": "3a380d0a"
+    },
+    {
+      "script": "return struct.size(\">bxi4\")",
+      "client_resp": 2,
+      "wire": "3a360d0a"
+    },
+    {
+      "script": "return struct.size(\"\")",
+      "client_resp": 2,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return struct.pack(\"?\",1) end);return {ok,err}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2436380d0a757365725f7363726970743a313a2062616420617267756d656e7420233120746f20277061636b272028696e76616c696420666f726d6174206f7074696f6e20273f27290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return struct.unpack(\"i4\",\"\") end);return {ok,err}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2436360d0a757365725f7363726970743a313a2062616420617267756d656e7420233220746f2027756e7061636b2720286461746120737472696e6720746f6f2073686f7274290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return struct.pack(\"c4\",\"x\") end);return {ok,err}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2435390d0a757365725f7363726970743a313a2062616420617267756d656e7420233320746f20277061636b272028737472696e6720746f6f2073686f7274290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return struct.size(\"s\") end);return {ok,err}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2437310d0a757365725f7363726970743a313a2062616420617267756d656e7420233120746f202773697a652720286f7074696f6e2027732720686173206e6f2066697865642073697a65290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return struct.pack(\"!3i4\",1) end);return {ok,err}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2434360d0a757365725f7363726970743a313a20616c69676e6d656e742033206973206e6f74206120706f776572206f6620320d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return struct.unpack(\"s\",\"abc\") end);return {ok,err}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2434300d0a757365725f7363726970743a313a20756e66696e697368656420737472696e6720696e20646174610d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return struct.pack(\"B\") end);return {ok,err}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2436370d0a757365725f7363726970743a313a2062616420617267756d656e7420233220746f20277061636b2720286e756d6265722065787065637465642c20676f74206e696c290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return struct.pack(\"c1\",false) end);return {ok,err}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2437310d0a757365725f7363726970743a313a2062616420617267756d656e7420233220746f20277061636b272028737472696e672065787065637465642c20676f7420626f6f6c65616e290d0a"
+    },
+    {
+      "script": "return tostring(struct.unpack('d',struct.pack('d',1.25)))",
+      "client_resp": 2,
+      "wire": "24340d0a312e32350d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() bit.tobit=nil end);return {ok,string.find(err,'readonly table',1,true)~=nil}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() rawset(struct,'pack',nil) end);return {ok,string.find(err,'readonly table',1,true)~=nil}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a3a310d0a"
+    },
+    {
+      "script": "return bit.tobit(0)",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bnot(0)",
+      "client_resp": 3,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bswap(0)",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.tohex(0,0)",
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(0,1)",
+      "client_resp": 3,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return bit.tohex(0,4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0,8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0,9)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0,-4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0,-8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0,-2147483648)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0,0),bit.rshift(0,0),bit.arshift(0,0),bit.rol(0,0),bit.ror(0,0)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0,1),bit.rshift(0,1),bit.arshift(0,1),bit.rol(0,1),bit.ror(0,1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0,31),bit.rshift(0,31),bit.arshift(0,31),bit.rol(0,31),bit.ror(0,31)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0,32),bit.rshift(0,32),bit.arshift(0,32),bit.rol(0,32),bit.ror(0,32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0,33),bit.rshift(0,33),bit.arshift(0,33),bit.rol(0,33),bit.ror(0,33)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0,-1),bit.rshift(0,-1),bit.arshift(0,-1),bit.rol(0,-1),bit.ror(0,-1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0,-32),bit.rshift(0,-32),bit.arshift(0,-32),bit.rol(0,-32),bit.ror(0,-32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0,1.5),bit.rshift(0,1.5),bit.arshift(0,1.5),bit.rol(0,1.5),bit.ror(0,1.5)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return bit.tobit(1)",
+      "client_resp": 3,
+      "wire": "3a310d0a"
+    },
+    {
+      "script": "return bit.bnot(1)",
+      "client_resp": 3,
+      "wire": "3a2d320d0a"
+    },
+    {
+      "script": "return bit.bswap(1)",
+      "client_resp": 3,
+      "wire": "3a31363737373231360d0a"
+    },
+    {
+      "script": "return bit.tohex(1,0)",
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(1,1)",
+      "client_resp": 3,
+      "wire": "24310d0a310d0a"
+    },
+    {
+      "script": "return bit.tohex(1,4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030310d0a"
+    },
+    {
+      "script": "return bit.tohex(1,8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030310d0a"
+    },
+    {
+      "script": "return bit.tohex(1,9)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030310d0a"
+    },
+    {
+      "script": "return bit.tohex(1,-4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030310d0a"
+    },
+    {
+      "script": "return bit.tohex(1,-8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030310d0a"
+    },
+    {
+      "script": "return bit.tohex(1,-2147483648)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030310d0a"
+    },
+    {
+      "script": "return {bit.lshift(1,0),bit.rshift(1,0),bit.arshift(1,0),bit.rol(1,0),bit.ror(1,0)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a310d0a3a310d0a3a310d0a3a310d0a3a310d0a"
+    },
+    {
+      "script": "return {bit.lshift(1,1),bit.rshift(1,1),bit.arshift(1,1),bit.rol(1,1),bit.ror(1,1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a320d0a3a300d0a3a300d0a3a320d0a3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return {bit.lshift(1,31),bit.rshift(1,31),bit.arshift(1,31),bit.rol(1,31),bit.ror(1,31)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a300d0a3a300d0a3a2d323134373438333634380d0a3a320d0a"
+    },
+    {
+      "script": "return {bit.lshift(1,32),bit.rshift(1,32),bit.arshift(1,32),bit.rol(1,32),bit.ror(1,32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a310d0a3a310d0a3a310d0a3a310d0a3a310d0a"
+    },
+    {
+      "script": "return {bit.lshift(1,33),bit.rshift(1,33),bit.arshift(1,33),bit.rol(1,33),bit.ror(1,33)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a320d0a3a300d0a3a300d0a3a320d0a3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return {bit.lshift(1,-1),bit.rshift(1,-1),bit.arshift(1,-1),bit.rol(1,-1),bit.ror(1,-1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a300d0a3a300d0a3a2d323134373438333634380d0a3a320d0a"
+    },
+    {
+      "script": "return {bit.lshift(1,-32),bit.rshift(1,-32),bit.arshift(1,-32),bit.rol(1,-32),bit.ror(1,-32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a310d0a3a310d0a3a310d0a3a310d0a3a310d0a"
+    },
+    {
+      "script": "return {bit.lshift(1,1.5),bit.rshift(1,1.5),bit.arshift(1,1.5),bit.rol(1,1.5),bit.ror(1,1.5)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a340d0a3a300d0a3a300d0a3a340d0a3a313037333734313832340d0a"
+    },
+    {
+      "script": "return bit.tobit(-1)",
+      "client_resp": 3,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bnot(-1)",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bswap(-1)",
+      "client_resp": 3,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.tohex(-1,0)",
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(-1,1)",
+      "client_resp": 3,
+      "wire": "24310d0a660d0a"
+    },
+    {
+      "script": "return bit.tohex(-1,4)",
+      "client_resp": 3,
+      "wire": "24340d0a666666660d0a"
+    },
+    {
+      "script": "return bit.tohex(-1,8)",
+      "client_resp": 3,
+      "wire": "24380d0a66666666666666660d0a"
+    },
+    {
+      "script": "return bit.tohex(-1,9)",
+      "client_resp": 3,
+      "wire": "24380d0a66666666666666660d0a"
+    },
+    {
+      "script": "return bit.tohex(-1,-4)",
+      "client_resp": 3,
+      "wire": "24340d0a464646460d0a"
+    },
+    {
+      "script": "return bit.tohex(-1,-8)",
+      "client_resp": 3,
+      "wire": "24380d0a46464646464646460d0a"
+    },
+    {
+      "script": "return bit.tohex(-1,-2147483648)",
+      "client_resp": 3,
+      "wire": "24380d0a46464646464646460d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1,0),bit.rshift(-1,0),bit.arshift(-1,0),bit.rol(-1,0),bit.ror(-1,0)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1,1),bit.rshift(-1,1),bit.arshift(-1,1),bit.rol(-1,1),bit.ror(-1,1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d320d0a3a323134373438333634370d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1,31),bit.rshift(-1,31),bit.arshift(-1,31),bit.rol(-1,31),bit.ror(-1,31)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1,32),bit.rshift(-1,32),bit.arshift(-1,32),bit.rol(-1,32),bit.ror(-1,32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1,33),bit.rshift(-1,33),bit.arshift(-1,33),bit.rol(-1,33),bit.ror(-1,33)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d320d0a3a323134373438333634370d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1,-1),bit.rshift(-1,-1),bit.arshift(-1,-1),bit.rol(-1,-1),bit.ror(-1,-1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1,-32),bit.rshift(-1,-32),bit.arshift(-1,-32),bit.rol(-1,-32),bit.ror(-1,-32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1,1.5),bit.rshift(-1,1.5),bit.arshift(-1,1.5),bit.rol(-1,1.5),bit.ror(-1,1.5)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d340d0a3a313037333734313832330d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return bit.tobit(2147483647)",
+      "client_resp": 3,
+      "wire": "3a323134373438333634370d0a"
+    },
+    {
+      "script": "return bit.bnot(2147483647)",
+      "client_resp": 3,
+      "wire": "3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return bit.bswap(2147483647)",
+      "client_resp": 3,
+      "wire": "3a2d3132390d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483647,0)",
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483647,1)",
+      "client_resp": 3,
+      "wire": "24310d0a660d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483647,4)",
+      "client_resp": 3,
+      "wire": "24340d0a666666660d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483647,8)",
+      "client_resp": 3,
+      "wire": "24380d0a37666666666666660d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483647,9)",
+      "client_resp": 3,
+      "wire": "24380d0a37666666666666660d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483647,-4)",
+      "client_resp": 3,
+      "wire": "24340d0a464646460d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483647,-8)",
+      "client_resp": 3,
+      "wire": "24380d0a37464646464646460d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483647,-2147483648)",
+      "client_resp": 3,
+      "wire": "24380d0a37464646464646460d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483647,0),bit.rshift(2147483647,0),bit.arshift(2147483647,0),bit.rol(2147483647,0),bit.ror(2147483647,0)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a323134373438333634370d0a3a323134373438333634370d0a3a323134373438333634370d0a3a323134373438333634370d0a3a323134373438333634370d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483647,1),bit.rshift(2147483647,1),bit.arshift(2147483647,1),bit.rol(2147483647,1),bit.ror(2147483647,1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d320d0a3a313037333734313832330d0a3a313037333734313832330d0a3a2d320d0a3a2d313037333734313832350d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483647,31),bit.rshift(2147483647,31),bit.arshift(2147483647,31),bit.rol(2147483647,31),bit.ror(2147483647,31)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a300d0a3a300d0a3a2d313037333734313832350d0a3a2d320d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483647,32),bit.rshift(2147483647,32),bit.arshift(2147483647,32),bit.rol(2147483647,32),bit.ror(2147483647,32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a323134373438333634370d0a3a323134373438333634370d0a3a323134373438333634370d0a3a323134373438333634370d0a3a323134373438333634370d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483647,33),bit.rshift(2147483647,33),bit.arshift(2147483647,33),bit.rol(2147483647,33),bit.ror(2147483647,33)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d320d0a3a313037333734313832330d0a3a313037333734313832330d0a3a2d320d0a3a2d313037333734313832350d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483647,-1),bit.rshift(2147483647,-1),bit.arshift(2147483647,-1),bit.rol(2147483647,-1),bit.ror(2147483647,-1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a300d0a3a300d0a3a2d313037333734313832350d0a3a2d320d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483647,-32),bit.rshift(2147483647,-32),bit.arshift(2147483647,-32),bit.rol(2147483647,-32),bit.ror(2147483647,-32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a323134373438333634370d0a3a323134373438333634370d0a3a323134373438333634370d0a3a323134373438333634370d0a3a323134373438333634370d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483647,1.5),bit.rshift(2147483647,1.5),bit.arshift(2147483647,1.5),bit.rol(2147483647,1.5),bit.ror(2147483647,1.5)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d340d0a3a3533363837303931310d0a3a3533363837303931310d0a3a2d330d0a3a2d3533363837303931330d0a"
+    },
+    {
+      "script": "return bit.tobit(2147483648)",
+      "client_resp": 3,
+      "wire": "3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return bit.bnot(2147483648)",
+      "client_resp": 3,
+      "wire": "3a323134373438333634370d0a"
+    },
+    {
+      "script": "return bit.bswap(2147483648)",
+      "client_resp": 3,
+      "wire": "3a3132380d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483648,0)",
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483648,1)",
+      "client_resp": 3,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483648,4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483648,8)",
+      "client_resp": 3,
+      "wire": "24380d0a38303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483648,9)",
+      "client_resp": 3,
+      "wire": "24380d0a38303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483648,-4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483648,-8)",
+      "client_resp": 3,
+      "wire": "24380d0a38303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(2147483648,-2147483648)",
+      "client_resp": 3,
+      "wire": "24380d0a38303030303030300d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483648,0),bit.rshift(2147483648,0),bit.arshift(2147483648,0),bit.rol(2147483648,0),bit.ror(2147483648,0)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483648,1),bit.rshift(2147483648,1),bit.arshift(2147483648,1),bit.rol(2147483648,1),bit.ror(2147483648,1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a313037333734313832340d0a3a2d313037333734313832340d0a3a310d0a3a313037333734313832340d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483648,31),bit.rshift(2147483648,31),bit.arshift(2147483648,31),bit.rol(2147483648,31),bit.ror(2147483648,31)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a310d0a3a2d310d0a3a313037333734313832340d0a3a310d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483648,32),bit.rshift(2147483648,32),bit.arshift(2147483648,32),bit.rol(2147483648,32),bit.ror(2147483648,32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483648,33),bit.rshift(2147483648,33),bit.arshift(2147483648,33),bit.rol(2147483648,33),bit.ror(2147483648,33)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a313037333734313832340d0a3a2d313037333734313832340d0a3a310d0a3a313037333734313832340d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483648,-1),bit.rshift(2147483648,-1),bit.arshift(2147483648,-1),bit.rol(2147483648,-1),bit.ror(2147483648,-1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a310d0a3a2d310d0a3a313037333734313832340d0a3a310d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483648,-32),bit.rshift(2147483648,-32),bit.arshift(2147483648,-32),bit.rol(2147483648,-32),bit.ror(2147483648,-32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return {bit.lshift(2147483648,1.5),bit.rshift(2147483648,1.5),bit.arshift(2147483648,1.5),bit.rol(2147483648,1.5),bit.ror(2147483648,1.5)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a3533363837303931320d0a3a2d3533363837303931320d0a3a320d0a3a3533363837303931320d0a"
+    },
+    {
+      "script": "return bit.tobit(4294967295)",
+      "client_resp": 3,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bnot(4294967295)",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bswap(4294967295)",
+      "client_resp": 3,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967295,0)",
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967295,1)",
+      "client_resp": 3,
+      "wire": "24310d0a660d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967295,4)",
+      "client_resp": 3,
+      "wire": "24340d0a666666660d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967295,8)",
+      "client_resp": 3,
+      "wire": "24380d0a66666666666666660d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967295,9)",
+      "client_resp": 3,
+      "wire": "24380d0a66666666666666660d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967295,-4)",
+      "client_resp": 3,
+      "wire": "24340d0a464646460d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967295,-8)",
+      "client_resp": 3,
+      "wire": "24380d0a46464646464646460d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967295,-2147483648)",
+      "client_resp": 3,
+      "wire": "24380d0a46464646464646460d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967295,0),bit.rshift(4294967295,0),bit.arshift(4294967295,0),bit.rol(4294967295,0),bit.ror(4294967295,0)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967295,1),bit.rshift(4294967295,1),bit.arshift(4294967295,1),bit.rol(4294967295,1),bit.ror(4294967295,1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d320d0a3a323134373438333634370d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967295,31),bit.rshift(4294967295,31),bit.arshift(4294967295,31),bit.rol(4294967295,31),bit.ror(4294967295,31)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967295,32),bit.rshift(4294967295,32),bit.arshift(4294967295,32),bit.rol(4294967295,32),bit.ror(4294967295,32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967295,33),bit.rshift(4294967295,33),bit.arshift(4294967295,33),bit.rol(4294967295,33),bit.ror(4294967295,33)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d320d0a3a323134373438333634370d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967295,-1),bit.rshift(4294967295,-1),bit.arshift(4294967295,-1),bit.rol(4294967295,-1),bit.ror(4294967295,-1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967295,-32),bit.rshift(4294967295,-32),bit.arshift(4294967295,-32),bit.rol(4294967295,-32),bit.ror(4294967295,-32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967295,1.5),bit.rshift(4294967295,1.5),bit.arshift(4294967295,1.5),bit.rol(4294967295,1.5),bit.ror(4294967295,1.5)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d340d0a3a313037333734313832330d0a3a2d310d0a3a2d310d0a3a2d310d0a"
+    },
+    {
+      "script": "return bit.tobit(4294967296)",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bnot(4294967296)",
+      "client_resp": 3,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bswap(4294967296)",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967296,0)",
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967296,1)",
+      "client_resp": 3,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967296,4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967296,8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967296,9)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967296,-4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967296,-8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(4294967296,-2147483648)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967296,0),bit.rshift(4294967296,0),bit.arshift(4294967296,0),bit.rol(4294967296,0),bit.ror(4294967296,0)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967296,1),bit.rshift(4294967296,1),bit.arshift(4294967296,1),bit.rol(4294967296,1),bit.ror(4294967296,1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967296,31),bit.rshift(4294967296,31),bit.arshift(4294967296,31),bit.rol(4294967296,31),bit.ror(4294967296,31)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967296,32),bit.rshift(4294967296,32),bit.arshift(4294967296,32),bit.rol(4294967296,32),bit.ror(4294967296,32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967296,33),bit.rshift(4294967296,33),bit.arshift(4294967296,33),bit.rol(4294967296,33),bit.ror(4294967296,33)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967296,-1),bit.rshift(4294967296,-1),bit.arshift(4294967296,-1),bit.rol(4294967296,-1),bit.ror(4294967296,-1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967296,-32),bit.rshift(4294967296,-32),bit.arshift(4294967296,-32),bit.rol(4294967296,-32),bit.ror(4294967296,-32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(4294967296,1.5),bit.rshift(4294967296,1.5),bit.arshift(4294967296,1.5),bit.rol(4294967296,1.5),bit.ror(4294967296,1.5)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return bit.tobit(0.5)",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bnot(0.5)",
+      "client_resp": 3,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bswap(0.5)",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.tohex(0.5,0)",
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(0.5,1)",
+      "client_resp": 3,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return bit.tohex(0.5,4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0.5,8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0.5,9)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0.5,-4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0.5,-8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0.5,-2147483648)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0.5,0),bit.rshift(0.5,0),bit.arshift(0.5,0),bit.rol(0.5,0),bit.ror(0.5,0)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0.5,1),bit.rshift(0.5,1),bit.arshift(0.5,1),bit.rol(0.5,1),bit.ror(0.5,1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0.5,31),bit.rshift(0.5,31),bit.arshift(0.5,31),bit.rol(0.5,31),bit.ror(0.5,31)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0.5,32),bit.rshift(0.5,32),bit.arshift(0.5,32),bit.rol(0.5,32),bit.ror(0.5,32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0.5,33),bit.rshift(0.5,33),bit.arshift(0.5,33),bit.rol(0.5,33),bit.ror(0.5,33)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0.5,-1),bit.rshift(0.5,-1),bit.arshift(0.5,-1),bit.rol(0.5,-1),bit.ror(0.5,-1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0.5,-32),bit.rshift(0.5,-32),bit.arshift(0.5,-32),bit.rol(0.5,-32),bit.ror(0.5,-32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0.5,1.5),bit.rshift(0.5,1.5),bit.arshift(0.5,1.5),bit.rol(0.5,1.5),bit.ror(0.5,1.5)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return bit.tobit(1.5)",
+      "client_resp": 3,
+      "wire": "3a320d0a"
+    },
+    {
+      "script": "return bit.bnot(1.5)",
+      "client_resp": 3,
+      "wire": "3a2d330d0a"
+    },
+    {
+      "script": "return bit.bswap(1.5)",
+      "client_resp": 3,
+      "wire": "3a33333535343433320d0a"
+    },
+    {
+      "script": "return bit.tohex(1.5,0)",
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(1.5,1)",
+      "client_resp": 3,
+      "wire": "24310d0a320d0a"
+    },
+    {
+      "script": "return bit.tohex(1.5,4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(1.5,8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(1.5,9)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(1.5,-4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(1.5,-8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(1.5,-2147483648)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030320d0a"
+    },
+    {
+      "script": "return {bit.lshift(1.5,0),bit.rshift(1.5,0),bit.arshift(1.5,0),bit.rol(1.5,0),bit.ror(1.5,0)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a320d0a3a320d0a3a320d0a3a320d0a3a320d0a"
+    },
+    {
+      "script": "return {bit.lshift(1.5,1),bit.rshift(1.5,1),bit.arshift(1.5,1),bit.rol(1.5,1),bit.ror(1.5,1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a340d0a3a310d0a3a310d0a3a340d0a3a310d0a"
+    },
+    {
+      "script": "return {bit.lshift(1.5,31),bit.rshift(1.5,31),bit.arshift(1.5,31),bit.rol(1.5,31),bit.ror(1.5,31)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a310d0a3a340d0a"
+    },
+    {
+      "script": "return {bit.lshift(1.5,32),bit.rshift(1.5,32),bit.arshift(1.5,32),bit.rol(1.5,32),bit.ror(1.5,32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a320d0a3a320d0a3a320d0a3a320d0a3a320d0a"
+    },
+    {
+      "script": "return {bit.lshift(1.5,33),bit.rshift(1.5,33),bit.arshift(1.5,33),bit.rol(1.5,33),bit.ror(1.5,33)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a340d0a3a310d0a3a310d0a3a340d0a3a310d0a"
+    },
+    {
+      "script": "return {bit.lshift(1.5,-1),bit.rshift(1.5,-1),bit.arshift(1.5,-1),bit.rol(1.5,-1),bit.ror(1.5,-1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a310d0a3a340d0a"
+    },
+    {
+      "script": "return {bit.lshift(1.5,-32),bit.rshift(1.5,-32),bit.arshift(1.5,-32),bit.rol(1.5,-32),bit.ror(1.5,-32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a320d0a3a320d0a3a320d0a3a320d0a3a320d0a"
+    },
+    {
+      "script": "return {bit.lshift(1.5,1.5),bit.rshift(1.5,1.5),bit.arshift(1.5,1.5),bit.rol(1.5,1.5),bit.ror(1.5,1.5)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a380d0a3a300d0a3a300d0a3a380d0a3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return bit.tobit(2.5)",
+      "client_resp": 3,
+      "wire": "3a320d0a"
+    },
+    {
+      "script": "return bit.bnot(2.5)",
+      "client_resp": 3,
+      "wire": "3a2d330d0a"
+    },
+    {
+      "script": "return bit.bswap(2.5)",
+      "client_resp": 3,
+      "wire": "3a33333535343433320d0a"
+    },
+    {
+      "script": "return bit.tohex(2.5,0)",
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(2.5,1)",
+      "client_resp": 3,
+      "wire": "24310d0a320d0a"
+    },
+    {
+      "script": "return bit.tohex(2.5,4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(2.5,8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(2.5,9)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(2.5,-4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(2.5,-8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030320d0a"
+    },
+    {
+      "script": "return bit.tohex(2.5,-2147483648)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030320d0a"
+    },
+    {
+      "script": "return {bit.lshift(2.5,0),bit.rshift(2.5,0),bit.arshift(2.5,0),bit.rol(2.5,0),bit.ror(2.5,0)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a320d0a3a320d0a3a320d0a3a320d0a3a320d0a"
+    },
+    {
+      "script": "return {bit.lshift(2.5,1),bit.rshift(2.5,1),bit.arshift(2.5,1),bit.rol(2.5,1),bit.ror(2.5,1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a340d0a3a310d0a3a310d0a3a340d0a3a310d0a"
+    },
+    {
+      "script": "return {bit.lshift(2.5,31),bit.rshift(2.5,31),bit.arshift(2.5,31),bit.rol(2.5,31),bit.ror(2.5,31)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a310d0a3a340d0a"
+    },
+    {
+      "script": "return {bit.lshift(2.5,32),bit.rshift(2.5,32),bit.arshift(2.5,32),bit.rol(2.5,32),bit.ror(2.5,32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a320d0a3a320d0a3a320d0a3a320d0a3a320d0a"
+    },
+    {
+      "script": "return {bit.lshift(2.5,33),bit.rshift(2.5,33),bit.arshift(2.5,33),bit.rol(2.5,33),bit.ror(2.5,33)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a340d0a3a310d0a3a310d0a3a340d0a3a310d0a"
+    },
+    {
+      "script": "return {bit.lshift(2.5,-1),bit.rshift(2.5,-1),bit.arshift(2.5,-1),bit.rol(2.5,-1),bit.ror(2.5,-1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a310d0a3a340d0a"
+    },
+    {
+      "script": "return {bit.lshift(2.5,-32),bit.rshift(2.5,-32),bit.arshift(2.5,-32),bit.rol(2.5,-32),bit.ror(2.5,-32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a320d0a3a320d0a3a320d0a3a320d0a3a320d0a"
+    },
+    {
+      "script": "return {bit.lshift(2.5,1.5),bit.rshift(2.5,1.5),bit.arshift(2.5,1.5),bit.rol(2.5,1.5),bit.ror(2.5,1.5)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a380d0a3a300d0a3a300d0a3a380d0a3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return bit.tobit(-1.5)",
+      "client_resp": 3,
+      "wire": "3a2d320d0a"
+    },
+    {
+      "script": "return bit.bnot(-1.5)",
+      "client_resp": 3,
+      "wire": "3a310d0a"
+    },
+    {
+      "script": "return bit.bswap(-1.5)",
+      "client_resp": 3,
+      "wire": "3a2d31363737373231370d0a"
+    },
+    {
+      "script": "return bit.tohex(-1.5,0)",
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(-1.5,1)",
+      "client_resp": 3,
+      "wire": "24310d0a650d0a"
+    },
+    {
+      "script": "return bit.tohex(-1.5,4)",
+      "client_resp": 3,
+      "wire": "24340d0a666666650d0a"
+    },
+    {
+      "script": "return bit.tohex(-1.5,8)",
+      "client_resp": 3,
+      "wire": "24380d0a66666666666666650d0a"
+    },
+    {
+      "script": "return bit.tohex(-1.5,9)",
+      "client_resp": 3,
+      "wire": "24380d0a66666666666666650d0a"
+    },
+    {
+      "script": "return bit.tohex(-1.5,-4)",
+      "client_resp": 3,
+      "wire": "24340d0a464646450d0a"
+    },
+    {
+      "script": "return bit.tohex(-1.5,-8)",
+      "client_resp": 3,
+      "wire": "24380d0a46464646464646450d0a"
+    },
+    {
+      "script": "return bit.tohex(-1.5,-2147483648)",
+      "client_resp": 3,
+      "wire": "24380d0a46464646464646450d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1.5,0),bit.rshift(-1.5,0),bit.arshift(-1.5,0),bit.rol(-1.5,0),bit.ror(-1.5,0)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d320d0a3a2d320d0a3a2d320d0a3a2d320d0a3a2d320d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1.5,1),bit.rshift(-1.5,1),bit.arshift(-1.5,1),bit.rol(-1.5,1),bit.ror(-1.5,1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d340d0a3a323134373438333634370d0a3a2d310d0a3a2d330d0a3a323134373438333634370d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1.5,31),bit.rshift(-1.5,31),bit.arshift(-1.5,31),bit.rol(-1.5,31),bit.ror(-1.5,31)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a310d0a3a2d310d0a3a323134373438333634370d0a3a2d330d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1.5,32),bit.rshift(-1.5,32),bit.arshift(-1.5,32),bit.rol(-1.5,32),bit.ror(-1.5,32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d320d0a3a2d320d0a3a2d320d0a3a2d320d0a3a2d320d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1.5,33),bit.rshift(-1.5,33),bit.arshift(-1.5,33),bit.rol(-1.5,33),bit.ror(-1.5,33)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d340d0a3a323134373438333634370d0a3a2d310d0a3a2d330d0a3a323134373438333634370d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1.5,-1),bit.rshift(-1.5,-1),bit.arshift(-1.5,-1),bit.rol(-1.5,-1),bit.ror(-1.5,-1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a310d0a3a2d310d0a3a323134373438333634370d0a3a2d330d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1.5,-32),bit.rshift(-1.5,-32),bit.arshift(-1.5,-32),bit.rol(-1.5,-32),bit.ror(-1.5,-32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d320d0a3a2d320d0a3a2d320d0a3a2d320d0a3a2d320d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1.5,1.5),bit.rshift(-1.5,1.5),bit.arshift(-1.5,1.5),bit.rol(-1.5,1.5),bit.ror(-1.5,1.5)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d380d0a3a313037333734313832330d0a3a2d310d0a3a2d350d0a3a2d313037333734313832350d0a"
+    },
+    {
+      "script": "return bit.tobit(1e20)",
+      "client_resp": 3,
+      "wire": "3a323032353136333834300d0a"
+    },
+    {
+      "script": "return bit.bnot(1e20)",
+      "client_resp": 3,
+      "wire": "3a2d323032353136333834310d0a"
+    },
+    {
+      "script": "return bit.bswap(1e20)",
+      "client_resp": 3,
+      "wire": "3a313038323936333332300d0a"
+    },
+    {
+      "script": "return bit.tohex(1e20,0)",
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(1e20,1)",
+      "client_resp": 3,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return bit.tohex(1e20,4)",
+      "client_resp": 3,
+      "wire": "24340d0a386334300d0a"
+    },
+    {
+      "script": "return bit.tohex(1e20,8)",
+      "client_resp": 3,
+      "wire": "24380d0a37386235386334300d0a"
+    },
+    {
+      "script": "return bit.tohex(1e20,9)",
+      "client_resp": 3,
+      "wire": "24380d0a37386235386334300d0a"
+    },
+    {
+      "script": "return bit.tohex(1e20,-4)",
+      "client_resp": 3,
+      "wire": "24340d0a384334300d0a"
+    },
+    {
+      "script": "return bit.tohex(1e20,-8)",
+      "client_resp": 3,
+      "wire": "24380d0a37384235384334300d0a"
+    },
+    {
+      "script": "return bit.tohex(1e20,-2147483648)",
+      "client_resp": 3,
+      "wire": "24380d0a37384235384334300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1e20,0),bit.rshift(1e20,0),bit.arshift(1e20,0),bit.rol(1e20,0),bit.ror(1e20,0)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a323032353136333834300d0a3a323032353136333834300d0a3a323032353136333834300d0a3a323032353136333834300d0a3a323032353136333834300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1e20,1),bit.rshift(1e20,1),bit.arshift(1e20,1),bit.rol(1e20,1),bit.ror(1e20,1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d3234343633393631360d0a3a313031323538313932300d0a3a313031323538313932300d0a3a2d3234343633393631360d0a3a313031323538313932300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1e20,31),bit.rshift(1e20,31),bit.arshift(1e20,31),bit.rol(1e20,31),bit.ror(1e20,31)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a313031323538313932300d0a3a2d3234343633393631360d0a"
+    },
+    {
+      "script": "return {bit.lshift(1e20,32),bit.rshift(1e20,32),bit.arshift(1e20,32),bit.rol(1e20,32),bit.ror(1e20,32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a323032353136333834300d0a3a323032353136333834300d0a3a323032353136333834300d0a3a323032353136333834300d0a3a323032353136333834300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1e20,33),bit.rshift(1e20,33),bit.arshift(1e20,33),bit.rol(1e20,33),bit.ror(1e20,33)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d3234343633393631360d0a3a313031323538313932300d0a3a313031323538313932300d0a3a2d3234343633393631360d0a3a313031323538313932300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1e20,-1),bit.rshift(1e20,-1),bit.arshift(1e20,-1),bit.rol(1e20,-1),bit.ror(1e20,-1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a313031323538313932300d0a3a2d3234343633393631360d0a"
+    },
+    {
+      "script": "return {bit.lshift(1e20,-32),bit.rshift(1e20,-32),bit.arshift(1e20,-32),bit.rol(1e20,-32),bit.ror(1e20,-32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a323032353136333834300d0a3a323032353136333834300d0a3a323032353136333834300d0a3a323032353136333834300d0a3a323032353136333834300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1e20,1.5),bit.rshift(1e20,1.5),bit.arshift(1e20,1.5),bit.rol(1e20,1.5),bit.ror(1e20,1.5)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d3438393237393233320d0a3a3530363239303936300d0a3a3530363239303936300d0a3a2d3438393237393233310d0a3a3530363239303936300d0a"
+    },
+    {
+      "script": "return bit.tobit(0/0)",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bnot(0/0)",
+      "client_resp": 3,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bswap(0/0)",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.tohex(0/0,0)",
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(0/0,1)",
+      "client_resp": 3,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return bit.tohex(0/0,4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0/0,8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0/0,9)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0/0,-4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0/0,-8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(0/0,-2147483648)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0/0,0),bit.rshift(0/0,0),bit.arshift(0/0,0),bit.rol(0/0,0),bit.ror(0/0,0)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0/0,1),bit.rshift(0/0,1),bit.arshift(0/0,1),bit.rol(0/0,1),bit.ror(0/0,1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0/0,31),bit.rshift(0/0,31),bit.arshift(0/0,31),bit.rol(0/0,31),bit.ror(0/0,31)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0/0,32),bit.rshift(0/0,32),bit.arshift(0/0,32),bit.rol(0/0,32),bit.ror(0/0,32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0/0,33),bit.rshift(0/0,33),bit.arshift(0/0,33),bit.rol(0/0,33),bit.ror(0/0,33)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0/0,-1),bit.rshift(0/0,-1),bit.arshift(0/0,-1),bit.rol(0/0,-1),bit.ror(0/0,-1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0/0,-32),bit.rshift(0/0,-32),bit.arshift(0/0,-32),bit.rol(0/0,-32),bit.ror(0/0,-32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(0/0,1.5),bit.rshift(0/0,1.5),bit.arshift(0/0,1.5),bit.rol(0/0,1.5),bit.ror(0/0,1.5)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return bit.tobit(1/0)",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bnot(1/0)",
+      "client_resp": 3,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bswap(1/0)",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.tohex(1/0,0)",
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(1/0,1)",
+      "client_resp": 3,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return bit.tohex(1/0,4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(1/0,8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(1/0,9)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(1/0,-4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(1/0,-8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(1/0,-2147483648)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1/0,0),bit.rshift(1/0,0),bit.arshift(1/0,0),bit.rol(1/0,0),bit.ror(1/0,0)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1/0,1),bit.rshift(1/0,1),bit.arshift(1/0,1),bit.rol(1/0,1),bit.ror(1/0,1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1/0,31),bit.rshift(1/0,31),bit.arshift(1/0,31),bit.rol(1/0,31),bit.ror(1/0,31)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1/0,32),bit.rshift(1/0,32),bit.arshift(1/0,32),bit.rol(1/0,32),bit.ror(1/0,32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1/0,33),bit.rshift(1/0,33),bit.arshift(1/0,33),bit.rol(1/0,33),bit.ror(1/0,33)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1/0,-1),bit.rshift(1/0,-1),bit.arshift(1/0,-1),bit.rol(1/0,-1),bit.ror(1/0,-1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1/0,-32),bit.rshift(1/0,-32),bit.arshift(1/0,-32),bit.rol(1/0,-32),bit.ror(1/0,-32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(1/0,1.5),bit.rshift(1/0,1.5),bit.arshift(1/0,1.5),bit.rol(1/0,1.5),bit.ror(1/0,1.5)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return bit.tobit(-1/0)",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bnot(-1/0)",
+      "client_resp": 3,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bswap(-1/0)",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.tohex(-1/0,0)",
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(-1/0,1)",
+      "client_resp": 3,
+      "wire": "24310d0a300d0a"
+    },
+    {
+      "script": "return bit.tohex(-1/0,4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(-1/0,8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(-1/0,9)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(-1/0,-4)",
+      "client_resp": 3,
+      "wire": "24340d0a303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(-1/0,-8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return bit.tohex(-1/0,-2147483648)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303030300d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1/0,0),bit.rshift(-1/0,0),bit.arshift(-1/0,0),bit.rol(-1/0,0),bit.ror(-1/0,0)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1/0,1),bit.rshift(-1/0,1),bit.arshift(-1/0,1),bit.rol(-1/0,1),bit.ror(-1/0,1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1/0,31),bit.rshift(-1/0,31),bit.arshift(-1/0,31),bit.rol(-1/0,31),bit.ror(-1/0,31)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1/0,32),bit.rshift(-1/0,32),bit.arshift(-1/0,32),bit.rol(-1/0,32),bit.ror(-1/0,32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1/0,33),bit.rshift(-1/0,33),bit.arshift(-1/0,33),bit.rol(-1/0,33),bit.ror(-1/0,33)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1/0,-1),bit.rshift(-1/0,-1),bit.arshift(-1/0,-1),bit.rol(-1/0,-1),bit.ror(-1/0,-1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1/0,-32),bit.rshift(-1/0,-32),bit.arshift(-1/0,-32),bit.rol(-1/0,-32),bit.ror(-1/0,-32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return {bit.lshift(-1/0,1.5),bit.rshift(-1/0,1.5),bit.arshift(-1/0,1.5),bit.rol(-1/0,1.5),bit.ror(-1/0,1.5)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a300d0a3a300d0a"
+    },
+    {
+      "script": "return bit.tobit(\"0xff\")",
+      "client_resp": 3,
+      "wire": "3a3235350d0a"
+    },
+    {
+      "script": "return bit.bnot(\"0xff\")",
+      "client_resp": 3,
+      "wire": "3a2d3235360d0a"
+    },
+    {
+      "script": "return bit.bswap(\"0xff\")",
+      "client_resp": 3,
+      "wire": "3a2d31363737373231360d0a"
+    },
+    {
+      "script": "return bit.tohex(\"0xff\",0)",
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(\"0xff\",1)",
+      "client_resp": 3,
+      "wire": "24310d0a660d0a"
+    },
+    {
+      "script": "return bit.tohex(\"0xff\",4)",
+      "client_resp": 3,
+      "wire": "24340d0a303066660d0a"
+    },
+    {
+      "script": "return bit.tohex(\"0xff\",8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303066660d0a"
+    },
+    {
+      "script": "return bit.tohex(\"0xff\",9)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303066660d0a"
+    },
+    {
+      "script": "return bit.tohex(\"0xff\",-4)",
+      "client_resp": 3,
+      "wire": "24340d0a303046460d0a"
+    },
+    {
+      "script": "return bit.tohex(\"0xff\",-8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303046460d0a"
+    },
+    {
+      "script": "return bit.tohex(\"0xff\",-2147483648)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303046460d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"0xff\",0),bit.rshift(\"0xff\",0),bit.arshift(\"0xff\",0),bit.rol(\"0xff\",0),bit.ror(\"0xff\",0)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a3235350d0a3a3235350d0a3a3235350d0a3a3235350d0a3a3235350d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"0xff\",1),bit.rshift(\"0xff\",1),bit.arshift(\"0xff\",1),bit.rol(\"0xff\",1),bit.ror(\"0xff\",1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a3531300d0a3a3132370d0a3a3132370d0a3a3531300d0a3a2d323134373438333532310d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"0xff\",31),bit.rshift(\"0xff\",31),bit.arshift(\"0xff\",31),bit.rol(\"0xff\",31),bit.ror(\"0xff\",31)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a300d0a3a300d0a3a2d323134373438333532310d0a3a3531300d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"0xff\",32),bit.rshift(\"0xff\",32),bit.arshift(\"0xff\",32),bit.rol(\"0xff\",32),bit.ror(\"0xff\",32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a3235350d0a3a3235350d0a3a3235350d0a3a3235350d0a3a3235350d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"0xff\",33),bit.rshift(\"0xff\",33),bit.arshift(\"0xff\",33),bit.rol(\"0xff\",33),bit.ror(\"0xff\",33)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a3531300d0a3a3132370d0a3a3132370d0a3a3531300d0a3a2d323134373438333532310d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"0xff\",-1),bit.rshift(\"0xff\",-1),bit.arshift(\"0xff\",-1),bit.rol(\"0xff\",-1),bit.ror(\"0xff\",-1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a2d323134373438333634380d0a3a300d0a3a300d0a3a2d323134373438333532310d0a3a3531300d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"0xff\",-32),bit.rshift(\"0xff\",-32),bit.arshift(\"0xff\",-32),bit.rol(\"0xff\",-32),bit.ror(\"0xff\",-32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a3235350d0a3a3235350d0a3a3235350d0a3a3235350d0a3a3235350d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"0xff\",1.5),bit.rshift(\"0xff\",1.5),bit.arshift(\"0xff\",1.5),bit.rol(\"0xff\",1.5),bit.ror(\"0xff\",1.5)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a313032300d0a3a36330d0a3a36330d0a3a313032300d0a3a2d313037333734313736310d0a"
+    },
+    {
+      "script": "return bit.tobit(\"42\")",
+      "client_resp": 3,
+      "wire": "3a34320d0a"
+    },
+    {
+      "script": "return bit.bnot(\"42\")",
+      "client_resp": 3,
+      "wire": "3a2d34330d0a"
+    },
+    {
+      "script": "return bit.bswap(\"42\")",
+      "client_resp": 3,
+      "wire": "3a3730343634333037320d0a"
+    },
+    {
+      "script": "return bit.tohex(\"42\",0)",
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return bit.tohex(\"42\",1)",
+      "client_resp": 3,
+      "wire": "24310d0a610d0a"
+    },
+    {
+      "script": "return bit.tohex(\"42\",4)",
+      "client_resp": 3,
+      "wire": "24340d0a303032610d0a"
+    },
+    {
+      "script": "return bit.tohex(\"42\",8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303032610d0a"
+    },
+    {
+      "script": "return bit.tohex(\"42\",9)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303032610d0a"
+    },
+    {
+      "script": "return bit.tohex(\"42\",-4)",
+      "client_resp": 3,
+      "wire": "24340d0a303032410d0a"
+    },
+    {
+      "script": "return bit.tohex(\"42\",-8)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303032410d0a"
+    },
+    {
+      "script": "return bit.tohex(\"42\",-2147483648)",
+      "client_resp": 3,
+      "wire": "24380d0a30303030303032410d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"42\",0),bit.rshift(\"42\",0),bit.arshift(\"42\",0),bit.rol(\"42\",0),bit.ror(\"42\",0)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a34320d0a3a34320d0a3a34320d0a3a34320d0a3a34320d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"42\",1),bit.rshift(\"42\",1),bit.arshift(\"42\",1),bit.rol(\"42\",1),bit.ror(\"42\",1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a38340d0a3a32310d0a3a32310d0a3a38340d0a3a32310d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"42\",31),bit.rshift(\"42\",31),bit.arshift(\"42\",31),bit.rol(\"42\",31),bit.ror(\"42\",31)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a32310d0a3a38340d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"42\",32),bit.rshift(\"42\",32),bit.arshift(\"42\",32),bit.rol(\"42\",32),bit.ror(\"42\",32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a34320d0a3a34320d0a3a34320d0a3a34320d0a3a34320d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"42\",33),bit.rshift(\"42\",33),bit.arshift(\"42\",33),bit.rol(\"42\",33),bit.ror(\"42\",33)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a38340d0a3a32310d0a3a32310d0a3a38340d0a3a32310d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"42\",-1),bit.rshift(\"42\",-1),bit.arshift(\"42\",-1),bit.rol(\"42\",-1),bit.ror(\"42\",-1)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a300d0a3a300d0a3a300d0a3a32310d0a3a38340d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"42\",-32),bit.rshift(\"42\",-32),bit.arshift(\"42\",-32),bit.rol(\"42\",-32),bit.ror(\"42\",-32)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a34320d0a3a34320d0a3a34320d0a3a34320d0a3a34320d0a"
+    },
+    {
+      "script": "return {bit.lshift(\"42\",1.5),bit.rshift(\"42\",1.5),bit.arshift(\"42\",1.5),bit.rol(\"42\",1.5),bit.ror(\"42\",1.5)}",
+      "client_resp": 3,
+      "wire": "2a350d0a3a3136380d0a3a31300d0a3a31300d0a3a3136380d0a3a2d323134373438333633380d0a"
+    },
+    {
+      "script": "return bit.band(0)",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.band(-1)",
+      "client_resp": 3,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.band(0xff,0xf0,0xaa)",
+      "client_resp": 3,
+      "wire": "3a3136300d0a"
+    },
+    {
+      "script": "return bit.band(2147483648,4294967295)",
+      "client_resp": 3,
+      "wire": "3a2d323134373438333634380d0a"
+    },
+    {
+      "script": "return bit.band(1.5,3.5)",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.band(\"15\",7)",
+      "client_resp": 3,
+      "wire": "3a370d0a"
+    },
+    {
+      "script": "return bit.bor(0)",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bor(-1)",
+      "client_resp": 3,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bor(0xff,0xf0,0xaa)",
+      "client_resp": 3,
+      "wire": "3a3235350d0a"
+    },
+    {
+      "script": "return bit.bor(2147483648,4294967295)",
+      "client_resp": 3,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bor(1.5,3.5)",
+      "client_resp": 3,
+      "wire": "3a360d0a"
+    },
+    {
+      "script": "return bit.bor(\"15\",7)",
+      "client_resp": 3,
+      "wire": "3a31350d0a"
+    },
+    {
+      "script": "return bit.bxor(0)",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "return bit.bxor(-1)",
+      "client_resp": 3,
+      "wire": "3a2d310d0a"
+    },
+    {
+      "script": "return bit.bxor(0xff,0xf0,0xaa)",
+      "client_resp": 3,
+      "wire": "3a3136350d0a"
+    },
+    {
+      "script": "return bit.bxor(2147483648,4294967295)",
+      "client_resp": 3,
+      "wire": "3a323134373438333634370d0a"
+    },
+    {
+      "script": "return bit.bxor(1.5,3.5)",
+      "client_resp": 3,
+      "wire": "3a360d0a"
+    },
+    {
+      "script": "return bit.bxor(\"15\",7)",
+      "client_resp": 3,
+      "wire": "3a380d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return bit.tobit() end);return {ok,err}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2437330d0a757365725f7363726970743a313a2062616420617267756d656e7420233120746f2027746f6269742720286e756d6265722065787065637465642c20676f74206e6f2076616c7565290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return bit.band() end);return {ok,err}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2437320d0a757365725f7363726970743a313a2062616420617267756d656e7420233120746f202762616e642720286e756d6265722065787065637465642c20676f74206e6f2076616c7565290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return bit.band(1,{}) end);return {ok,err}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2436390d0a757365725f7363726970743a313a2062616420617267756d656e7420233220746f202762616e642720286e756d6265722065787065637465642c20676f74207461626c65290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return bit.lshift(1) end);return {ok,err}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2437340d0a757365725f7363726970743a313a2062616420617267756d656e7420233220746f20276c73686966742720286e756d6265722065787065637465642c20676f74206e6f2076616c7565290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return bit.bor(false) end);return {ok,err}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2437300d0a757365725f7363726970743a313a2062616420617267756d656e7420233120746f2027626f722720286e756d6265722065787065637465642c20676f7420626f6f6c65616e290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return bit.tohex(1,\"bad\") end);return {ok,err}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2437310d0a757365725f7363726970743a313a2062616420617267756d656e7420233220746f2027746f6865782720286e756d6265722065787065637465642c20676f7420737472696e67290d0a"
+    },
+    {
+      "script": "return struct.pack(\">i4\",-123456)",
+      "client_resp": 3,
+      "wire": "24340d0afffe1dc00d0a"
+    },
+    {
+      "script": "return {struct.unpack(\">i4\",struct.pack(\">i4\",-123456))}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a2d3132333435360d0a3a350d0a"
+    },
+    {
+      "script": "return struct.pack(\"<I4\",4294967295)",
+      "client_resp": 3,
+      "wire": "24340d0affffffff0d0a"
+    },
+    {
+      "script": "return {struct.unpack(\"<I4\",struct.pack(\"<I4\",4294967295))}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a343239343936373239350d0a3a350d0a"
+    },
+    {
+      "script": "return struct.pack(\"bB\",-128,255)",
+      "client_resp": 3,
+      "wire": "24320d0a80ff0d0a"
+    },
+    {
+      "script": "return {struct.unpack(\"bB\",struct.pack(\"bB\",-128,255))}",
+      "client_resp": 3,
+      "wire": "2a330d0a3a2d3132380d0a3a3235350d0a3a330d0a"
+    },
+    {
+      "script": "return struct.pack(\">hH\",-32768,65535)",
+      "client_resp": 3,
+      "wire": "24340d0a8000ffff0d0a"
+    },
+    {
+      "script": "return {struct.unpack(\">hH\",struct.pack(\">hH\",-32768,65535))}",
+      "client_resp": 3,
+      "wire": "2a330d0a3a2d33323736380d0a3a36353533350d0a3a350d0a"
+    },
+    {
+      "script": "return struct.pack(\"<i8\",-123456789)",
+      "client_resp": 3,
+      "wire": "24380d0aeb32a4f8ffffffff0d0a"
+    },
+    {
+      "script": "return {struct.unpack(\"<i8\",struct.pack(\"<i8\",-123456789))}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a2d3132333435363738390d0a3a390d0a"
+    },
+    {
+      "script": "return struct.pack(\">fd\",1.5,-3.25)",
+      "client_resp": 3,
+      "wire": "2431320d0a3fc00000c00a0000000000000d0a"
+    },
+    {
+      "script": "return {struct.unpack(\">fd\",struct.pack(\">fd\",1.5,-3.25))}",
+      "client_resp": 3,
+      "wire": "2a330d0a3a310d0a3a2d330d0a3a31330d0a"
+    },
+    {
+      "script": "return struct.pack(\"c3\",\"a\\000b\")",
+      "client_resp": 3,
+      "wire": "24330d0a6100620d0a"
+    },
+    {
+      "script": "return {struct.unpack(\"c3\",struct.pack(\"c3\",\"a\\000b\"))}",
+      "client_resp": 3,
+      "wire": "2a320d0a24330d0a6100620d0a3a340d0a"
+    },
+    {
+      "script": "return struct.pack(\"s\",\"hello\")",
+      "client_resp": 3,
+      "wire": "24360d0a68656c6c6f000d0a"
+    },
+    {
+      "script": "return {struct.unpack(\"s\",struct.pack(\"s\",\"hello\"))}",
+      "client_resp": 3,
+      "wire": "2a320d0a24350d0a68656c6c6f0d0a3a370d0a"
+    },
+    {
+      "script": "return struct.pack(\"!4bxi4\",1,42)",
+      "client_resp": 3,
+      "wire": "24380d0a010000002a0000000d0a"
+    },
+    {
+      "script": "return {struct.unpack(\"!4bxi4\",struct.pack(\"!4bxi4\",1,42))}",
+      "client_resp": 3,
+      "wire": "2a330d0a3a310d0a3a34320d0a3a390d0a"
+    },
+    {
+      "script": "return struct.pack(\"\")",
+      "client_resp": 3,
+      "wire": "24300d0a0d0a"
+    },
+    {
+      "script": "return {struct.unpack(\"\",struct.pack(\"\"))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a310d0a"
+    },
+    {
+      "script": "return struct.size(\"b\")",
+      "client_resp": 3,
+      "wire": "3a310d0a"
+    },
+    {
+      "script": "return struct.size(\"h\")",
+      "client_resp": 3,
+      "wire": "3a320d0a"
+    },
+    {
+      "script": "return struct.size(\"l\")",
+      "client_resp": 3,
+      "wire": "3a380d0a"
+    },
+    {
+      "script": "return struct.size(\"T\")",
+      "client_resp": 3,
+      "wire": "3a380d0a"
+    },
+    {
+      "script": "return struct.size(\"i8\")",
+      "client_resp": 3,
+      "wire": "3a380d0a"
+    },
+    {
+      "script": "return struct.size(\"I2\")",
+      "client_resp": 3,
+      "wire": "3a320d0a"
+    },
+    {
+      "script": "return struct.size(\"f\")",
+      "client_resp": 3,
+      "wire": "3a340d0a"
+    },
+    {
+      "script": "return struct.size(\"d\")",
+      "client_resp": 3,
+      "wire": "3a380d0a"
+    },
+    {
+      "script": "return struct.size(\"c3\")",
+      "client_resp": 3,
+      "wire": "3a330d0a"
+    },
+    {
+      "script": "return struct.size(\"!4bi4\")",
+      "client_resp": 3,
+      "wire": "3a380d0a"
+    },
+    {
+      "script": "return struct.size(\">bxi4\")",
+      "client_resp": 3,
+      "wire": "3a360d0a"
+    },
+    {
+      "script": "return struct.size(\"\")",
+      "client_resp": 3,
+      "wire": "3a300d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return struct.pack(\"?\",1) end);return {ok,err}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2436380d0a757365725f7363726970743a313a2062616420617267756d656e7420233120746f20277061636b272028696e76616c696420666f726d6174206f7074696f6e20273f27290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return struct.unpack(\"i4\",\"\") end);return {ok,err}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2436360d0a757365725f7363726970743a313a2062616420617267756d656e7420233220746f2027756e7061636b2720286461746120737472696e6720746f6f2073686f7274290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return struct.pack(\"c4\",\"x\") end);return {ok,err}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2435390d0a757365725f7363726970743a313a2062616420617267756d656e7420233320746f20277061636b272028737472696e6720746f6f2073686f7274290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return struct.size(\"s\") end);return {ok,err}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2437310d0a757365725f7363726970743a313a2062616420617267756d656e7420233120746f202773697a652720286f7074696f6e2027732720686173206e6f2066697865642073697a65290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return struct.pack(\"!3i4\",1) end);return {ok,err}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2434360d0a757365725f7363726970743a313a20616c69676e6d656e742033206973206e6f74206120706f776572206f6620320d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return struct.unpack(\"s\",\"abc\") end);return {ok,err}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2434300d0a757365725f7363726970743a313a20756e66696e697368656420737472696e6720696e20646174610d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return struct.pack(\"B\") end);return {ok,err}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2436370d0a757365725f7363726970743a313a2062616420617267756d656e7420233220746f20277061636b2720286e756d6265722065787065637465642c20676f74206e696c290d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() return struct.pack(\"c1\",false) end);return {ok,err}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2437310d0a757365725f7363726970743a313a2062616420617267756d656e7420233220746f20277061636b272028737472696e672065787065637465642c20676f7420626f6f6c65616e290d0a"
+    },
+    {
+      "script": "return tostring(struct.unpack('d',struct.pack('d',1.25)))",
+      "client_resp": 3,
+      "wire": "24340d0a312e32350d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() bit.tobit=nil end);return {ok,string.find(err,'readonly table',1,true)~=nil}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a3a310d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() rawset(struct,'pack',nil) end);return {ok,string.find(err,'readonly table',1,true)~=nil}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a3a310d0a"
+    }
+  ]
+}

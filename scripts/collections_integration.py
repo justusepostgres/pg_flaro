@@ -5,6 +5,7 @@ Requires redis-py 6.4.0, PostgreSQL 17 and an existing redis-server executable.
 Starts only disposable loopback services; never uses existing Redis/PG databases.
 """
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -21,7 +22,9 @@ from hyperloglog_compatibility import check_hyperloglog
 from geo_compatibility import check_geo
 from hash_storage_compatibility import check_hash_storage
 from hash_expiry_compatibility import check_hash_expiry
-from generic_compatibility import check_generic
+from generic_compatibility import check_generic, check_scan_mutations, check_member_scan_mutations
+from script_control_compatibility import check_script_control, check_busy_watch_expiry, check_coroutine_kill
+from script_cache_compatibility import check_script_cache, check_eval, check_lua_logging
 from dump_compatibility import check_dump
 from restore_compatibility import check_restore, check_legacy_restore
 from discovery_compatibility import check_discovery
@@ -79,6 +82,14 @@ def main():
         checks += check_geo(actual, reference)
         checks += check_hash_expiry(actual, reference)
         checks += check_generic(actual, reference)
+        checks += check_scan_mutations(actual, reference)
+        checks += check_member_scan_mutations(actual, reference)
+        checks += check_eval(actual, reference)
+        checks += check_script_control(actual, reference)
+        checks += check_busy_watch_expiry(actual, reference)
+        checks += check_coroutine_kill(actual, reference)
+        checks += check_lua_logging(actual, reference, shard.log, work/'redis.log')
+        checks += check_script_cache(actual, reference)
         checks += check_dump(actual, reference)
         checks += check_restore(actual, reference)
         checks += check_legacy_restore(actual, reference)
@@ -730,13 +741,17 @@ def main():
             compare('PEXPIRE',key,120000)
             assert 0<actual.pttl(key)<=120000
         compare('SORT','sort:list','DESC','STORE','keep-sort')
-        checks_to_repeat=[('HGETALL','wide:hash'),('LRANGE','wide:list',0,-1),('SMEMBERS','wide:set'),('ZRANGE','wide:zset',0,-1,'WITHSCORES'),('GET','restore:string'),('GET','restore:tx'),('HGETALL','restore:hash-expiry'),('HPEXPIRETIME','restore:hash-expiry','FIELDS',2,b'f\0','plain'),('LRANGE','restore:list',0,-1),('SMEMBERS','restore:set'),('ZRANGE','restore:zset',0,-1,'WITHSCORES'),('EXISTS','generic:string','generic:hash','generic:list','generic:set','generic:zset','generic:tx','generic:watch'),('HGETALL','hfe:ex-recovery'),('HPEXPIRETIME','hfe:ex-recovery','FIELDS',2,'a','b'),('HPEXPIRETIME','hfe:recovery','FIELDS',2,'field','plain'),('HGETALL','hfe:recovery'),('ZRANGE','geo:radius-dist',0,-1,'WITHSCORES'),('ZRANGE','geo:distances',0,-1,'WITHSCORES'),('ZRANGE','geo:alias',0,-1,'WITHSCORES'),('ZRANGE','geo:points',0,-1,'WITHSCORES'),('GEOPOS','geo:points','Palermo','transaction'),('PEXPIRETIME','geo:points'),('GET','hll:debug'),('PFDEBUG','ENCODING','hll:debug'),('PFCOUNT','hll:a'),('GET','hll:a'),('PEXPIRETIME','hll:a'),('PFCOUNT','hll:merge'),('PFCOUNT','hll:tx'),('ZRANGE','blocking:zkeep',0,-1,'WITHSCORES'),('LRANGE','blocking:src',0,-1),('LRANGE','blocking:a',0,-1),('GET','watch:counter'),('GET','tx:string'),('HGETALL','tx:hash'),('LRANGE','tx:list',0,-1),('GET','tx:aborted'),('GET','tx:pipeline'),('LRANGE','keep-sort',0,-1),('PTTL','keep-sort'),('HGETALL','getdel-hash'),('PEXPIRETIME','getdel-hash'),('GET','float-string'),('HGET','float-hash','f'),('SMEMBERS','random-recovery'),('ZRANGE','algebra-a',0,-1,'WITHSCORES'),('ZRANGE','algebra-target',0,-1,'WITHSCORES'),('ZRANGE','diff-a',0,-1,'WITHSCORES'),('ZRANGE','diff-target',0,-1,'WITHSCORES'),('ZRANGE','lex-family',0,-1,'WITHSCORES'),('ZRANGE','range-source',0,-1,'WITHSCORES'),('TYPE','range-dest'),('ZRANGE','zmpop-a',0,-1,'WITHSCORES'),('ZRANGE','zmpop-b',0,-1,'WITHSCORES'),('LRANGE','mpop-a',0,-1),('LRANGE','mpop-b',0,-1),('SMEMBERS','set-source'),('SMEMBERS','set-target'),('LRANGE','move-source',0,-1),('LRANGE','move-target',0,-1),('LRANGE','rotate',0,-1),('LRANGE','list-position',0,-1),('PEXPIRETIME','list-position'),('GET','bitfield'),('PEXPIRETIME','bitfield'),('GET','failed-field'),('GET','bitop-alias'),('GET','bitop-target'),('GET','bitmap'),('PEXPIRETIME','bitmap'),('GET','bitmap-empty'),('HGETALL','rename-hash'),('HGETALL','rename-hash-copy'),('GET','rename-string-target'),('PEXPIRETIME','rename-hash'),('GET','keep-getex'),('PEXPIRETIME','keep-getex'),('PEXPIRETIME','keep-expiry'),('GET','keep-expiry'),('GET','range-string'),('MGET','nx-a','nx-b','nx-c'),('GET','new-string'),('GET','string-ext'),('GET','number-ext'),('HGETALL','keep-h'),('LRANGE','keep-l',0,-1),('SMEMBERS','keep-s'),('ZRANGE','keep-z',0,-1,'WITHSCORES'),('HGETALL','rh'),('LRANGE','rl',0,-1),('SMEMBERS','rs'),('ZRANGE','rz',0,-1,'WITHSCORES')]
+        checks_to_repeat=[('GET','eval:busy-write'),('GET','eval:busy-after'),('GET','eval:recovery'),('GET','eval:tx'),('GET',b'eval:key\0'),('HGETALL','wide:hash'),('LRANGE','wide:list',0,-1),('SMEMBERS','wide:set'),('ZRANGE','wide:zset',0,-1,'WITHSCORES'),('GET','restore:string'),('GET','restore:tx'),('HGETALL','restore:hash-expiry'),('HPEXPIRETIME','restore:hash-expiry','FIELDS',2,b'f\0','plain'),('LRANGE','restore:list',0,-1),('SMEMBERS','restore:set'),('ZRANGE','restore:zset',0,-1,'WITHSCORES'),('EXISTS','generic:string','generic:hash','generic:list','generic:set','generic:zset','generic:tx','generic:watch'),('HGETALL','hfe:ex-recovery'),('HPEXPIRETIME','hfe:ex-recovery','FIELDS',2,'a','b'),('HPEXPIRETIME','hfe:recovery','FIELDS',2,'field','plain'),('HGETALL','hfe:recovery'),('ZRANGE','geo:radius-dist',0,-1,'WITHSCORES'),('ZRANGE','geo:distances',0,-1,'WITHSCORES'),('ZRANGE','geo:alias',0,-1,'WITHSCORES'),('ZRANGE','geo:points',0,-1,'WITHSCORES'),('GEOPOS','geo:points','Palermo','transaction'),('PEXPIRETIME','geo:points'),('GET','hll:debug'),('PFDEBUG','ENCODING','hll:debug'),('PFCOUNT','hll:a'),('GET','hll:a'),('PEXPIRETIME','hll:a'),('PFCOUNT','hll:merge'),('PFCOUNT','hll:tx'),('ZRANGE','blocking:zkeep',0,-1,'WITHSCORES'),('LRANGE','blocking:src',0,-1),('LRANGE','blocking:a',0,-1),('GET','watch:counter'),('GET','tx:string'),('HGETALL','tx:hash'),('LRANGE','tx:list',0,-1),('GET','tx:aborted'),('GET','tx:pipeline'),('LRANGE','keep-sort',0,-1),('PTTL','keep-sort'),('HGETALL','getdel-hash'),('PEXPIRETIME','getdel-hash'),('GET','float-string'),('HGET','float-hash','f'),('SMEMBERS','random-recovery'),('ZRANGE','algebra-a',0,-1,'WITHSCORES'),('ZRANGE','algebra-target',0,-1,'WITHSCORES'),('ZRANGE','diff-a',0,-1,'WITHSCORES'),('ZRANGE','diff-target',0,-1,'WITHSCORES'),('ZRANGE','lex-family',0,-1,'WITHSCORES'),('ZRANGE','range-source',0,-1,'WITHSCORES'),('TYPE','range-dest'),('ZRANGE','zmpop-a',0,-1,'WITHSCORES'),('ZRANGE','zmpop-b',0,-1,'WITHSCORES'),('LRANGE','mpop-a',0,-1),('LRANGE','mpop-b',0,-1),('SMEMBERS','set-source'),('SMEMBERS','set-target'),('LRANGE','move-source',0,-1),('LRANGE','move-target',0,-1),('LRANGE','rotate',0,-1),('LRANGE','list-position',0,-1),('PEXPIRETIME','list-position'),('GET','bitfield'),('PEXPIRETIME','bitfield'),('GET','failed-field'),('GET','bitop-alias'),('GET','bitop-target'),('GET','bitmap'),('PEXPIRETIME','bitmap'),('GET','bitmap-empty'),('HGETALL','rename-hash'),('HGETALL','rename-hash-copy'),('GET','rename-string-target'),('PEXPIRETIME','rename-hash'),('GET','keep-getex'),('PEXPIRETIME','keep-getex'),('PEXPIRETIME','keep-expiry'),('GET','keep-expiry'),('GET','range-string'),('MGET','nx-a','nx-b','nx-c'),('GET','new-string'),('GET','string-ext'),('GET','number-ext'),('HGETALL','keep-h'),('LRANGE','keep-l',0,-1),('SMEMBERS','keep-s'),('ZRANGE','keep-z',0,-1,'WITHSCORES'),('HGETALL','rh'),('LRANGE','rl',0,-1),('SMEMBERS','rs'),('ZRANGE','rz',0,-1,'WITHSCORES')]
+        checks_to_repeat.append(('GET','after-kill'))
+        checks_to_repeat.append(('GET','eval:replicate-helper'))
+        assert actual.get('after-kill')==b'written'
         expected=[result(actual,cmd) for cmd in checks_to_repeat]
         eventually(shard.committed)
         if args.journal:
             assert shard.sql('SELECT materialized<committed FROM cache_journal.state')=='t'
             assert shard.sql("SELECT count(*) FROM cache_journal.entries WHERE key=convert_to('keep-h','UTF8')")=='0'
         actual.close();shard.crash_restart();actual=redis.Redis(port=shard.port,socket_timeout=10,protocol=args.protocol)
+        assert actual.execute_command('SCRIPT','EXISTS',hashlib.sha1(b'return "ephemeral"').hexdigest()) == [0]
         for cmd,want in zip(checks_to_repeat,expected): assert result(actual,cmd)==want,(cmd,want,result(actual,cmd))
         if compaction_lock:
             compaction_lock.communicate("\\q\n",timeout=5);compaction_lock=None

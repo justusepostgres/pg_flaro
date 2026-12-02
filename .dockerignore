@@ -4,6 +4,8 @@
 !Makefile
 !crates/
 !crates/**
+!vendor/
+!vendor/**
 !deploy/
 !deploy/cnpg/
 !deploy/cnpg/Dockerfile

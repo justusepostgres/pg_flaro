@@ -40,7 +40,8 @@ fn run(
     if eq(a[0], b"HGETEX") || eq(a[0], b"HSETEX") {
         return ex::run(engine, a, now, submit);
     }
-    let old = engine.get(a[1], now);
+    let access_before = engine.access_checkpoint(a[1]);
+    let old = engine.lookup_key(a[1], now);
     let hash = match old.and_then(|entry| entry.value.collection()) {
         Some(Collection::Hash(hash)) => Some(hash),
         None if old.is_none() => None,
@@ -107,17 +108,23 @@ fn run(
             fields
                 .iter()
                 .map(|field| {
-                    Reply::Integer(if !hash.contains_key(*field) {
-                        -2
-                    } else if let Some(expiry) = hash.expiration(field) {
-                        if milliseconds {
-                            expiry - base
+                    Reply::Integer(
+                        if !hash.contains_key(*field)
+                            || hash
+                                .expiration(field)
+                                .is_some_and(|deadline| deadline <= now)
+                        {
+                            -2
+                        } else if let Some(expiry) = hash.expiration(field) {
+                            if milliseconds {
+                                expiry - base
+                            } else {
+                                (expiry + 999 - base) / 1000
+                            }
                         } else {
-                            (expiry + 999 - base) / 1000
-                        }
-                    } else {
-                        -1
-                    })
+                            -1
+                        },
+                    )
                 })
                 .collect(),
         ));
@@ -168,7 +175,13 @@ fn run(
             expires_at_ms: old.and_then(|entry| entry.expires_at_ms),
         })
     };
-    Ok(engine.apply_typed(vec![(a[1].to_vec(), entry)], reply, submit))
+    let reply = engine.apply_typed(vec![(a[1].to_vec(), entry)], reply, submit);
+    Ok(super::strings::restore_on_error(
+        engine,
+        a[1],
+        access_before,
+        reply,
+    ))
 }
 fn cstring(bytes: &[u8]) -> &[u8] {
     bytes.split(|byte| *byte == 0).next().unwrap()

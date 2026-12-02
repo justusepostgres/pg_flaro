@@ -23,14 +23,34 @@ def owner(client, slot):
     raise RuntimeError(f"slot {slot} has no owner")
 
 
-def move_slot(nodes, source_id, target_id, slot, timeout=5000):
+def move_slot(nodes, source_id, target_id, slot, timeout=5000, credentials=None):
     if source_id == target_id or not 0 <= slot < 16384:
         raise ValueError("distinct source/target and slot 0..16383 required")
     by_id = {node["id"]: node for node in nodes}
     if len(by_id) != len(nodes):
         raise ValueError("duplicate node IDs")
-    source_node, target_node = by_id[source_id], by_id[target_id]
-    clients = {node["id"]: redis.Redis(host=node["host"], port=node["port"], socket_timeout=65, protocol=2) for node in nodes}
+    if source_id not in by_id or target_id not in by_id:
+        raise ValueError("source and target must be configured node IDs")
+    target_node = by_id[target_id]
+    credentials = {} if credentials is None else credentials
+    if not isinstance(credentials, dict):
+        raise ValueError("credentials must be an object keyed by node ID")
+    if set(credentials) - set(by_id):
+        raise ValueError("credentials contain unknown node IDs")
+    for entry in credentials.values():
+        if not isinstance(entry, dict) or set(entry) - {"username", "password"}:
+            raise ValueError("credentials must contain only username and password")
+        if not isinstance(entry.get("password"), str) or ("username" in entry and not isinstance(entry["username"], str)):
+            raise ValueError("each credential requires a string password and optional string username")
+    destination = credentials.get(target_id)
+    authentication = []
+    if destination is not None:
+        authentication = (["AUTH2", destination["username"], destination["password"]]
+                          if "username" in destination else ["AUTH", destination["password"]])
+    # Long user-selected MIGRATE timeouts must not be cut off by the old
+    # 65-second client read deadline. Connection establishment stays bounded.
+    read_timeout = None if timeout > 30000 else 65
+    clients = {node["id"]: redis.Redis(host=node["host"], port=node["port"], socket_timeout=read_timeout, socket_connect_timeout=65, protocol=2, **credentials.get(node["id"], {})) for node in nodes}
     try:
         for node_id, client in clients.items():
             if command(client, "CLUSTER", "MYID").decode() != node_id:
@@ -42,7 +62,7 @@ def move_slot(nodes, source_id, target_id, slot, timeout=5000):
         if pending is not None:
             if pending[0] != slot or pending[2].decode() != target_id:
                 raise RuntimeError("source has another pending transfer; resume that move first")
-            command(source, "MIGRATE", target_node["host"], target_node["port"], pending[1], 0, timeout, "REPLACE")
+            command(source, "MIGRATE", target_node["host"], target_node["port"], pending[1], 0, timeout, "REPLACE", *authentication)
         source_owner, target_owner = owner(source, slot), owner(target, slot)
         if source_owner == target_id and target_owner != target_id:
             raise RuntimeError("source finalized before target; inconsistent external topology change")
@@ -59,7 +79,7 @@ def move_slot(nodes, source_id, target_id, slot, timeout=5000):
             if not keys:
                 break
             for key in keys:
-                command(source, "MIGRATE", target_node["host"], target_node["port"], key, 0, timeout, "REPLACE")
+                command(source, "MIGRATE", target_node["host"], target_node["port"], key, 0, timeout, "REPLACE", *authentication)
                 moved += 1
         # Target first keeps stale source views safe: ASK reaches the new owner.
         for client in [target, source, *[c for node_id, c in clients.items() if node_id not in (source_id, target_id)]]:
@@ -79,12 +99,16 @@ def main():
     parser.add_argument("--source", required=True, help="40-character source shard ID")
     parser.add_argument("--target", required=True, help="40-character target shard ID")
     parser.add_argument("--slot", type=int, required=True)
-    parser.add_argument("--timeout", type=int, default=5000, help="per-key transfer timeout in ms (1..30000)")
+    parser.add_argument("--timeout", type=int, default=5000, help="per-key transfer timeout in ms (zero or negative uses 1000)")
+    parser.add_argument("--credentials-file", type=Path, help="JSON mapping node IDs to password and optional username; keep separate from bootstrap config")
     args = parser.parse_args()
-    if not 1 <= args.timeout <= 30000:
-        parser.error("timeout must be 1..30000")
+    if not -(2**63) <= args.timeout < 2**63:
+        parser.error("timeout must be a signed 64-bit integer")
     nodes = json.loads(args.config.read_text())["nodes"]
-    moved = move_slot(nodes, args.source, args.target, args.slot, args.timeout)
+    credentials = json.loads(args.credentials_file.read_text()) if args.credentials_file else None
+    if credentials is not None and not isinstance(credentials, dict):
+        parser.error("credentials file must contain an object keyed by node ID")
+    moved = move_slot(nodes, args.source, args.target, args.slot, args.timeout, credentials)
     print(f"Slot {args.slot} now belongs to {args.target}; transferred {moved} keys in this run")
 
 

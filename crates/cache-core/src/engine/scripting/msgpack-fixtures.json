@@ -1,0 +1,3645 @@
+{
+  "redis_version": "8.2.11",
+  "cases": [
+    {
+      "script": "return cmsgpack.pack(nil)",
+      "client_resp": 2,
+      "wire": "24310d0ac00d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(nil))}",
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(false)",
+      "client_resp": 2,
+      "wire": "24310d0ac20d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(false))}",
+      "client_resp": 2,
+      "wire": "2a310d0a242d310d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(true)",
+      "client_resp": 2,
+      "wire": "24310d0ac30d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(true))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a310d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(0)",
+      "client_resp": 2,
+      "wire": "24310d0a000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(0))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a300d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(1)",
+      "client_resp": 2,
+      "wire": "24310d0a010d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(1))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a310d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-1)",
+      "client_resp": 2,
+      "wire": "24310d0aff0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-1))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a2d310d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(127)",
+      "client_resp": 2,
+      "wire": "24310d0a7f0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(127))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a3132370d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(128)",
+      "client_resp": 2,
+      "wire": "24320d0acc800d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(128))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a3132380d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(255)",
+      "client_resp": 2,
+      "wire": "24320d0accff0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(255))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a3235350d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(256)",
+      "client_resp": 2,
+      "wire": "24330d0acd01000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(256))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a3235360d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(65535)",
+      "client_resp": 2,
+      "wire": "24330d0acdffff0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(65535))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a36353533350d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(65536)",
+      "client_resp": 2,
+      "wire": "24350d0ace000100000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(65536))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a36353533360d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-32)",
+      "client_resp": 2,
+      "wire": "24310d0ae00d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-32))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a2d33320d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-33)",
+      "client_resp": 2,
+      "wire": "24320d0ad0df0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-33))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a2d33330d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-128)",
+      "client_resp": 2,
+      "wire": "24320d0ad0800d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-128))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a2d3132380d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-129)",
+      "client_resp": 2,
+      "wire": "24330d0ad1ff7f0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-129))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a2d3132390d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-32768)",
+      "client_resp": 2,
+      "wire": "24330d0ad180000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-32768))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a2d33323736380d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-32769)",
+      "client_resp": 2,
+      "wire": "24350d0ad2ffff7fff0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-32769))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a2d33323736390d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(2147483647)",
+      "client_resp": 2,
+      "wire": "24350d0ace7fffffff0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(2147483647))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a323134373438333634370d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(2147483648)",
+      "client_resp": 2,
+      "wire": "24350d0ace800000000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(2147483648))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a323134373438333634380d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(4294967295)",
+      "client_resp": 2,
+      "wire": "24350d0aceffffffff0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(4294967295))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a343239343936373239350d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(4294967296)",
+      "client_resp": 2,
+      "wire": "24390d0acf00000001000000000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(4294967296))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a343239343936373239360d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(9007199254740992)",
+      "client_resp": 2,
+      "wire": "24390d0acf00200000000000000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(9007199254740992))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a393030373139393235343734303939320d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-9007199254740992)",
+      "client_resp": 2,
+      "wire": "24390d0ad3ffe00000000000000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-9007199254740992))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a2d393030373139393235343734303939320d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(1.25)",
+      "client_resp": 2,
+      "wire": "24350d0aca3fa000000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(1.25))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a310d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-3.5)",
+      "client_resp": 2,
+      "wire": "24350d0acac06000000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-3.5))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a2d330d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(1e100)",
+      "client_resp": 2,
+      "wire": "24390d0acb54b249ad2594c37d0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(1e100))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a393232333337323033363835343737353830370d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(1/0)",
+      "client_resp": 2,
+      "wire": "24350d0aca7f8000000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(1/0))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a393232333337323033363835343737353830370d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-1/0)",
+      "client_resp": 2,
+      "wire": "24350d0acaff8000000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-1/0))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a2d393232333337323033363835343737353830380d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(0/0)",
+      "client_resp": 2,
+      "wire": "24390d0acb7ff80000000000000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(0/0))}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a300d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(\"\")",
+      "client_resp": 2,
+      "wire": "24310d0aa00d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(\"\"))}",
+      "client_resp": 2,
+      "wire": "2a310d0a24300d0a0d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(\"a\\000b\\255\")",
+      "client_resp": 2,
+      "wire": "24350d0aa4610062ff0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(\"a\\000b\\255\"))}",
+      "client_resp": 2,
+      "wire": "2a310d0a24340d0a610062ff0d0a"
+    },
+    {
+      "script": "return cmsgpack.pack({})",
+      "client_resp": 2,
+      "wire": "24310d0a900d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack({}))}",
+      "client_resp": 2,
+      "wire": "2a310d0a2a300d0a"
+    },
+    {
+      "script": "return cmsgpack.pack({1,2,3})",
+      "client_resp": 2,
+      "wire": "24340d0a930102030d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack({1,2,3}))}",
+      "client_resp": 2,
+      "wire": "2a310d0a2a330d0a3a310d0a3a320d0a3a330d0a"
+    },
+    {
+      "script": "return cmsgpack.pack({a=42})",
+      "client_resp": 2,
+      "wire": "24340d0a81a1612a0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack({a=42}))}",
+      "client_resp": 2,
+      "wire": "2a310d0a2a300d0a"
+    },
+    {
+      "script": "return cmsgpack.pack({[3]=\"sparse\"})",
+      "client_resp": 2,
+      "wire": "24390d0a8103a67370617273650d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack({[3]=\"sparse\"}))}",
+      "client_resp": 2,
+      "wire": "2a310d0a2a300d0a"
+    },
+    {
+      "script": "return cmsgpack.pack({false,true})",
+      "client_resp": 2,
+      "wire": "24330d0a92c2c30d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack({false,true}))}",
+      "client_resp": 2,
+      "wire": "2a310d0a2a320d0a242d310d0a3a310d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(function() end)",
+      "client_resp": 2,
+      "wire": "24310d0ac00d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(function() end))}",
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "script": "return cmsgpack.pack({{1},{2}})",
+      "client_resp": 2,
+      "wire": "24350d0a92910191020d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack({{1},{2}}))}",
+      "client_resp": 2,
+      "wire": "2a310d0a2a320d0a2a310d0a3a310d0a2a310d0a3a320d0a"
+    },
+    {
+      "script": "local s=string.rep(\"x\",31);local p=cmsgpack.pack(s);return {string.len(p),string.sub(p,1,6),cmsgpack.unpack(p)==s}",
+      "client_resp": 2,
+      "wire": "2a330d0a3a33320d0a24360d0abf78787878780d0a3a310d0a"
+    },
+    {
+      "script": "local s=string.rep(\"x\",32);local p=cmsgpack.pack(s);return {string.len(p),string.sub(p,1,6),cmsgpack.unpack(p)==s}",
+      "client_resp": 2,
+      "wire": "2a330d0a3a33340d0a24360d0ad920787878780d0a3a310d0a"
+    },
+    {
+      "script": "local s=string.rep(\"x\",255);local p=cmsgpack.pack(s);return {string.len(p),string.sub(p,1,6),cmsgpack.unpack(p)==s}",
+      "client_resp": 2,
+      "wire": "2a330d0a3a3235370d0a24360d0ad9ff787878780d0a3a310d0a"
+    },
+    {
+      "script": "local s=string.rep(\"x\",256);local p=cmsgpack.pack(s);return {string.len(p),string.sub(p,1,6),cmsgpack.unpack(p)==s}",
+      "client_resp": 2,
+      "wire": "2a330d0a3a3235390d0a24360d0ada01007878780d0a3a310d0a"
+    },
+    {
+      "script": "local s=string.rep(\"x\",65535);local p=cmsgpack.pack(s);return {string.len(p),string.sub(p,1,6),cmsgpack.unpack(p)==s}",
+      "client_resp": 2,
+      "wire": "2a330d0a3a36353533380d0a24360d0adaffff7878780d0a3a310d0a"
+    },
+    {
+      "script": "local s=string.rep(\"x\",65536);local p=cmsgpack.pack(s);return {string.len(p),string.sub(p,1,6),cmsgpack.unpack(p)==s}",
+      "client_resp": 2,
+      "wire": "2a330d0a3a36353534310d0a24360d0adb00010000780d0a3a310d0a"
+    },
+    {
+      "script": "local a={};for i=1,15 do a[i]=i end;local p=cmsgpack.pack(a);return {string.len(p),string.sub(p,1,8),#cmsgpack.unpack(p)}",
+      "client_resp": 2,
+      "wire": "2a330d0a3a31360d0a24380d0a9f010203040506070d0a3a31350d0a"
+    },
+    {
+      "script": "local a={};for i=1,16 do a[i]=i end;local p=cmsgpack.pack(a);return {string.len(p),string.sub(p,1,8),#cmsgpack.unpack(p)}",
+      "client_resp": 2,
+      "wire": "2a330d0a3a31390d0a24380d0adc001001020304050d0a3a31360d0a"
+    },
+    {
+      "script": "local a={};for i=1,255 do a[i]=i end;local p=cmsgpack.pack(a);return {string.len(p),string.sub(p,1,8),#cmsgpack.unpack(p)}",
+      "client_resp": 2,
+      "wire": "2a330d0a3a3338360d0a24380d0adc00ff01020304050d0a3a3235350d0a"
+    },
+    {
+      "script": "local a={};for i=1,256 do a[i]=i end;local p=cmsgpack.pack(a);return {string.len(p),string.sub(p,1,8),#cmsgpack.unpack(p)}",
+      "client_resp": 2,
+      "wire": "2a330d0a3a3338390d0a24380d0adc010001020304050d0a3a3235360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(0)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(1)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(2)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(3)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(4)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(5)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(6)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(7)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(8)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(9)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(10)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a31300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(11)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a31310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(12)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a31320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(13)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a31330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(14)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a31340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(15)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a31350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(16)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a31360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(17)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a31370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(18)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a31380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(19)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a31390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(20)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a32300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(21)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a32310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(22)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a32320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(23)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a32330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(24)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a32340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(25)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a32350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(26)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a32360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(27)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a32370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(28)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a32380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(29)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a32390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(30)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a33300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(31)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a33310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(32)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a33320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(33)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a33330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(34)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a33340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(35)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a33350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(36)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a33360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(37)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a33370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(38)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a33380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(39)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a33390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(40)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a34300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(41)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a34310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(42)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a34320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(43)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a34330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(44)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a34340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(45)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a34350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(46)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a34360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(47)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a34370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(48)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a34380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(49)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a34390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(50)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a35300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(51)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a35310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(52)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a35320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(53)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a35330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(54)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a35340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(55)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a35350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(56)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a35360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(57)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a35370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(58)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a35380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(59)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a35390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(60)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a36300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(61)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a36310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(62)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a36320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(63)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a36330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(64)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a36340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(65)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a36350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(66)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a36360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(67)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a36370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(68)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a36380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(69)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a36390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(70)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a37300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(71)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a37310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(72)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a37320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(73)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a37330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(74)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a37340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(75)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a37350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(76)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a37360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(77)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a37370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(78)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a37380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(79)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a37390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(80)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a38300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(81)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a38310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(82)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a38320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(83)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a38330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(84)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a38340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(85)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a38350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(86)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a38360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(87)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a38370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(88)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a38380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(89)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a38390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(90)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a39300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(91)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a39310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(92)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a39320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(93)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a39330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(94)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a39340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(95)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a39350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(96)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a39360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(97)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a39370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(98)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a39380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(99)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a39390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(100)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3130300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(101)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3130310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(102)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3130320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(103)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3130330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(104)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3130340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(105)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3130350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(106)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3130360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(107)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3130370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(108)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3130380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(109)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3130390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(110)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3131300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(111)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3131310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(112)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3131320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(113)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3131330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(114)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3131340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(115)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3131350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(116)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3131360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(117)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3131370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(118)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3131380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(119)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3131390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(120)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3132300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(121)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3132310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(122)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3132320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(123)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3132330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(124)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3132340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(125)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3132350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(126)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3132360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(127)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a3132370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(128)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a2a300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(129)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(130)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(131)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(132)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(133)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(134)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(135)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(136)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(137)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(138)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(139)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(140)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(141)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(142)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(143)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(144)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a2a300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(145)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(146)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(147)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(148)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(149)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(150)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(151)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(152)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(153)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(154)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(155)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(156)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(157)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(158)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(159)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(160)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a24300d0a0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(161)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(162)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(163)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(164)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(165)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(166)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(167)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(168)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(169)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(170)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(171)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(172)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(173)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(174)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(175)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(176)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(177)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(178)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(179)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(180)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(181)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(182)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(183)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(184)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(185)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(186)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(187)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(188)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(189)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(190)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(191)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(192)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(193)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(194)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a242d310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(195)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(196)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(197)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(198)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(199)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(200)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(201)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(202)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(203)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(204)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(205)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(206)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(207)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(208)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(209)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(210)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(211)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(212)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(213)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(214)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(215)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(216)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(217)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(218)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(219)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(220)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(221)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(222)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(223)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(224)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d33320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(225)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d33310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(226)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d33300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(227)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d32390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(228)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d32380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(229)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d32370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(230)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d32360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(231)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d32350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(232)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d32340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(233)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d32330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(234)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d32320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(235)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d32310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(236)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d32300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(237)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d31390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(238)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d31380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(239)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d31370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(240)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d31360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(241)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d31350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(242)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d31340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(243)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d31330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(244)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d31320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(245)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d31310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(246)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d31300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(247)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(248)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(249)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(250)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(251)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(252)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(253)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(254)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(255)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a2d310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.pack() end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2437320d0a757365725f7363726970743a313a2062616420617267756d656e7420233020746f20277061636b2720284d6573736167655061636b207061636b206e6565647320696e7075742e290d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack() end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2437340d0a757365725f7363726970743a313a2062616420617267756d656e7420233120746f2027756e7061636b272028737472696e672065787065637465642c20676f74206e6f2076616c7565290d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack({}) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2437310d0a757365725f7363726970743a313a2062616420617267756d656e7420233120746f2027756e7061636b272028737472696e672065787065637465642c20676f74207461626c65290d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack_one(\"abc\",-1) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2437340d0a757365725f7363726970743a313a20496e76616c6964207265717565737420746f20756e7061636b2077697468206f6666736574206f66202d3120616e64206c696d6974206f6620332e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack_limit(\"abc\",-1) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2437330d0a757365725f7363726970743a313a20496e76616c6964207265717565737420746f20756e7061636b2077697468206f6666736574206f66203020616e64206c696d6974206f6620332e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack_one(\"abc\",4) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2435380d0a757365725f7363726970743a313a205374617274206f666673657420342067726561746572207468616e20696e707574206c656e67746820332e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(0x81,0xc0,1)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2431380d0a7461626c6520696e646578206973206e696c0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(0x91)) end);return {ok,value}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(1,\"x\",false,nil)",
+      "client_resp": 2,
+      "wire": "24350d0a01a178c2c00d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(1,\"x\",false))}",
+      "client_resp": 2,
+      "wire": "2a330d0a3a310d0a24310d0a780d0a242d310d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack_one(cmsgpack.pack(1,\"x\",false))}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a310d0a3a310d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack_one(cmsgpack.pack(1,\"x\",false),1)}",
+      "client_resp": 2,
+      "wire": "2a320d0a3a330d0a24310d0a780d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack_limit(cmsgpack.pack(1,\"x\",false),2)}",
+      "client_resp": 2,
+      "wire": "2a330d0a3a330d0a3a310d0a24310d0a780d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack_limit(cmsgpack.pack(1,\"x\",false),0)}",
+      "client_resp": 2,
+      "wire": "2a330d0a3a310d0a24310d0a780d0a242d310d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack_limit(cmsgpack.pack(1,\"x\",false),3)}",
+      "client_resp": 2,
+      "wire": "2a340d0a3a2d310d0a3a310d0a24310d0a780d0a242d310d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack_one(\"\")}",
+      "client_resp": 2,
+      "wire": "2a310d0a3a2d310d0a"
+    },
+    {
+      "script": "local a={};a[1]=a;return cmsgpack.pack(a)",
+      "client_resp": 2,
+      "wire": "2431370d0a91919191919191919191919191919191c00d0a"
+    },
+    {
+      "script": "local a={};a.x=a;return cmsgpack.pack(a)",
+      "client_resp": 2,
+      "wire": "2434390d0a81a17881a17881a17881a17881a17881a17881a17881a17881a17881a17881a17881a17881a17881a17881a17881a178c00d0a"
+    },
+    {
+      "script": "return {cmsgpack._NAME,cmsgpack._VERSION}",
+      "client_resp": 2,
+      "wire": "2a320d0a24380d0a636d73677061636b0d0a2431380d0a6c75612d636d73677061636b20302e342e300d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() cmsgpack.pack=nil end);return {ok,string.find(err,'readonly table',1,true)~=nil}",
+      "client_resp": 2,
+      "wire": "2a320d0a242d310d0a3a310d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(nil)",
+      "client_resp": 3,
+      "wire": "24310d0ac00d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(nil))}",
+      "client_resp": 3,
+      "wire": "2a300d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(false)",
+      "client_resp": 3,
+      "wire": "24310d0ac20d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(false))}",
+      "client_resp": 3,
+      "wire": "2a310d0a5f0d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(true)",
+      "client_resp": 3,
+      "wire": "24310d0ac30d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(true))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a310d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(0)",
+      "client_resp": 3,
+      "wire": "24310d0a000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(0))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a300d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(1)",
+      "client_resp": 3,
+      "wire": "24310d0a010d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(1))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a310d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-1)",
+      "client_resp": 3,
+      "wire": "24310d0aff0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-1))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a2d310d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(127)",
+      "client_resp": 3,
+      "wire": "24310d0a7f0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(127))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a3132370d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(128)",
+      "client_resp": 3,
+      "wire": "24320d0acc800d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(128))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a3132380d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(255)",
+      "client_resp": 3,
+      "wire": "24320d0accff0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(255))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a3235350d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(256)",
+      "client_resp": 3,
+      "wire": "24330d0acd01000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(256))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a3235360d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(65535)",
+      "client_resp": 3,
+      "wire": "24330d0acdffff0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(65535))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a36353533350d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(65536)",
+      "client_resp": 3,
+      "wire": "24350d0ace000100000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(65536))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a36353533360d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-32)",
+      "client_resp": 3,
+      "wire": "24310d0ae00d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-32))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a2d33320d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-33)",
+      "client_resp": 3,
+      "wire": "24320d0ad0df0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-33))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a2d33330d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-128)",
+      "client_resp": 3,
+      "wire": "24320d0ad0800d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-128))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a2d3132380d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-129)",
+      "client_resp": 3,
+      "wire": "24330d0ad1ff7f0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-129))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a2d3132390d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-32768)",
+      "client_resp": 3,
+      "wire": "24330d0ad180000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-32768))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a2d33323736380d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-32769)",
+      "client_resp": 3,
+      "wire": "24350d0ad2ffff7fff0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-32769))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a2d33323736390d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(2147483647)",
+      "client_resp": 3,
+      "wire": "24350d0ace7fffffff0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(2147483647))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a323134373438333634370d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(2147483648)",
+      "client_resp": 3,
+      "wire": "24350d0ace800000000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(2147483648))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a323134373438333634380d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(4294967295)",
+      "client_resp": 3,
+      "wire": "24350d0aceffffffff0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(4294967295))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a343239343936373239350d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(4294967296)",
+      "client_resp": 3,
+      "wire": "24390d0acf00000001000000000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(4294967296))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a343239343936373239360d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(9007199254740992)",
+      "client_resp": 3,
+      "wire": "24390d0acf00200000000000000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(9007199254740992))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a393030373139393235343734303939320d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-9007199254740992)",
+      "client_resp": 3,
+      "wire": "24390d0ad3ffe00000000000000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-9007199254740992))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a2d393030373139393235343734303939320d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(1.25)",
+      "client_resp": 3,
+      "wire": "24350d0aca3fa000000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(1.25))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a310d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-3.5)",
+      "client_resp": 3,
+      "wire": "24350d0acac06000000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-3.5))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a2d330d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(1e100)",
+      "client_resp": 3,
+      "wire": "24390d0acb54b249ad2594c37d0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(1e100))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a393232333337323033363835343737353830370d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(1/0)",
+      "client_resp": 3,
+      "wire": "24350d0aca7f8000000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(1/0))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a393232333337323033363835343737353830370d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(-1/0)",
+      "client_resp": 3,
+      "wire": "24350d0acaff8000000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(-1/0))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a2d393232333337323033363835343737353830380d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(0/0)",
+      "client_resp": 3,
+      "wire": "24390d0acb7ff80000000000000d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(0/0))}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a300d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(\"\")",
+      "client_resp": 3,
+      "wire": "24310d0aa00d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(\"\"))}",
+      "client_resp": 3,
+      "wire": "2a310d0a24300d0a0d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(\"a\\000b\\255\")",
+      "client_resp": 3,
+      "wire": "24350d0aa4610062ff0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(\"a\\000b\\255\"))}",
+      "client_resp": 3,
+      "wire": "2a310d0a24340d0a610062ff0d0a"
+    },
+    {
+      "script": "return cmsgpack.pack({})",
+      "client_resp": 3,
+      "wire": "24310d0a900d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack({}))}",
+      "client_resp": 3,
+      "wire": "2a310d0a2a300d0a"
+    },
+    {
+      "script": "return cmsgpack.pack({1,2,3})",
+      "client_resp": 3,
+      "wire": "24340d0a930102030d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack({1,2,3}))}",
+      "client_resp": 3,
+      "wire": "2a310d0a2a330d0a3a310d0a3a320d0a3a330d0a"
+    },
+    {
+      "script": "return cmsgpack.pack({a=42})",
+      "client_resp": 3,
+      "wire": "24340d0a81a1612a0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack({a=42}))}",
+      "client_resp": 3,
+      "wire": "2a310d0a2a300d0a"
+    },
+    {
+      "script": "return cmsgpack.pack({[3]=\"sparse\"})",
+      "client_resp": 3,
+      "wire": "24390d0a8103a67370617273650d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack({[3]=\"sparse\"}))}",
+      "client_resp": 3,
+      "wire": "2a310d0a2a300d0a"
+    },
+    {
+      "script": "return cmsgpack.pack({false,true})",
+      "client_resp": 3,
+      "wire": "24330d0a92c2c30d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack({false,true}))}",
+      "client_resp": 3,
+      "wire": "2a310d0a2a320d0a5f0d0a3a310d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(function() end)",
+      "client_resp": 3,
+      "wire": "24310d0ac00d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(function() end))}",
+      "client_resp": 3,
+      "wire": "2a300d0a"
+    },
+    {
+      "script": "return cmsgpack.pack({{1},{2}})",
+      "client_resp": 3,
+      "wire": "24350d0a92910191020d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack({{1},{2}}))}",
+      "client_resp": 3,
+      "wire": "2a310d0a2a320d0a2a310d0a3a310d0a2a310d0a3a320d0a"
+    },
+    {
+      "script": "local s=string.rep(\"x\",31);local p=cmsgpack.pack(s);return {string.len(p),string.sub(p,1,6),cmsgpack.unpack(p)==s}",
+      "client_resp": 3,
+      "wire": "2a330d0a3a33320d0a24360d0abf78787878780d0a3a310d0a"
+    },
+    {
+      "script": "local s=string.rep(\"x\",32);local p=cmsgpack.pack(s);return {string.len(p),string.sub(p,1,6),cmsgpack.unpack(p)==s}",
+      "client_resp": 3,
+      "wire": "2a330d0a3a33340d0a24360d0ad920787878780d0a3a310d0a"
+    },
+    {
+      "script": "local s=string.rep(\"x\",255);local p=cmsgpack.pack(s);return {string.len(p),string.sub(p,1,6),cmsgpack.unpack(p)==s}",
+      "client_resp": 3,
+      "wire": "2a330d0a3a3235370d0a24360d0ad9ff787878780d0a3a310d0a"
+    },
+    {
+      "script": "local s=string.rep(\"x\",256);local p=cmsgpack.pack(s);return {string.len(p),string.sub(p,1,6),cmsgpack.unpack(p)==s}",
+      "client_resp": 3,
+      "wire": "2a330d0a3a3235390d0a24360d0ada01007878780d0a3a310d0a"
+    },
+    {
+      "script": "local s=string.rep(\"x\",65535);local p=cmsgpack.pack(s);return {string.len(p),string.sub(p,1,6),cmsgpack.unpack(p)==s}",
+      "client_resp": 3,
+      "wire": "2a330d0a3a36353533380d0a24360d0adaffff7878780d0a3a310d0a"
+    },
+    {
+      "script": "local s=string.rep(\"x\",65536);local p=cmsgpack.pack(s);return {string.len(p),string.sub(p,1,6),cmsgpack.unpack(p)==s}",
+      "client_resp": 3,
+      "wire": "2a330d0a3a36353534310d0a24360d0adb00010000780d0a3a310d0a"
+    },
+    {
+      "script": "local a={};for i=1,15 do a[i]=i end;local p=cmsgpack.pack(a);return {string.len(p),string.sub(p,1,8),#cmsgpack.unpack(p)}",
+      "client_resp": 3,
+      "wire": "2a330d0a3a31360d0a24380d0a9f010203040506070d0a3a31350d0a"
+    },
+    {
+      "script": "local a={};for i=1,16 do a[i]=i end;local p=cmsgpack.pack(a);return {string.len(p),string.sub(p,1,8),#cmsgpack.unpack(p)}",
+      "client_resp": 3,
+      "wire": "2a330d0a3a31390d0a24380d0adc001001020304050d0a3a31360d0a"
+    },
+    {
+      "script": "local a={};for i=1,255 do a[i]=i end;local p=cmsgpack.pack(a);return {string.len(p),string.sub(p,1,8),#cmsgpack.unpack(p)}",
+      "client_resp": 3,
+      "wire": "2a330d0a3a3338360d0a24380d0adc00ff01020304050d0a3a3235350d0a"
+    },
+    {
+      "script": "local a={};for i=1,256 do a[i]=i end;local p=cmsgpack.pack(a);return {string.len(p),string.sub(p,1,8),#cmsgpack.unpack(p)}",
+      "client_resp": 3,
+      "wire": "2a330d0a3a3338390d0a24380d0adc010001020304050d0a3a3235360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(0)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(1)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(2)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(3)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(4)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(5)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(6)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(7)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(8)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(9)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(10)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a31300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(11)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a31310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(12)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a31320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(13)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a31330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(14)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a31340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(15)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a31350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(16)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a31360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(17)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a31370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(18)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a31380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(19)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a31390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(20)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a32300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(21)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a32310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(22)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a32320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(23)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a32330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(24)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a32340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(25)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a32350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(26)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a32360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(27)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a32370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(28)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a32380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(29)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a32390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(30)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a33300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(31)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a33310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(32)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a33320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(33)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a33330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(34)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a33340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(35)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a33350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(36)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a33360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(37)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a33370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(38)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a33380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(39)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a33390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(40)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a34300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(41)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a34310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(42)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a34320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(43)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a34330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(44)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a34340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(45)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a34350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(46)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a34360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(47)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a34370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(48)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a34380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(49)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a34390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(50)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a35300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(51)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a35310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(52)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a35320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(53)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a35330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(54)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a35340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(55)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a35350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(56)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a35360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(57)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a35370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(58)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a35380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(59)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a35390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(60)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a36300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(61)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a36310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(62)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a36320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(63)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a36330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(64)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a36340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(65)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a36350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(66)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a36360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(67)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a36370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(68)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a36380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(69)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a36390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(70)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a37300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(71)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a37310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(72)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a37320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(73)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a37330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(74)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a37340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(75)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a37350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(76)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a37360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(77)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a37370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(78)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a37380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(79)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a37390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(80)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a38300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(81)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a38310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(82)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a38320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(83)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a38330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(84)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a38340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(85)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a38350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(86)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a38360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(87)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a38370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(88)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a38380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(89)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a38390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(90)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a39300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(91)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a39310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(92)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a39320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(93)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a39330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(94)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a39340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(95)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a39350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(96)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a39360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(97)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a39370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(98)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a39380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(99)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a39390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(100)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3130300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(101)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3130310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(102)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3130320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(103)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3130330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(104)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3130340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(105)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3130350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(106)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3130360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(107)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3130370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(108)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3130380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(109)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3130390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(110)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3131300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(111)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3131310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(112)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3131320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(113)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3131330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(114)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3131340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(115)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3131350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(116)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3131360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(117)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3131370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(118)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3131380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(119)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3131390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(120)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3132300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(121)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3132310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(122)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3132320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(123)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3132330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(124)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3132340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(125)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3132350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(126)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3132360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(127)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a3132370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(128)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a2a300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(129)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(130)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(131)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(132)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(133)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(134)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(135)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(136)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(137)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(138)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(139)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(140)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(141)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(142)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(143)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(144)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a2a300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(145)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(146)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(147)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(148)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(149)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(150)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(151)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(152)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(153)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(154)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(155)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(156)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(157)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(158)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(159)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(160)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a24300d0a0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(161)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(162)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(163)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(164)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(165)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(166)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(167)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(168)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(169)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(170)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(171)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(172)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(173)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(174)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(175)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(176)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(177)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(178)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(179)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(180)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(181)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(182)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(183)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(184)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(185)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(186)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(187)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(188)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(189)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(190)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(191)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(192)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(193)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(194)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a5f0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(195)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(196)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(197)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(198)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(199)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(200)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(201)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(202)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(203)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(204)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(205)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(206)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(207)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(208)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(209)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(210)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(211)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(212)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(213)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(214)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(215)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(216)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2434300d0a757365725f7363726970743a313a20426164206461746120666f726d617420696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(217)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(218)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(219)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(220)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(221)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(222)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(223)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(224)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d33320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(225)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d33310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(226)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d33300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(227)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d32390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(228)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d32380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(229)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d32370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(230)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d32360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(231)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d32350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(232)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d32340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(233)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d32330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(234)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d32320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(235)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d32310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(236)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d32300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(237)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d31390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(238)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d31380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(239)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d31370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(240)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d31360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(241)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d31350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(242)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d31340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(243)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d31330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(244)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d31320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(245)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d31310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(246)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d31300d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(247)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d390d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(248)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d380d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(249)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d370d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(250)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d360d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(251)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d350d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(252)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d340d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(253)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d330d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(254)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d320d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(255)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a2d310d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.pack() end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2437320d0a757365725f7363726970743a313a2062616420617267756d656e7420233020746f20277061636b2720284d6573736167655061636b207061636b206e6565647320696e7075742e290d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack() end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2437340d0a757365725f7363726970743a313a2062616420617267756d656e7420233120746f2027756e7061636b272028737472696e672065787065637465642c20676f74206e6f2076616c7565290d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack({}) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2437310d0a757365725f7363726970743a313a2062616420617267756d656e7420233120746f2027756e7061636b272028737472696e672065787065637465642c20676f74207461626c65290d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack_one(\"abc\",-1) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2437340d0a757365725f7363726970743a313a20496e76616c6964207265717565737420746f20756e7061636b2077697468206f6666736574206f66202d3120616e64206c696d6974206f6620332e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack_limit(\"abc\",-1) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2437330d0a757365725f7363726970743a313a20496e76616c6964207265717565737420746f20756e7061636b2077697468206f6666736574206f66203020616e64206c696d6974206f6620332e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack_one(\"abc\",4) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2435380d0a757365725f7363726970743a313a205374617274206f666673657420342067726561746572207468616e20696e707574206c656e67746820332e0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(0x81,0xc0,1)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2431380d0a7461626c6520696e646578206973206e696c0d0a"
+    },
+    {
+      "script": "local ok,value=pcall(function() return cmsgpack.unpack(string.char(0x91)) end);return {ok,value}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a2433380d0a757365725f7363726970743a313a204d697373696e6720627974657320696e20696e7075742e0d0a"
+    },
+    {
+      "script": "return cmsgpack.pack(1,\"x\",false,nil)",
+      "client_resp": 3,
+      "wire": "24350d0a01a178c2c00d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack(cmsgpack.pack(1,\"x\",false))}",
+      "client_resp": 3,
+      "wire": "2a330d0a3a310d0a24310d0a780d0a5f0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack_one(cmsgpack.pack(1,\"x\",false))}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a310d0a3a310d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack_one(cmsgpack.pack(1,\"x\",false),1)}",
+      "client_resp": 3,
+      "wire": "2a320d0a3a330d0a24310d0a780d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack_limit(cmsgpack.pack(1,\"x\",false),2)}",
+      "client_resp": 3,
+      "wire": "2a330d0a3a330d0a3a310d0a24310d0a780d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack_limit(cmsgpack.pack(1,\"x\",false),0)}",
+      "client_resp": 3,
+      "wire": "2a330d0a3a310d0a24310d0a780d0a5f0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack_limit(cmsgpack.pack(1,\"x\",false),3)}",
+      "client_resp": 3,
+      "wire": "2a340d0a3a2d310d0a3a310d0a24310d0a780d0a5f0d0a"
+    },
+    {
+      "script": "return {cmsgpack.unpack_one(\"\")}",
+      "client_resp": 3,
+      "wire": "2a310d0a3a2d310d0a"
+    },
+    {
+      "script": "local a={};a[1]=a;return cmsgpack.pack(a)",
+      "client_resp": 3,
+      "wire": "2431370d0a91919191919191919191919191919191c00d0a"
+    },
+    {
+      "script": "local a={};a.x=a;return cmsgpack.pack(a)",
+      "client_resp": 3,
+      "wire": "2434390d0a81a17881a17881a17881a17881a17881a17881a17881a17881a17881a17881a17881a17881a17881a17881a17881a178c00d0a"
+    },
+    {
+      "script": "return {cmsgpack._NAME,cmsgpack._VERSION}",
+      "client_resp": 3,
+      "wire": "2a320d0a24380d0a636d73677061636b0d0a2431380d0a6c75612d636d73677061636b20302e342e300d0a"
+    },
+    {
+      "script": "local ok,err=pcall(function() cmsgpack.pack=nil end);return {ok,string.find(err,'readonly table',1,true)~=nil}",
+      "client_resp": 3,
+      "wire": "2a320d0a5f0d0a3a310d0a"
+    }
+  ]
+}

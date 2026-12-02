@@ -62,3 +62,67 @@ def check_generic(actual, reference):
             checks += 1
         checks += 3
     return checks
+
+
+def check_scan_mutations(actual, reference):
+    """Compare SCAN's continuous-presence contract, not implementation-specific pages."""
+    stable = {f'scan-mutation:stable:{n}'.encode() for n in range(200)}
+    transient = [f'scan-mutation:temporary:{n}' for n in range(40)]
+    for client in (actual, reference):
+        client.mset({key: b'v' for key in stable})
+        cursor = 0
+        seen = set()
+        try:
+            for page in range(1000):
+                cursor, keys = client.scan(cursor, match='scan-mutation:stable:*', count=7, _type='string')
+                assert set(keys) <= stable
+                seen.update(keys)
+                if cursor == 0:
+                    break
+                if page % 2:
+                    client.delete(*transient)
+                else:
+                    client.mset({key: b'temporary' for key in transient})
+            else:
+                raise AssertionError('SCAN failed to terminate over a bounded keyspace')
+            assert seen == stable, stable - seen
+        finally:
+            client.delete(*stable, *transient)
+    return 2
+
+
+def check_member_scan_mutations(actual, reference):
+    stable = {f'stable:{n}'.encode() for n in range(600)}
+    transient = [f'temporary:{n}'.encode() for n in range(40)]
+    for client in (actual, reference):
+        for kind in ('hash', 'set', 'zset'):
+            key = 'scan-members:' + kind
+            client.delete(key)
+            if kind == 'hash': client.hset(key, mapping={m: b'v' for m in stable})
+            elif kind == 'set': client.sadd(key, *stable)
+            else: client.zadd(key, {m: 1 for m in stable})
+            cursor, seen = 0, set()
+            try:
+                for page in range(1000):
+                    scan = {'hash': client.hscan, 'set': client.sscan, 'zset': client.zscan}[kind]
+                    cursor, members = scan(key, cursor, match='stable:*', count=7)
+                    if kind == 'hash':
+                        assert all(value == b'v' for value in members.values())
+                        members = members.keys()
+                    elif kind == 'zset':
+                        assert all(score == 1 for _, score in members)
+                        members = [member for member, _ in members]
+                    assert set(members) <= stable
+                    seen.update(members)
+                    if cursor == 0: break
+                    if page % 2:
+                        {'hash': client.hdel, 'set': client.srem, 'zset': client.zrem}[kind](key, *transient)
+                    elif kind == 'hash': client.hset(key, mapping={m: b't' for m in transient})
+                    elif kind == 'set': client.sadd(key, *transient)
+                    else: client.zadd(key, {m: 2 for m in transient})
+                else:
+                    raise AssertionError(('member scan failed to terminate', kind))
+                assert seen == stable, (kind, stable - seen)
+            finally:
+                client.delete(key)
+    return 6

@@ -18,7 +18,7 @@ pub(super) fn execute(
         };
     }
     let old = engine
-        .get(args[2], now)
+        .lookup_key(args[2], now)
         .ok_or(Reply::Error("ERR The specified key does not exist"))?;
     let bytes = validate(old)?;
     if eq(command, b"ENCODING") {

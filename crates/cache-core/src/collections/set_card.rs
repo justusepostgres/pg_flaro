@@ -26,14 +26,16 @@ fn run(engine: &Engine, a: &[&[u8]], now: i64) -> Result<Reply> {
         if !a[i].eq_ignore_ascii_case(b"LIMIT") || i + 1 >= a.len() {
             return Err(SYNTAX);
         }
-        limit = u64::try_from(integer(a[i + 1])?)
-            .map_err(|_| Reply::Error("ERR LIMIT can't be negative"))?;
+        limit = u64::try_from(
+            integer(a[i + 1]).map_err(|_| Reply::Error("ERR LIMIT can't be negative"))?,
+        )
+        .map_err(|_| Reply::Error("ERR LIMIT can't be negative"))?;
         i += 2;
     }
     let mut sets = Vec::with_capacity(count);
     let mut missing = false;
     for key in &a[2..2 + count] {
-        match engine.get(key, now) {
+        match engine.lookup_key(key, now) {
             None => missing = true,
             Some(entry) => match entry.value.collection() {
                 Some(Collection::Set(set)) => sets.push(set),

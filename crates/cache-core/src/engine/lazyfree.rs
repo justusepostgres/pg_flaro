@@ -28,6 +28,10 @@ fn worker() -> Result<&'static Sender<Vec<Entry>>, &'static str> {
         .map_err(|error| *error)
 }
 
+pub(super) fn prepare() -> Result<(), &'static str> {
+    worker().map(|_| ())
+}
+
 pub(super) fn reclaim(entries: Vec<Entry>) {
     if entries.is_empty() {
         return;

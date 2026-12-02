@@ -133,7 +133,8 @@ pub(super) fn run(
     } else {
         None
     };
-    let old = engine.get(a[1], now);
+    let access_before = engine.access_checkpoint(a[1]);
+    let old = engine.lookup_key(a[1], now);
     let hash = match old.and_then(|entry| entry.value.collection()) {
         Some(Collection::Hash(hash)) => Some(hash),
         None if old.is_none() => None,
@@ -217,7 +218,12 @@ pub(super) fn run(
     if transient && matches!(reply, Reply::Integer(1)) {
         engine.touch_watch(a[1]);
     }
-    Ok(reply)
+    Ok(super::super::strings::restore_on_error(
+        engine,
+        a[1],
+        access_before,
+        reply,
+    ))
 }
 
 #[cfg(test)]

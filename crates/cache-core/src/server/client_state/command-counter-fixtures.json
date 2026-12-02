@@ -1,0 +1,4426 @@
+{
+  "redis_version": "8.2.11",
+  "initial": 2,
+  "steps": [
+    {
+      "command": [
+        "PING"
+      ],
+      "count": 3,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "ping",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "GET",
+        "missing"
+      ],
+      "count": 4,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "get",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "GET"
+      ],
+      "count": 4,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "get",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "NOT_A_COMMAND"
+      ],
+      "count": 4,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "NULL",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "SET",
+        "forbidden",
+        "value"
+      ],
+      "count": 4,
+      "audit_counts": [
+        4
+      ],
+      "audit_flags": [
+        "N"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 0,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "746f706c6576656c",
+            "object": "736574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "4e",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3137",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "736574",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "34"
+          }
+        }
+      ],
+      "last_command": "set",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "AUTH",
+        "missing",
+        "secret"
+      ],
+      "count": 5,
+      "audit_counts": [
+        4
+      ],
+      "audit_flags": [
+        "N"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 1,
+          "bulk": {
+            "reason": "61757468",
+            "context": "746f706c6576656c",
+            "object": "41555448",
+            "username": "6d697373696e67"
+          },
+          "client": {
+            "name": "",
+            "flags": "4e",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3137",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "61757468",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "34"
+          }
+        }
+      ],
+      "last_command": "auth",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "EVAL",
+        "redis.call('GET','missing'); return redis.pcall('GET','missing')",
+        "0"
+      ],
+      "count": 8,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "eval",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "EVAL",
+        "return redis.pcall('NOT_A_COMMAND')",
+        "0"
+      ],
+      "count": 9,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "eval",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "EVAL",
+        "return redis.pcall('SET','forbidden','value')",
+        "0"
+      ],
+      "count": 10,
+      "audit_counts": [
+        9
+      ],
+      "audit_flags": [
+        "N"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 2,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "6c7561",
+            "object": "736574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "4e",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3530",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "6576616c",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "39"
+          }
+        }
+      ],
+      "last_command": "eval",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "EVAL",
+        "redis.call('GET','missing'); return redis.pcall('SET','forbidden','value')",
+        "0"
+      ],
+      "count": 12,
+      "audit_counts": [
+        11
+      ],
+      "audit_flags": [
+        "N"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 3,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "6c7561",
+            "object": "736574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "4e",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3739",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "6576616c",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3131"
+          }
+        }
+      ],
+      "last_command": "eval",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "FUNCTION",
+        "LOAD",
+        "#!lua name=counts\nredis.register_function('readtwice', function() redis.call('GET','missing'); return redis.call('GET','missing') end)"
+      ],
+      "count": 13,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "function|load",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "FCALL",
+        "readtwice",
+        "0"
+      ],
+      "count": 16,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "fcall",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "MULTI"
+      ],
+      "count": 17,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "multi",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": 0,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "GET",
+        "missing"
+      ],
+      "count": 17,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "get",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": true,
+      "multi": 1,
+      "multi_memory": 26
+    },
+    {
+      "command": [
+        "PING"
+      ],
+      "count": 17,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "ping",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": true,
+      "multi": 2,
+      "multi_memory": 38
+    },
+    {
+      "command": [
+        "EXEC"
+      ],
+      "count": 20,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "exec",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "MULTI"
+      ],
+      "count": 21,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "multi",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": 0,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "GET"
+      ],
+      "count": 21,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "get",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": 0,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "GET",
+        "ignored"
+      ],
+      "count": 21,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "get",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": true,
+      "multi": 0,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "PING"
+      ],
+      "count": 21,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "ping",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": true,
+      "multi": 0,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "EXEC"
+      ],
+      "count": 22,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "exec",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "EXEC"
+      ],
+      "count": 23,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "exec",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "DISCARD"
+      ],
+      "count": 24,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "discard",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "MULTI"
+      ],
+      "count": 25,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "multi",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": 0,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "GET",
+        "retained"
+      ],
+      "count": 25,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "get",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": true,
+      "multi": 1,
+      "multi_memory": 27
+    },
+    {
+      "command": [
+        "NOT_A_COMMAND"
+      ],
+      "count": 25,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "NULL",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": 1,
+      "multi_memory": 27
+    },
+    {
+      "command": [
+        "GET",
+        "ignored"
+      ],
+      "count": 25,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "get",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": true,
+      "multi": 1,
+      "multi_memory": 27
+    },
+    {
+      "command": [
+        "EXEC"
+      ],
+      "count": 26,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "exec",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "MULTI"
+      ],
+      "count": 27,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "multi",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": 0,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "SET",
+        "forbidden",
+        "value"
+      ],
+      "count": 27,
+      "audit_counts": [
+        27
+      ],
+      "audit_flags": [
+        "x"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 4,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "6d756c7469",
+            "object": "736574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "78",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "30",
+            "watch": "30",
+            "argv-mem": "3137",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "736574",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3237"
+          }
+        }
+      ],
+      "last_command": "set",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": 0,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "GET",
+        "ignored"
+      ],
+      "count": 27,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "get",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": true,
+      "multi": 0,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "EXEC"
+      ],
+      "count": 28,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "exec",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "MULTI"
+      ],
+      "count": 29,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "multi",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": 0,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "MULTI"
+      ],
+      "count": 30,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "multi",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": 0,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "GET",
+        "missing"
+      ],
+      "count": 30,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "get",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": true,
+      "multi": 1,
+      "multi_memory": 26
+    },
+    {
+      "command": [
+        "DISCARD"
+      ],
+      "count": 31,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "discard",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "LPUSH",
+        "list",
+        "value"
+      ],
+      "count": 32,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "lpush",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "GET",
+        "list"
+      ],
+      "count": 33,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "get",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "BLPOP",
+        "empty",
+        "0.001"
+      ],
+      "count": 34,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "blpop",
+      "blocked_command": "blpop",
+      "argument_bytes": 0,
+      "blocked_argument_bytes": 15,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "MULTI"
+      ],
+      "count": 35,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "multi",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": 0,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "GET",
+        "list"
+      ],
+      "count": 35,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "get",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": true,
+      "multi": 1,
+      "multi_memory": 23
+    },
+    {
+      "command": [
+        "EVAL",
+        "return redis.call('GET','missing')",
+        "0"
+      ],
+      "count": 35,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "eval",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": true,
+      "multi": 2,
+      "multi_memory": 86
+    },
+    {
+      "command": [
+        "EXEC"
+      ],
+      "count": 39,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "exec",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "MULTI"
+      ],
+      "count": 40,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "multi",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": 0,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "ACL",
+        "SETUSER",
+        "reader",
+        "-get"
+      ],
+      "count": 40,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "acl|setuser",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": true,
+      "multi": 1,
+      "multi_memory": 52
+    },
+    {
+      "command": [
+        "GET",
+        "missing"
+      ],
+      "count": 40,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "get",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": true,
+      "multi": 2,
+      "multi_memory": 78
+    },
+    {
+      "command": [
+        "ACL",
+        "SETUSER",
+        "reader",
+        "+get"
+      ],
+      "count": 40,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "acl|setuser",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": true,
+      "multi": 3,
+      "multi_memory": 130
+    },
+    {
+      "command": [
+        "EXEC"
+      ],
+      "count": 43,
+      "audit_counts": [
+        41
+      ],
+      "audit_flags": [
+        "x"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 5,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "6d756c7469",
+            "object": "676574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "78",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "33",
+            "watch": "30",
+            "argv-mem": "34",
+            "multi-mem": "313330",
+            "events": "72",
+            "cmd": "65786563",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3431"
+          }
+        }
+      ],
+      "last_command": "exec",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "WATCH",
+        "list"
+      ],
+      "count": 44,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "watch",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "DEL",
+        "list"
+      ],
+      "count": 45,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "del",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "MULTI"
+      ],
+      "count": 46,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "multi",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": 0,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "GET",
+        "ignored"
+      ],
+      "count": 46,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "get",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": true,
+      "multi": 0,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "EXEC"
+      ],
+      "count": 47,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "exec",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "WATCH",
+        "lua-watch",
+        "other-watch"
+      ],
+      "count": 48,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "watch",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "SET",
+        "denied",
+        "v"
+      ],
+      "count": 48,
+      "audit_counts": [
+        48
+      ],
+      "audit_flags": [
+        "N"
+      ],
+      "audit_watches": [
+        2
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 6,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "746f706c6576656c",
+            "object": "736574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "4e",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "32",
+            "argv-mem": "3130",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "736574",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3438"
+          }
+        }
+      ],
+      "last_command": "set",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "EVAL",
+        "redis.call('LPUSH','lua-watch','v'); return redis.pcall('SET','denied','v')",
+        "0"
+      ],
+      "count": 50,
+      "audit_counts": [
+        49
+      ],
+      "audit_flags": [
+        "d"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 7,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "6c7561",
+            "object": "736574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "64",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3830",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "6576616c",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3439"
+          }
+        }
+      ],
+      "last_command": "eval",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "UNWATCH"
+      ],
+      "count": 51,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "unwatch",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "WATCH",
+        "missing"
+      ],
+      "count": 52,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "watch",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "LPUSH",
+        "missing",
+        "value"
+      ],
+      "count": 53,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "lpush",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "SET",
+        "denied",
+        "v"
+      ],
+      "count": 53,
+      "audit_counts": [
+        53
+      ],
+      "audit_flags": [
+        "d"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 8,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "746f706c6576656c",
+            "object": "736574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "64",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3130",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "736574",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3533"
+          }
+        }
+      ],
+      "last_command": "set",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "MULTI"
+      ],
+      "count": 54,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "multi",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": 0,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "SET",
+        "denied",
+        "v"
+      ],
+      "count": 54,
+      "audit_counts": [
+        54
+      ],
+      "audit_flags": [
+        "xd"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 9,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "6d756c7469",
+            "object": "736574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "7864",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "30",
+            "watch": "30",
+            "argv-mem": "3130",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "736574",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3534"
+          }
+        }
+      ],
+      "last_command": "set",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": 0,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "DISCARD"
+      ],
+      "count": 55,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "discard",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "SET",
+        "denied",
+        "v"
+      ],
+      "count": 55,
+      "audit_counts": [
+        55
+      ],
+      "audit_flags": [
+        "N"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 10,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "746f706c6576656c",
+            "object": "736574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "4e",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3130",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "736574",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3535"
+          }
+        }
+      ],
+      "last_command": "set",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "WATCH",
+        "missing"
+      ],
+      "count": 56,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "watch",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "DEL",
+        "missing"
+      ],
+      "count": 57,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "del",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "UNWATCH"
+      ],
+      "count": 58,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "unwatch",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "SET",
+        "denied",
+        "v"
+      ],
+      "count": 58,
+      "audit_counts": [
+        58
+      ],
+      "audit_flags": [
+        "N"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 11,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "746f706c6576656c",
+            "object": "736574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "4e",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3130",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "736574",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3538"
+          }
+        }
+      ],
+      "last_command": "set",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "WATCH",
+        "list"
+      ],
+      "count": 59,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "watch",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "LPUSH",
+        "list",
+        "v"
+      ],
+      "count": 60,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "lpush",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "RESET"
+      ],
+      "count": 61,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "reset",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "AUTH",
+        "reader",
+        ""
+      ],
+      "count": 62,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "auth",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "SET",
+        "denied",
+        "v"
+      ],
+      "count": 62,
+      "audit_counts": [
+        62
+      ],
+      "audit_flags": [
+        "N"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 12,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "746f706c6576656c",
+            "object": "736574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "4e",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3130",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "736574",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3632"
+          }
+        }
+      ],
+      "last_command": "set",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "WATCH",
+        "list",
+        "absent-watch"
+      ],
+      "count": 63,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "watch",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "SET",
+        "denied",
+        "v"
+      ],
+      "count": 63,
+      "audit_counts": [
+        63
+      ],
+      "audit_flags": [
+        "N"
+      ],
+      "audit_watches": [
+        2
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 13,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "746f706c6576656c",
+            "object": "736574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "4e",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "32",
+            "argv-mem": "3130",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "736574",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3633"
+          }
+        }
+      ],
+      "last_command": "set",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "FLUSHDB"
+      ],
+      "count": 64,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "flushdb",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "SET",
+        "denied",
+        "v"
+      ],
+      "count": 64,
+      "audit_counts": [
+        64
+      ],
+      "audit_flags": [
+        "d"
+      ],
+      "audit_watches": [
+        2
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 14,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "746f706c6576656c",
+            "object": "736574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "64",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "32",
+            "argv-mem": "3130",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "736574",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3634"
+          }
+        }
+      ],
+      "last_command": "set",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "MULTI"
+      ],
+      "count": 65,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "multi",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": 0,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "EXEC"
+      ],
+      "count": 66,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "exec",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "SET",
+        "denied",
+        "v"
+      ],
+      "count": 66,
+      "audit_counts": [
+        66
+      ],
+      "audit_flags": [
+        "N"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 15,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "746f706c6576656c",
+            "object": "736574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "4e",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3130",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "736574",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3636"
+          }
+        }
+      ],
+      "last_command": "set",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "WATCH",
+        "history"
+      ],
+      "count": 67,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "watch",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "LPUSH",
+        "history",
+        "v"
+      ],
+      "count": 68,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "lpush",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "FLUSHALL"
+      ],
+      "count": 69,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "flushall",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "SET",
+        "denied",
+        "v"
+      ],
+      "count": 69,
+      "audit_counts": [
+        69
+      ],
+      "audit_flags": [
+        "d"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 16,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "746f706c6576656c",
+            "object": "736574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "64",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3130",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "736574",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3639"
+          }
+        }
+      ],
+      "last_command": "set",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "UNWATCH"
+      ],
+      "count": 70,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "unwatch",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "LPUSH",
+        "history",
+        "v"
+      ],
+      "count": 71,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "lpush",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "WATCH",
+        "history"
+      ],
+      "count": 72,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "watch",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "FLUSHALL"
+      ],
+      "count": 73,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "flushall",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "LPUSH",
+        "history",
+        "v"
+      ],
+      "count": 74,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "lpush",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "SET",
+        "denied",
+        "v"
+      ],
+      "count": 74,
+      "audit_counts": [
+        74
+      ],
+      "audit_flags": [
+        "d"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 17,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "746f706c6576656c",
+            "object": "736574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "64",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3130",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "736574",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3734"
+          }
+        }
+      ],
+      "last_command": "set",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "RESET"
+      ],
+      "count": 75,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "reset",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "PING"
+      ],
+      "count": 76,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "ping",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "AUTH",
+        "reader",
+        ""
+      ],
+      "count": 77,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "auth",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "EVAL",
+        "redis.pcall('SET','denied','v'); return redis.pcall('SET','denied','v')",
+        "0"
+      ],
+      "count": 78,
+      "audit_counts": [
+        77
+      ],
+      "audit_flags": [
+        "N"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 2,
+          "entry-id": 18,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "6c7561",
+            "object": "736574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "4e",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3736",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "6576616c",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3737"
+          }
+        }
+      ],
+      "last_command": "eval",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "ACL",
+        "SETUSER",
+        "reader",
+        "resetkeys",
+        "~allowed:*"
+      ],
+      "count": 79,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "acl|setuser",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "GET",
+        "forbidden"
+      ],
+      "count": 79,
+      "audit_counts": [
+        79
+      ],
+      "audit_flags": [
+        "N"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 19,
+          "bulk": {
+            "reason": "6b6579",
+            "context": "746f706c6576656c",
+            "object": "666f7262696464656e",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "4e",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3132",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "676574",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3739"
+          }
+        }
+      ],
+      "last_command": "get",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "EVAL",
+        "return redis.pcall('GET','forbidden')",
+        "0"
+      ],
+      "count": 80,
+      "audit_counts": [
+        79
+      ],
+      "audit_flags": [
+        "N"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 20,
+          "bulk": {
+            "reason": "6b6579",
+            "context": "6c7561",
+            "object": "666f7262696464656e",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "4e",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3432",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "6576616c",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3739"
+          }
+        }
+      ],
+      "last_command": "eval",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "SORT",
+        "allowed:list",
+        "BY",
+        "forbidden:*"
+      ],
+      "count": 81,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "sort",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "EVAL",
+        "return redis.pcall('SORT','allowed:list','GET','forbidden:*')",
+        "0"
+      ],
+      "count": 83,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "eval",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "ACL",
+        "DRYRUN",
+        "reader",
+        "GET",
+        "forbidden"
+      ],
+      "count": 84,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "acl|dryrun",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "EVAL",
+        "return redis.acl_check_cmd('GET','forbidden')",
+        "0"
+      ],
+      "count": 85,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "eval",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "ACL",
+        "SETUSER",
+        "reader",
+        "resetkeys",
+        "~*"
+      ],
+      "count": 86,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "acl|setuser",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "HELLO",
+        "3",
+        "AUTH",
+        "missing",
+        "secret"
+      ],
+      "count": 87,
+      "audit_counts": [
+        86
+      ],
+      "audit_flags": [
+        "N"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 21,
+          "bulk": {
+            "reason": "61757468",
+            "context": "746f706c6576656c",
+            "object": "48454c4c4f",
+            "username": "6d697373696e67"
+          },
+          "client": {
+            "name": "",
+            "flags": "4e",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3233",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "68656c6c6f",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3836"
+          }
+        }
+      ],
+      "last_command": "hello",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "HELLO",
+        "3"
+      ],
+      "count": 88,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "hello",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "AUTH",
+        "missing",
+        "secret"
+      ],
+      "count": 89,
+      "audit_counts": [
+        88
+      ],
+      "audit_flags": [
+        "N"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 22,
+          "bulk": {
+            "reason": "61757468",
+            "context": "746f706c6576656c",
+            "object": "41555448",
+            "username": "6d697373696e67"
+          },
+          "client": {
+            "name": "",
+            "flags": "4e",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3137",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "61757468",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "33",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3838"
+          }
+        }
+      ],
+      "last_command": "auth",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "SET",
+        "denied",
+        "v"
+      ],
+      "count": 89,
+      "audit_counts": [
+        89
+      ],
+      "audit_flags": [
+        "N"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 23,
+          "bulk": {
+            "reason": "636f6d6d616e64",
+            "context": "746f706c6576656c",
+            "object": "736574",
+            "username": "726561646572"
+          },
+          "client": {
+            "name": "",
+            "flags": "4e",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3130",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "736574",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "33",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3839"
+          }
+        }
+      ],
+      "last_command": "set",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "HELLO",
+        "2"
+      ],
+      "count": 90,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "hello",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "AUTH",
+        "internal connection",
+        "secret"
+      ],
+      "count": 91,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "auth",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "AUTH",
+        "secret"
+      ],
+      "count": 92,
+      "audit_counts": [],
+      "audit_flags": [],
+      "audit_watches": [],
+      "audit_fields": [],
+      "audit_records": [],
+      "last_command": "auth",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "HELLO",
+        "2",
+        "AUTH",
+        "internal connection",
+        "secret"
+      ],
+      "count": 93,
+      "audit_counts": [
+        92
+      ],
+      "audit_flags": [
+        "N"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 24,
+          "bulk": {
+            "reason": "61757468",
+            "context": "746f706c6576656c",
+            "object": "48454c4c4f",
+            "username": "696e7465726e616c20636f6e6e656374696f6e"
+          },
+          "client": {
+            "name": "",
+            "flags": "4e",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3335",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "68656c6c6f",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3932"
+          }
+        }
+      ],
+      "last_command": "hello",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    },
+    {
+      "command": [
+        "aUtH",
+        "missing",
+        "secret"
+      ],
+      "count": 94,
+      "audit_counts": [
+        93
+      ],
+      "audit_flags": [
+        "N"
+      ],
+      "audit_watches": [
+        0
+      ],
+      "audit_fields": [
+        [
+          "id",
+          "addr",
+          "laddr",
+          "fd",
+          "name",
+          "age",
+          "idle",
+          "flags",
+          "db",
+          "sub",
+          "psub",
+          "ssub",
+          "multi",
+          "watch",
+          "qbuf",
+          "qbuf-free",
+          "argv-mem",
+          "multi-mem",
+          "rbs",
+          "rbp",
+          "obl",
+          "oll",
+          "omem",
+          "tot-mem",
+          "events",
+          "cmd",
+          "user",
+          "redir",
+          "resp",
+          "lib-name",
+          "lib-ver",
+          "io-thread",
+          "tot-net-in",
+          "tot-net-out",
+          "tot-cmds"
+        ]
+      ],
+      "audit_records": [
+        {
+          "fields": [
+            "count",
+            "reason",
+            "context",
+            "object",
+            "username",
+            "age-seconds",
+            "client-info",
+            "entry-id",
+            "timestamp-created",
+            "timestamp-last-updated"
+          ],
+          "count": 1,
+          "entry-id": 25,
+          "bulk": {
+            "reason": "61757468",
+            "context": "746f706c6576656c",
+            "object": "61557448",
+            "username": "6d697373696e67"
+          },
+          "client": {
+            "name": "",
+            "flags": "4e",
+            "db": "30",
+            "sub": "30",
+            "psub": "30",
+            "ssub": "30",
+            "multi": "2d31",
+            "watch": "30",
+            "argv-mem": "3137",
+            "multi-mem": "30",
+            "events": "72",
+            "cmd": "61757468",
+            "user": "726561646572",
+            "redir": "2d31",
+            "resp": "32",
+            "lib-name": "",
+            "lib-ver": "",
+            "io-thread": "30",
+            "tot-cmds": "3933"
+          }
+        }
+      ],
+      "last_command": "auth",
+      "blocked_command": null,
+      "argument_bytes": 0,
+      "blocked_argument_bytes": null,
+      "queued": false,
+      "multi": -1,
+      "multi_memory": 0
+    }
+  ]
+}

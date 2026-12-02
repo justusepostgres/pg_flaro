@@ -1,0 +1,1081 @@
+{
+  "redis_version": "8.2.11",
+  "cases": [
+    {
+      "command": [
+        "SET",
+        "key",
+        "value"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "command": [
+        "GET",
+        "key"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "command": [
+        "SORT",
+        "key"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "SORT_RO",
+        "key"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "BITFIELD",
+        "key",
+        "GET",
+        "u8",
+        "0"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2a310d0a3a300d0a"
+    },
+    {
+      "command": [
+        "BITFIELD_RO",
+        "key",
+        "GET",
+        "u8",
+        "0"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2a310d0a3a300d0a"
+    },
+    {
+      "command": [
+        "BLPOP",
+        "key",
+        "0"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "command": [
+        "MULTI"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "EXEC"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "DISCARD"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "WATCH",
+        "key"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "LOAD",
+        "return 1"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "LOAD"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "EXISTS",
+        "abc"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "FLUSH"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "unknown"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "CLIENT",
+        "ID"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "CLIENT",
+        "SETNAME",
+        "name"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "CLIENT",
+        "unknown"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "CLUSTER",
+        "NODES"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d455252205468697320696e7374616e63652068617320636c757374657220737570706f72742064697361626c65640d0a"
+    },
+    {
+      "command": [
+        "CLUSTER",
+        "SETSLOT",
+        "1",
+        "STABLE"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d455252205468697320696e7374616e63652068617320636c757374657220737570706f72742064697361626c65640d0a"
+    },
+    {
+      "command": [
+        "COMMAND",
+        "COUNT"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "3a3236370d0a"
+    },
+    {
+      "command": [
+        "COMMAND",
+        "INFO",
+        "GET"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2a310d0a2a31300d0a24330d0a6765740d0a3a320d0a2a320d0a2b726561646f6e6c790d0a2b666173740d0a3a310d0a3a310d0a3a310d0a2a330d0a2b40726561640d0a2b40737472696e670d0a2b40666173740d0a2a300d0a2a310d0a2a360d0a24350d0a666c6167730d0a2a320d0a2b524f0d0a2b6163636573730d0a2431320d0a626567696e5f7365617263680d0a2a340d0a24340d0a747970650d0a24350d0a696e6465780d0a24340d0a737065630d0a2a320d0a24350d0a696e6465780d0a3a310d0a24390d0a66696e645f6b6579730d0a2a340d0a24340d0a747970650d0a24350d0a72616e67650d0a24340d0a737065630d0a2a360d0a24370d0a6c6173746b65790d0a3a300d0a24370d0a6b6579737465700d0a3a310d0a24350d0a6c696d69740d0a3a300d0a2a300d0a"
+    },
+    {
+      "command": [
+        "COMMAND",
+        "BOGUS"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "mUlTi"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "sCrIpT",
+        "LoAd",
+        "return 1"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SET"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "not-a-command"
+      ],
+      "read_only": false,
+      "client_resp": 2,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SET",
+        "key",
+        "value"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a"
+    },
+    {
+      "command": [
+        "GET",
+        "key"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "242d310d0a"
+    },
+    {
+      "command": [
+        "SORT",
+        "key"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a"
+    },
+    {
+      "command": [
+        "SORT_RO",
+        "key"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "BITFIELD",
+        "key",
+        "GET",
+        "u8",
+        "0"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a"
+    },
+    {
+      "command": [
+        "BITFIELD_RO",
+        "key",
+        "GET",
+        "u8",
+        "0"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2a310d0a3a300d0a"
+    },
+    {
+      "command": [
+        "BLPOP",
+        "key",
+        "0"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a"
+    },
+    {
+      "command": [
+        "MULTI"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "EXEC"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "DISCARD"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "WATCH",
+        "key"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "LOAD",
+        "return 1"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "LOAD"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "EXISTS",
+        "abc"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "FLUSH"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "unknown"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "CLIENT",
+        "ID"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "CLIENT",
+        "SETNAME",
+        "name"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "CLIENT",
+        "unknown"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "CLUSTER",
+        "NODES"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d455252205468697320696e7374616e63652068617320636c757374657220737570706f72742064697361626c65640d0a"
+    },
+    {
+      "command": [
+        "CLUSTER",
+        "SETSLOT",
+        "1",
+        "STABLE"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d455252205468697320696e7374616e63652068617320636c757374657220737570706f72742064697361626c65640d0a"
+    },
+    {
+      "command": [
+        "COMMAND",
+        "COUNT"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "3a3236370d0a"
+    },
+    {
+      "command": [
+        "COMMAND",
+        "INFO",
+        "GET"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2a310d0a2a31300d0a24330d0a6765740d0a3a320d0a2a320d0a2b726561646f6e6c790d0a2b666173740d0a3a310d0a3a310d0a3a310d0a2a330d0a2b40726561640d0a2b40737472696e670d0a2b40666173740d0a2a300d0a2a310d0a2a360d0a24350d0a666c6167730d0a2a320d0a2b524f0d0a2b6163636573730d0a2431320d0a626567696e5f7365617263680d0a2a340d0a24340d0a747970650d0a24350d0a696e6465780d0a24340d0a737065630d0a2a320d0a24350d0a696e6465780d0a3a310d0a24390d0a66696e645f6b6579730d0a2a340d0a24340d0a747970650d0a24350d0a72616e67650d0a24340d0a737065630d0a2a360d0a24370d0a6c6173746b65790d0a3a300d0a24370d0a6b6579737465700d0a3a310d0a24350d0a6c696d69740d0a3a300d0a2a300d0a"
+    },
+    {
+      "command": [
+        "COMMAND",
+        "BOGUS"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "mUlTi"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "sCrIpT",
+        "LoAd",
+        "return 1"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SET"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "not-a-command"
+      ],
+      "read_only": true,
+      "client_resp": 2,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SET",
+        "key",
+        "value"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2b4f4b0d0a"
+    },
+    {
+      "command": [
+        "GET",
+        "key"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "command": [
+        "SORT",
+        "key"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "SORT_RO",
+        "key"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "BITFIELD",
+        "key",
+        "GET",
+        "u8",
+        "0"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2a310d0a3a300d0a"
+    },
+    {
+      "command": [
+        "BITFIELD_RO",
+        "key",
+        "GET",
+        "u8",
+        "0"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2a310d0a3a300d0a"
+    },
+    {
+      "command": [
+        "BLPOP",
+        "key",
+        "0"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "command": [
+        "MULTI"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "EXEC"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "DISCARD"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "WATCH",
+        "key"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "LOAD",
+        "return 1"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "LOAD"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "EXISTS",
+        "abc"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "FLUSH"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "unknown"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "CLIENT",
+        "ID"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "CLIENT",
+        "SETNAME",
+        "name"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "CLIENT",
+        "unknown"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "CLUSTER",
+        "NODES"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d455252205468697320696e7374616e63652068617320636c757374657220737570706f72742064697361626c65640d0a"
+    },
+    {
+      "command": [
+        "CLUSTER",
+        "SETSLOT",
+        "1",
+        "STABLE"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d455252205468697320696e7374616e63652068617320636c757374657220737570706f72742064697361626c65640d0a"
+    },
+    {
+      "command": [
+        "COMMAND",
+        "COUNT"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "3a3236370d0a"
+    },
+    {
+      "command": [
+        "COMMAND",
+        "INFO",
+        "GET"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2a310d0a2a31300d0a24330d0a6765740d0a3a320d0a2a320d0a2b726561646f6e6c790d0a2b666173740d0a3a310d0a3a310d0a3a310d0a2a330d0a2b40726561640d0a2b40737472696e670d0a2b40666173740d0a2a300d0a2a310d0a2a360d0a24350d0a666c6167730d0a2a320d0a2b524f0d0a2b6163636573730d0a2431320d0a626567696e5f7365617263680d0a2a340d0a24340d0a747970650d0a24350d0a696e6465780d0a24340d0a737065630d0a2a320d0a24350d0a696e6465780d0a3a310d0a24390d0a66696e645f6b6579730d0a2a340d0a24340d0a747970650d0a24350d0a72616e67650d0a24340d0a737065630d0a2a360d0a24370d0a6c6173746b65790d0a3a300d0a24370d0a6b6579737465700d0a3a310d0a24350d0a6c696d69740d0a3a300d0a2a300d0a"
+    },
+    {
+      "command": [
+        "COMMAND",
+        "BOGUS"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "mUlTi"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "sCrIpT",
+        "LoAd",
+        "return 1"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SET"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "not-a-command"
+      ],
+      "read_only": false,
+      "client_resp": 3,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SET",
+        "key",
+        "value"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a"
+    },
+    {
+      "command": [
+        "GET",
+        "key"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "5f0d0a"
+    },
+    {
+      "command": [
+        "SORT",
+        "key"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a"
+    },
+    {
+      "command": [
+        "SORT_RO",
+        "key"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2a300d0a"
+    },
+    {
+      "command": [
+        "BITFIELD",
+        "key",
+        "GET",
+        "u8",
+        "0"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a"
+    },
+    {
+      "command": [
+        "BITFIELD_RO",
+        "key",
+        "GET",
+        "u8",
+        "0"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2a310d0a3a300d0a"
+    },
+    {
+      "command": [
+        "BLPOP",
+        "key",
+        "0"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d45525220577269746520636f6d6d616e647320617265206e6f7420616c6c6f7765642066726f6d20726561642d6f6e6c7920736372697074732e0d0a"
+    },
+    {
+      "command": [
+        "MULTI"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "EXEC"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "DISCARD"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "WATCH",
+        "key"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "LOAD",
+        "return 1"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "LOAD"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "EXISTS",
+        "abc"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "FLUSH"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT",
+        "unknown"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SCRIPT"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "CLIENT",
+        "ID"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "CLIENT",
+        "SETNAME",
+        "name"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "CLIENT",
+        "unknown"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "CLUSTER",
+        "NODES"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d455252205468697320696e7374616e63652068617320636c757374657220737570706f72742064697361626c65640d0a"
+    },
+    {
+      "command": [
+        "CLUSTER",
+        "SETSLOT",
+        "1",
+        "STABLE"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d455252205468697320696e7374616e63652068617320636c757374657220737570706f72742064697361626c65640d0a"
+    },
+    {
+      "command": [
+        "COMMAND",
+        "COUNT"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "3a3236370d0a"
+    },
+    {
+      "command": [
+        "COMMAND",
+        "INFO",
+        "GET"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2a310d0a2a31300d0a24330d0a6765740d0a3a320d0a2a320d0a2b726561646f6e6c790d0a2b666173740d0a3a310d0a3a310d0a3a310d0a2a330d0a2b40726561640d0a2b40737472696e670d0a2b40666173740d0a2a300d0a2a310d0a2a360d0a24350d0a666c6167730d0a2a320d0a2b524f0d0a2b6163636573730d0a2431320d0a626567696e5f7365617263680d0a2a340d0a24340d0a747970650d0a24350d0a696e6465780d0a24340d0a737065630d0a2a320d0a24350d0a696e6465780d0a3a310d0a24390d0a66696e645f6b6579730d0a2a340d0a24340d0a747970650d0a24350d0a72616e67650d0a24340d0a737065630d0a2a360d0a24370d0a6c6173746b65790d0a3a300d0a24370d0a6b6579737465700d0a3a310d0a24350d0a6c696d69740d0a3a300d0a2a300d0a"
+    },
+    {
+      "command": [
+        "COMMAND",
+        "BOGUS"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "mUlTi"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "sCrIpT",
+        "LoAd",
+        "return 1"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d455252205468697320526564697320636f6d6d616e64206973206e6f7420616c6c6f7765642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "SET"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d4552522057726f6e67206e756d626572206f6620617267732063616c6c696e6720526564697320636f6d6d616e642066726f6d207363726970740d0a"
+    },
+    {
+      "command": [
+        "not-a-command"
+      ],
+      "read_only": true,
+      "client_resp": 3,
+      "wire": "2d45525220556e6b6e6f776e20526564697320636f6d6d616e642063616c6c65642066726f6d207363726970740d0a"
+    }
+  ]
+}

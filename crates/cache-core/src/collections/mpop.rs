@@ -49,8 +49,12 @@ fn run(
 ) -> Result<Reply> {
     let (side_index, left, count) = options(a)?;
     let sorted = a[0].eq_ignore_ascii_case(b"ZMPOP");
+    let mut accesses = std::collections::HashMap::new();
     for key in &a[2..side_index] {
-        let Some(old) = engine.get(key, now) else {
+        if let Some(access) = engine.access_checkpoint(key) {
+            accesses.entry(*key).or_insert(access);
+        }
+        let Some(old) = engine.lookup_key(key, now) else {
             continue;
         };
         let mut data = old.value.collection().ok_or(WRONGTYPE)?.clone();
@@ -108,7 +112,13 @@ fn run(
                 expires_at_ms: old.expires_at_ms,
             })
         };
-        return Ok(engine.apply_typed(vec![(key.to_vec(), entry)], reply, submit));
+        let reply = engine.apply_typed(vec![(key.to_vec(), entry)], reply, submit);
+        if matches!(reply, Reply::Error(_) | Reply::OwnedError(_)) {
+            for (key, access) in accesses {
+                engine.restore_access(key, Some(access));
+            }
+        }
+        return Ok(reply);
     }
     Ok(Reply::NullArray)
 }
