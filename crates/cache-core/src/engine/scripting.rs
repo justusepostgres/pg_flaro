@@ -196,7 +196,7 @@ fn worker() -> Result<&'static Sender<Cache>, Reply> {
         .get_or_init(|| {
             let (sender, receiver) = mpsc::channel::<Cache>();
             std::thread::Builder::new()
-                .name("pg-cache-script-free".into())
+                .name("pg-flaro-script-free".into())
                 .spawn(move || {
                     for cache in receiver {
                         drop(cache);

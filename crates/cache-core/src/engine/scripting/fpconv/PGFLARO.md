@@ -2,7 +2,7 @@
 
 These unmodified fpconv sources were copied from Redis 8.2.11's `deps/fpconv`.
 They carry the Boost Software License 1.0, retained in LICENSE.txt and source
-headers. The build renames `fpconv_dtoa` to `pgcache_fpconv_dtoa` to avoid symbol
+headers. The build renames `fpconv_dtoa` to `pgflaro_fpconv_dtoa` to avoid symbol
 collisions. This is the allocation-free 24-byte conversion used for numeric Lua
 command arguments after Redis's `double2ll` fast path.
 

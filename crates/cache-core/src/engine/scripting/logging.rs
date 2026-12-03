@@ -61,7 +61,7 @@ fn emit(output: &mut impl Write, level: i32, bytes: &[u8]) {
     let _ = (|| -> std::io::Result<()> {
         write!(
             output,
-            "pg_cache lua {}: ",
+            "pg_flaro lua {}: ",
             if level == 3 { "warning" } else { "notice" }
         )?;
         output.write_all(bytes)?;
@@ -76,7 +76,7 @@ mod tests {
     fn logs_preserve_bytes_and_truncate_at_c_terminator() {
         let mut output = Vec::new();
         emit(&mut output, 3, b"a\xff\nline\0ignored");
-        assert_eq!(output, b"pg_cache lua warning: a\xff\nline\n");
+        assert_eq!(output, b"pg_flaro lua warning: a\xff\nline\n");
         // Logging failure is intentionally non-fatal.
         emit(
             &mut std::io::Cursor::new(&mut [0u8; 0][..]),

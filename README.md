@@ -32,10 +32,10 @@
 - **In-memory RESP2 & RESP3 speed** — A dedicated Rust event loop serves TCP clients directly from an in-memory map with pipelining, `MULTI`/`EXEC` transactions, optimistic `WATCH`/`UNWATCH` guards, and nonblocking `UNLINK` reclamation.
 - **Rich data structures & Lua 5.1** — Supports binary-safe strings, bitmaps, HyperLogLog, hashes (with per-field expiration), lists (with blocking pops), sets, sorted sets (with geospatial queries), `SORT`, `DUMP`/`RESTORE`, ephemeral scripts, and durable Lua Function libraries.
 - **Durable ACLs & opt-in Redis Cluster mode** — Manage users, key/command selectors, and `ACL LOG` with PostgreSQL-persisted rules, or shard across independent PostgreSQL/CNPG clusters with `MOVED`/`ASK` routing and online slot migration.
-- **No separate cache tier to operate** — Preload the shared library in PostgreSQL, run `CREATE EXTENSION pg_cache;`, and connect standard Redis clients (`redis-cli`, `redis-py`).
+- **No separate cache tier to operate** — Preload the shared library in PostgreSQL, run `CREATE EXTENSION pg_flaro;`, and connect standard Redis clients (`redis-cli`, `redis-py`).
 
 > [!NOTE]
-> `pg_flaro` targets **PostgreSQL 17** on **Linux ARM64**. The SQL extension, shared library, and configuration prefix currently remain named `pg_cache`, and extension-specific commands use the `PGCACHE.*` prefix. Ordinary write acknowledgments precede PostgreSQL WAL commit (uncommitted writes can be lost on crash), and Streams and Pub/Sub are intentionally outside the compatibility target.
+> `pg_flaro` targets **PostgreSQL 17** on **Linux ARM64**. Extension-specific commands use the `PGFLARO.*` prefix. Ordinary write acknowledgments precede PostgreSQL WAL commit (uncommitted writes can be lost on crash), and Streams and Pub/Sub are intentionally outside the compatibility target.
 
 ---
 
@@ -97,28 +97,28 @@ All rounds passed zero-error/miss checks, exact accepted write counts, durabilit
 
 ### 1. Preload and configure PostgreSQL
 
-Add `pg_cache` to `postgresql.conf` (append to any existing `shared_preload_libraries` list) and restart PostgreSQL:
+Add `pg_flaro` to `postgresql.conf` (append to any existing `shared_preload_libraries` list) and restart PostgreSQL:
 
 ```conf
-shared_preload_libraries = 'pg_cache'
-pg_cache.database = 'postgres'
-pg_cache.port = 6380
-pg_cache.memory_mb = 64
-pg_cache.flush_ms = 100
+shared_preload_libraries = 'pg_flaro'
+pg_flaro.database = 'postgres'
+pg_flaro.port = 6380
+pg_flaro.memory_mb = 64
+pg_flaro.flush_ms = 100
 ```
 
 > [!IMPORTANT]
-> Set `pg_cache.listen_address` explicitly if remote/pod clients need access (default is `127.0.0.1`), and configure an `ACL SETUSER` password before exposing the RESP port beyond loopback.
+> Set `pg_flaro.listen_address` explicitly if remote/pod clients need access (default is `127.0.0.1`), and configure an `ACL SETUSER` password before exposing the RESP port beyond loopback.
 
 ### 2. Enable the extension
 
-Connect as a superuser to the configured `pg_cache.database` and run:
+Connect as a superuser to the configured `pg_flaro.database` and run:
 
 ```sql
-CREATE EXTENSION pg_cache;
+CREATE EXTENSION pg_flaro;
 ```
 
-For journal persistence mode (`pg_cache.journal = on`), build with `FEATURES=journal-prototype` and also run `CREATE EXTENSION pg_cache_journal;`.
+For journal persistence mode (`pg_flaro.journal = on`), build with `FEATURES=journal-prototype` and also run `CREATE EXTENSION pg_flaro_journal;`.
 
 ### 3. Connect any Redis client
 
@@ -128,7 +128,7 @@ Use RESP2 or RESP3 on database `0`:
 redis-cli -h 127.0.0.1 -p 6380 SET greeting "hello from postgres" PX 60000
 redis-cli -h 127.0.0.1 -p 6380 GET greeting
 redis-cli -h 127.0.0.1 -p 6380 HSET user:42 name "Ada" role "admin"
-redis-cli -h 127.0.0.1 -p 6380 PGCACHE.STATS
+redis-cli -h 127.0.0.1 -p 6380 PGFLARO.STATS
 ```
 
 ```python
@@ -156,7 +156,7 @@ make build PG_CONFIG=/path/to/postgresql17/bin/pg_config
 make install PG_CONFIG=/path/to/postgresql17/bin/pg_config
 ```
 
-To include journal-mode persistence (`pg_cache.journal = on`):
+To include journal-mode persistence (`pg_flaro.journal = on`):
 
 ```sh
 make install FEATURES=journal-prototype PG_CONFIG=/path/to/postgresql17/bin/pg_config
@@ -170,9 +170,9 @@ From an extracted native Linux ARM64 archive (tested on Debian 12, PostgreSQL 17
 
 ```sh
 PG_CONFIG=/path/to/postgresql17/bin/pg_config
-install -m 755 pg_cache.so "$("$PG_CONFIG" --pkglibdir)/pg_cache.so"
-install -m 644 pg_cache.control pg_cache_journal.control \
-  pg_cache--0.1.0.sql pg_cache_journal--0.1.0.sql \
+install -m 755 pg_flaro.so "$("$PG_CONFIG" --pkglibdir)/pg_flaro.so"
+install -m 644 pg_flaro.control pg_flaro_journal.control \
+  pg_flaro--0.1.0.sql pg_flaro_journal--0.1.0.sql \
   "$("$PG_CONFIG" --sharedir)/extension/"
 ```
 
@@ -185,7 +185,7 @@ Build and deploy the PostgreSQL 17 CloudNativePG image from [`deploy/cnpg/Docker
 Run the standalone in-memory RESP engine without PostgreSQL for quick protocol testing:
 
 ```sh
-cargo run -p pg-cache-core --bin memory-server -- 6380
+cargo run -p pg-flaro-core --bin memory-server -- 6380
 ```
 
 ---
@@ -206,21 +206,21 @@ One `pgrx` background worker hosts both the TCP RESP network thread and the Post
 
 - **Write-behind contract:** A write succeeds once capacity is reserved in the bounded persistence queue and memory is updated. The event loop stages batches on a 5-ms handoff target (or 128 KiB), coalesces repeated keys, and flushes in one `synchronous_commit=on` transaction.
 - **Direct mode (default):** Writes directly to `cache_store.entries` using validated tuple-location hints for existing keys and typed-array SQL `MERGE` for new keys, with hash indexes over full binary keys.
-- **Journal mode (`pg_cache.journal = on`):** Appends batches into two bounded WAL-logged tables (`cache_journal.segment0` / `segment1`) while a separate `pg_cache_compactor` background worker materializes sealed segments into `cache_journal.entries`.
+- **Journal mode (`pg_flaro.journal = on`):** Appends batches into two bounded WAL-logged tables (`cache_journal.segment0` / `segment1`) while a separate `pg_flaro_compactor` background worker materializes sealed segments into `cache_journal.entries`.
 - **Startup recovery:** Restores the full live dataset from WAL-logged tables before opening the TCP listener. Standbys wait until PostgreSQL promotion completes (`pg_is_in_recovery() = false`) before listening.
 
 ### PostgreSQL GUCs (`postgresql.conf`, restart required)
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| `pg_cache.database` | `'postgres'` | Database where `pg_cache` tables and extension live. |
-| `pg_cache.listen_address` | `'127.0.0.1'` | IP address bound by the RESP TCP listener. |
-| `pg_cache.port` | `6380` | RESP TCP port (`1024`–`65535`). |
-| `pg_cache.memory_mb` | `64` | In-memory dataset accounting budget in MiB (`1`–`16384`). |
-| `pg_cache.flush_ms` | `100` | Target write-behind flush interval in ms (`1`–`60000`). |
-| `pg_cache.journal` | `off` | Enable bounded WAL journal + compactor (`journal-prototype` build). |
-| `pg_cache.journal_pending_mb` | `16` | Pending queue budget in MiB (`16`–`128`, `journal-prototype` build). |
-| `pg_cache.cluster_config` | *(unset)* | Single-line JSON bootstrap topology for Redis Cluster client mode. |
+| `pg_flaro.database` | `'postgres'` | Database where `pg_flaro` tables and extension live. |
+| `pg_flaro.listen_address` | `'127.0.0.1'` | IP address bound by the RESP TCP listener. |
+| `pg_flaro.port` | `6380` | RESP TCP port (`1024`–`65535`). |
+| `pg_flaro.memory_mb` | `64` | In-memory dataset accounting budget in MiB (`1`–`16384`). |
+| `pg_flaro.flush_ms` | `100` | Target write-behind flush interval in ms (`1`–`60000`). |
+| `pg_flaro.journal` | `off` | Enable bounded WAL journal + compactor (`journal-prototype` build). |
+| `pg_flaro.journal_pending_mb` | `16` | Pending queue budget in MiB (`16`–`128`, `journal-prototype` build). |
+| `pg_flaro.cluster_config` | *(unset)* | Single-line JSON bootstrap topology for Redis Cluster client mode. |
 
 ### Runtime `CONFIG GET` / `CONFIG SET`
 
@@ -234,7 +234,7 @@ Keys, hash fields, values, and members are binary-safe on database `0` over RESP
 
 | Category | Supported Commands |
 | --- | --- |
-| **Connection & Info** | `PING`, `ECHO`, `QUIT`, `HELLO`, `RESET`, `SELECT 0`, `TIME`, `INFO`, `COMMAND` (`COUNT`, `INFO`, `LIST`, `GETKEYS`, `GETKEYSANDFLAGS`, `DOCS`, `HELP`), `CONFIG` (`GET`, `SET`, `RESETSTAT`, `HELP`), `PGCACHE.STATS` |
+| **Connection & Info** | `PING`, `ECHO`, `QUIT`, `HELLO`, `RESET`, `SELECT 0`, `TIME`, `INFO`, `COMMAND` (`COUNT`, `INFO`, `LIST`, `GETKEYS`, `GETKEYSANDFLAGS`, `DOCS`, `HELP`), `CONFIG` (`GET`, `SET`, `RESETSTAT`, `HELP`), `PGFLARO.STATS` |
 | **Transactions** | `MULTI`, `EXEC`, `DISCARD`, `WATCH`, `UNWATCH` |
 | **ACLs & Client Control** | `AUTH`, `ACL` (`SETUSER`, `DELUSER`, `WHOAMI`, `USERS`, `CAT`, `LIST`, `LOG`, `GETUSER`, `DRYRUN`, `GENPASS`, `LOAD`, `SAVE`, `HELP`), `CLIENT` (`ID`, `INFO`, `LIST`, `KILL`, `PAUSE`, `UNPAUSE`, `SETNAME`, `GETNAME`, `SETINFO`, `REPLY`, `NO-TOUCH`, `NO-EVICT`, `UNBLOCK`, `HELP`) |
 | **Strings & Bitmaps** | `GET`, `MGET`, `SET` (`NX`/`XX`/`GET`/`KEEPTTL`/`EX`/`PX`/`EXAT`/`PXAT`), `GETEX`, `GETDEL`, `GETSET`, `SETEX`, `PSETEX`, `SETNX`, `MSET`, `MSETNX`, `APPEND`, `STRLEN`, `GETRANGE`, `SUBSTR`, `SETRANGE`, `INCR`, `INCRBY`, `DECR`, `DECRBY`, `INCRBYFLOAT`, `GETBIT`, `SETBIT`, `BITCOUNT`, `BITPOS`, `BITFIELD`, `BITFIELD_RO`, `BITOP` |
@@ -245,7 +245,7 @@ Keys, hash fields, values, and members are binary-safe on database `0` over RESP
 | **Sorted Sets & Geospatial** | `ZADD`, `ZINCRBY`, `ZREM`, `ZSCORE`, `ZMSCORE`, `ZCARD`, `ZCOUNT`, `ZRANK`, `ZREVRANK`, `ZRANGE`, `ZRANGESTORE`, `ZRANGEBYLEX`, `ZREVRANGEBYLEX`, `ZLEXCOUNT`, `ZREMRANGEBYLEX`, `ZREVRANGE`, `ZRANGEBYSCORE`, `ZREVRANGEBYSCORE`, `ZPOPMIN`, `ZPOPMAX`, `ZMPOP`, `BZPOPMIN`, `BZPOPMAX`, `BZMPOP`, `ZREMRANGEBYRANK`, `ZREMRANGEBYSCORE`, `ZRANDMEMBER`, `ZSCAN`, `ZUNION`, `ZUNIONSTORE`, `ZINTER`, `ZINTERSTORE`, `ZINTERCARD`, `ZDIFF`, `ZDIFFSTORE`, `GEOADD`, `GEOPOS`, `GEOHASH`, `GEODIST`, `GEOSEARCH`, `GEOSEARCHSTORE`, `GEORADIUS`, `GEORADIUSBYMEMBER` (+ `_RO`) |
 | **HyperLogLog** | `PFADD`, `PFCOUNT`, `PFMERGE`, `PFDEBUG`, `PFSELFTEST` |
 | **Lua 5.1 & Functions** | `SCRIPT` (`LOAD`, `EXISTS`, `FLUSH`), `EVAL`, `EVALSHA`, `EVAL_RO`, `EVALSHA_RO`, `FUNCTION` (`LOAD`, `DELETE`, `FLUSH`, `DUMP`, `RESTORE`, `LIST`, `KILL`, `HELP`, `STATS`), `FCALL`, `FCALL_RO` |
-| **Cluster (Opt-in)** | `CLUSTER` (`SLOTS`, `SHARDS`, `NODES`, `MYID`, `INFO`, `KEYSLOT`, `COUNTKEYSINSLOT`, `GETKEYSINSLOT`, `SETSLOT`), `ASKING`, `MIGRATE`, `PGCACHE.MIGRATION` |
+| **Cluster (Opt-in)** | `CLUSTER` (`SLOTS`, `SHARDS`, `NODES`, `MYID`, `INFO`, `KEYSLOT`, `COUNTKEYSINSLOT`, `GETKEYSINSLOT`, `SETSLOT`), `ASKING`, `MIGRATE`, `PGFLARO.MIGRATION` |
 
 See the detailed guides for [Collections, Hashes, Geo & HyperLogLog](docs/data-types.md), [Redis Cluster Client Mode](docs/redis-cluster.md), and the [Compatibility Tracker](docs/redis-compatibility-roadmap.md).
 
@@ -254,7 +254,7 @@ See the detailed guides for [Collections, Hashes, Geo & HyperLogLog](docs/data-t
 ## Limits & Scope
 
 - **Non-durable until WAL commit:** Ordinary write commands reply before PostgreSQL commits; crashes or `kill -9` can lose uncommitted queued writes.
-- **Memory capacity & frame bounds:** No key eviction (`OOM` when `pg_cache.memory_mb` is reached); 1 MiB max command frame; 2 MiB max queued client output; database `0` only.
+- **Memory capacity & frame bounds:** No key eviction (`OOM` when `pg_flaro.memory_mb` is reached); 1 MiB max command frame; 2 MiB max queued client output; database `0` only.
 - **Excluded features:** Streams, Pub/Sub, TLS, Redis replication/Sentinel, cluster gossip bus, and runtime `maxmemory` resizing are not implemented.
 - **Schema & lifecycle:** Direct SQL writes to `cache_store.*` / `cache_journal.*` are unsupported and do not invalidate memory. Disable `shared_preload_libraries` and restart before dropping the extension.
 
@@ -275,7 +275,7 @@ PGRX_PG_CONFIG_PATH=/path/to/pg_config python3 scripts/cluster_integration.py --
 PGRX_PG_CONFIG_PATH=/path/to/pg_config python3 scripts/function_cluster_integration.py --protocol 3 --journal
 ```
 
-An optional `io-diagnostics` Cargo feature enables `PGCACHE.IOSTATS` socket counters (compiled out of standard and benchmark builds).
+An optional `io-diagnostics` Cargo feature enables `PGFLARO.IOSTATS` socket counters (compiled out of standard and benchmark builds).
 
 ## Documentation
 

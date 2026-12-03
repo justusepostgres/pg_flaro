@@ -3,7 +3,7 @@ use super::{Engine, Mutations};
 use crate::{collections::WRONGTYPE, protocol::Reply};
 use std::sync::OnceLock;
 unsafe extern "C" {
-    fn pgcache_ld_timeout(
+    fn pgflaro_ld_timeout(
         bytes: *const u8,
         len: usize,
         locale: libc::locale_t,
@@ -100,7 +100,7 @@ pub(crate) fn deadline(a: &[&[u8]], now: i64) -> Result<i64, Reply> {
     }
     let timeout = if is_mpop(a[0]) { a[1] } else { a[a.len() - 1] };
     let mut deadline = 0;
-    match unsafe { pgcache_ld_timeout(timeout.as_ptr(), timeout.len(), locale, now, &mut deadline) }
+    match unsafe { pgflaro_ld_timeout(timeout.as_ptr(), timeout.len(), locale, now, &mut deadline) }
     {
         0 => Ok(deadline),
         2 => Err(Reply::Error("ERR timeout is out of range")),

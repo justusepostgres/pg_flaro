@@ -1,5 +1,5 @@
 comment = 'Redis-compatible write-behind memory cache (experimental)'
 default_version = '0.1.0'
-module_pathname = '$libdir/pg_cache'
+module_pathname = '$libdir/pg_flaro'
 relocatable = false
 superuser = true

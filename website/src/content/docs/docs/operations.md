@@ -5,7 +5,7 @@ description: Lifecycle management, diagnostics, CloudNativePG validation, and lo
 
 ## Diagnostics & Monitoring
 
-### `PGCACHE.STATS`
+### `PGFLARO.STATS`
 
 Returns JSON telemetry from the serving background worker:
 
@@ -15,15 +15,15 @@ Returns JSON telemetry from the serving background worker:
 
 ### Journal Inspection
 
-When running with `pg_cache.journal = on`, inspect `cache_journal.state` in SQL to compare `materialized` and `committed` sequences and monitor the byte sizes of `cache_journal.segment0` and `cache_journal.segment1`. Because `PGCACHE.STATS.committed_sequence` measures journal durability, SQL queries against `cache_journal.entries` can lag committed RESP writes until the compactor catches up.
+When running with `pg_flaro.journal = on`, inspect `cache_journal.state` in SQL to compare `materialized` and `committed` sequences and monitor the byte sizes of `cache_journal.segment0` and `cache_journal.segment1`. Because `PGFLARO.STATS.committed_sequence` measures journal durability, SQL queries against `cache_journal.entries` can lag committed RESP writes until the compactor catches up.
 
 ### Socket Diagnostics (`io-diagnostics`)
 
-Building with `--features io-diagnostics` enables `PGCACHE.IOSTATS` and shutdown socket-call summaries. It is compiled out of standard and benchmark builds.
+Building with `--features io-diagnostics` enables `PGFLARO.IOSTATS` and shutdown socket-call summaries. It is compiled out of standard and benchmark builds.
 
 ## Extension Lifecycle
 
-- **Dropping or altering schema:** Disable `pg_cache` in `shared_preload_libraries` and restart PostgreSQL before dropping the extension or modifying `cache_store.*` / `cache_journal.*` tables.
+- **Dropping or altering schema:** Disable `pg_flaro` in `shared_preload_libraries` and restart PostgreSQL before dropping the extension or modifying `cache_store.*` / `cache_journal.*` tables.
 - **Upgrades:** Schema revisions currently require a fresh installation (`CREATE EXTENSION` on a clean database); in-place schema upgrades and downgrades after storing typed/field-expiry records are not implemented.
 - **Worker role:** The background worker currently runs under the default bootstrap superuser role.
 
@@ -45,7 +45,7 @@ cargo test --locked
 make integration PG_CONFIG=/path/to/postgresql17/bin/pg_config
 
 # Differential suites against a local Redis 8.2.11 binary
-PGRX_PG_CONFIG_PATH=/path/to/pg_config cargo build -p pg-cache --locked --features journal-prototype
+PGRX_PG_CONFIG_PATH=/path/to/pg_config cargo build -p pg-flaro --locked --features journal-prototype
 PGRX_PG_CONFIG_PATH=/path/to/pg_config python3 scripts/collections_integration.py --redis-server /path/to/redis-server
 PGRX_PG_CONFIG_PATH=/path/to/pg_config python3 scripts/collections_integration.py --protocol 3 --journal --redis-server /path/to/redis-server
 PGRX_PG_CONFIG_PATH=/path/to/pg_config python3 scripts/cluster_integration.py --journal

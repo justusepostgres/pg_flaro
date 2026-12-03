@@ -1,7 +1,7 @@
 //! Experimental transaction adapter. SQL wrappers exist only with journal-prototype.
 //! No function commits: the caller owns its transaction. Experimental RESP mode
 //! uses this adapter through journal_worker. All journal tables are ordinary WAL-logged relations.
-use pg_cache_core::{
+use pg_flaro_core::{
     engine::{Bytes, Entry, Mutation},
     journal::{
         decode,
@@ -82,7 +82,7 @@ impl AppendBatch {
     pub(crate) fn new(mutations: &[Mutation]) -> Self {
         assert!(!mutations.is_empty());
         Self {
-            payload: pg_cache_core::journal::encode(mutations).expect("encode journal batch"),
+            payload: pg_flaro_core::journal::encode(mutations).expect("encode journal batch"),
             bytes: mutations.iter().map(Mutation::journal_bytes).sum::<usize>() as u64,
         }
     }
@@ -190,7 +190,7 @@ fn read_changes(state: State, limit: u64) -> Changes {
         // pgrx retains tuple tables until SPI disconnect. Detach the portal
         // between fetches so each connection releases its consumed row storage.
         let cursor_name = Spi::connect(|client| client.open_cursor(&query, &[]).detach_into_name());
-        let mut chunks = pg_cache_core::journal::chunks::Chunks::default();
+        let mut chunks = pg_flaro_core::journal::chunks::Chunks::default();
         loop {
             let more = Spi::connect(|client| {
                 let mut cursor = client.find_cursor(&cursor_name).expect("journal portal");
@@ -347,7 +347,7 @@ fn journal_proto_get(key: Vec<u8>) -> Option<Vec<u8>> {
                 )
                 .unwrap();
             rows.into_iter().next().map(|row| Entry {
-                value: pg_cache_core::value::Value::from_stored(
+                value: pg_flaro_core::value::Value::from_stored(
                     row.get::<i16>(3)
                         .unwrap()
                         .unwrap()
@@ -370,14 +370,14 @@ fn journal_proto_get(key: Vec<u8>) -> Option<Vec<u8>> {
 pub(crate) fn restore(
     memory_limit: usize,
     pending_limit: usize,
-) -> (pg_cache_core::engine::Engine, u64) {
+) -> (pg_flaro_core::engine::Engine, u64) {
     let (current, limit) = state("FOR SHARE");
     assert!(
         pending_limit as u64 <= limit,
         "pending limit must fit a journal segment"
     );
     let changes = read_changes(current, limit);
-    let mut engine = pg_cache_core::engine::Engine::new(memory_limit);
+    let mut engine = pg_flaro_core::engine::Engine::new(memory_limit);
     let now = now_ms();
     Spi::connect(|client| {
         let mut cursor = client.open_cursor(
@@ -398,7 +398,7 @@ pub(crate) fn restore(
                     .restore(
                         key,
                         Entry {
-                            value: pg_cache_core::value::Value::from_stored(
+                            value: pg_flaro_core::value::Value::from_stored(
                                 row.get::<i16>(4)
                                     .unwrap()
                                     .unwrap()

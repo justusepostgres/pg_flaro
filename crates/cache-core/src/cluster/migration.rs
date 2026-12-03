@@ -156,7 +156,7 @@ impl Cluster {
                 let token = pending.token.to_string();
                 let slot = slot.to_string();
                 let frame = request(&[
-                    b"PGCACHE.FINISH",
+                    b"PGFLARO.FINISH",
                     self.topology.config.local_id.as_bytes(),
                     token.as_bytes(),
                     slot.as_bytes(),
@@ -197,7 +197,7 @@ impl Cluster {
         let token_text = token.to_string();
         let kind_text = entry.value.kind().to_string();
         let frame = request(&[
-            b"PGCACHE.IMPORT",
+            b"PGFLARO.IMPORT",
             key,
             &entry.value,
             expiry.as_bytes(),

@@ -1,4 +1,4 @@
-# pg_cache Lua source pin
+# pg_flaro Lua source pin
 
 Derived from crates.io lua-src 551.0.2 (MIT). Only the Lua 5.1.5 source tree used
 by this workspace is included; requesting other interpreter versions fails.
@@ -6,7 +6,7 @@ Upstream Rust build logic and Lua license notices are retained.
 
 Local changes implement host-controlled read-only tables: a zero-initialized
 field in Table, assignment/raw assignment/metatable guards, and the host-only
-lua_pgcache_freeze API. The error text matches Redis 8.2.11. This enforcement is
+lua_pgflaro_freeze API. The error text matches Redis 8.2.11. This enforcement is
 in the VM and C API, so rawset, table operations and ordinary assignments obey
 the same restriction. There is deliberately no script-visible unfreeze API.
 
@@ -64,7 +64,7 @@ when the CJSON configuration requests a higher limit. These memory/depth policie
 differ from Redis resource limits; ordinary configuration/format behavior is
 covered by native fixtures, including coroutine use and buffer mode changes.
 
-pgcache_random.c replaces the platform-dependent Lua math generator with the
+pgflaro_random.c replaces the platform-dependent Lua math generator with the
 48-bit linear congruential sequence used by Redis (multiplier 0x5deece66d,
 increment 11). State is VM-owned userdata shared by random/randomseed closures,
 not process-global C state. It retains draw-before-validation, seed coercion,
@@ -94,7 +94,7 @@ This runs on the native stack rather than allocating an intermediate Lua table
 while handling an error. Native Redis fixtures cover trailing nils and error
 tables with missing, boolean, numeric and string fields.
 
-pgcache_errors.c provides host-only protected execution and error capture. A
+pgflaro_errors.c provides host-only protected execution and error capture. A
 private registry marks internal wrapper identities without exposing debug APIs.
 Error field assignment runs in a trusted Lua helper with Redis-compatible
 err_handler_def line locations, preserving error metamethod behavior. C raising

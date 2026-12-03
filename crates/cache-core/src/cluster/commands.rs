@@ -149,10 +149,10 @@ static SPECS: &[Spec] = &[
     spec!("asking", 1, 0, 0, 0, false),
     spec!("cluster", -2, 0, 0, 0, false),
     spec!("command", -1, 0, 0, 0, false),
-    spec!("pgcache.stats", 1, 0, 0, 0, false),
-    spec!("pgcache.migration", 1, 0, 0, 0, false),
-    spec!("pgcache.import", -7, 1, 1, 1, true),
-    spec!("pgcache.finish", 4, 0, 0, 0, true),
+    spec!("pgflaro.stats", 1, 0, 0, 0, false),
+    spec!("pgflaro.migration", 1, 0, 0, 0, false),
+    spec!("pgflaro.import", -7, 1, 1, 1, true),
+    spec!("pgflaro.finish", 4, 0, 0, 0, true),
 ];
 const SUBCOMMANDS: &[Spec] = &[
     spec!("config|resetstat", 2, 0, 0, 0, false),
@@ -745,7 +745,7 @@ impl Cluster {
         engine: &mut Engine,
         sink: &mut Sink,
     ) -> io::Result<Option<Reply>> {
-        if args[0].eq_ignore_ascii_case(b"PGCACHE.MIGRATION") && args.len() == 1 {
+        if args[0].eq_ignore_ascii_case(b"PGFLARO.MIGRATION") && args.len() == 1 {
             return Ok(Some(self.topology.pending.as_ref().map_or(
                 Reply::Bulk(None),
                 |p| {
@@ -763,10 +763,10 @@ impl Cluster {
             }
             return self.migrate(args, engine, sink).map(Some);
         }
-        if args[0].eq_ignore_ascii_case(b"PGCACHE.FINISH") {
+        if args[0].eq_ignore_ascii_case(b"PGFLARO.FINISH") {
             return self.finish(args, engine, sink).map(Some);
         }
-        if args[0].eq_ignore_ascii_case(b"PGCACHE.IMPORT") {
+        if args[0].eq_ignore_ascii_case(b"PGFLARO.IMPORT") {
             return self.import(args, engine, sink).map(Some);
         }
         if !args[0].eq_ignore_ascii_case(b"CLUSTER") {

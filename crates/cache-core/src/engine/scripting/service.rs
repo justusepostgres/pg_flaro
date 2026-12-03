@@ -62,7 +62,7 @@ mod tests {
 
     #[test]
     fn service_child_probe() {
-        let Ok(mode) = std::env::var("PG_CACHE_LUA_SERVICE_PROBE") else {
+        let Ok(mode) = std::env::var("PG_FLARO_LUA_SERVICE_PROBE") else {
             return;
         };
         let control = Control::default();
@@ -182,7 +182,7 @@ mod tests {
                     "engine::scripting::service::tests::service_child_probe",
                     "--nocapture",
                 ])
-                .env("PG_CACHE_LUA_SERVICE_PROBE", mode)
+                .env("PG_FLARO_LUA_SERVICE_PROBE", mode)
                 .stdout(Stdio::piped())
                 .stderr(Stdio::piped())
                 .spawn()

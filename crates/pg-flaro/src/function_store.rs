@@ -13,13 +13,13 @@ pub fn load() -> Option<Vec<u8>> {
     })
 }
 pub fn save(
-    request: pg_cache_core::function_store::Save,
+    request: pg_flaro_core::function_store::Save,
     store: &mut crate::storage::Store,
-    metrics: &pg_cache_core::metrics::PersistenceMetrics,
+    metrics: &pg_flaro_core::metrics::PersistenceMetrics,
     committed: &std::sync::atomic::AtomicU64,
 ) {
     use std::sync::atomic::Ordering;
-    let mut writes = pg_cache_core::server::PendingWrites::default();
+    let mut writes = pg_flaro_core::server::PendingWrites::default();
     if let Some(batch) = request.data {
         assert_eq!(
             batch.sequence.checked_sub(1),

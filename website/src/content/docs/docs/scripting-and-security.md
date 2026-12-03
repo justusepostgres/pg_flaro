@@ -28,7 +28,7 @@ Interactive `SCRIPT DEBUG`, replication scripting APIs, and cluster topology mut
 
 - **Commands:** `AUTH`, `ACL SETUSER`, `ACL DELUSER`, `ACL WHOAMI`, `ACL USERS`, `ACL CAT`, `ACL LIST`, `ACL LOG [count|RESET]`, `ACL GETUSER`, `ACL DRYRUN`, `ACL GENPASS [bits]`, `ACL LOAD`, `ACL SAVE`, and `ACL HELP`.
 - **PostgreSQL catalog persistence:** `ACL SETUSER` and `ACL DELUSER` commit synchronously to a private WAL-logged PostgreSQL catalog (and commit atomically alongside Function/data changes inside `EXEC`). Deleting a user closes its active connections. `ACL LOAD`/`SAVE` return the native no-ACL-file-configured error because rules already persist in PostgreSQL.
-- **Extension command permissions:** Extension-specific `PGCACHE.*` commands (such as `PGCACHE.STATS`, `PGCACHE.IMPORT`, `PGCACHE.FINISH`, `PGCACHE.MIGRATION`) require explicit grants (e.g., `+pgcache.import`). Native `+@all` and category grants do not implicitly grant `PGCACHE.*` commands, while the untouched initial `default` user retains bootstrap access.
+- **Extension command permissions:** Extension-specific `PGFLARO.*` commands (such as `PGFLARO.STATS`, `PGFLARO.IMPORT`, `PGFLARO.FINISH`, `PGFLARO.MIGRATION`) require explicit grants (e.g., `+pgflaro.import`). Native `+@all` and category grants do not implicitly grant `PGFLARO.*` commands, while the untouched initial `default` user retains bootstrap access.
 - **Audit log:** `ACL LOG` keeps up to 128 recent events per worker in memory (returning 10 by default, without storing plaintext passwords). `ACL LOG` is unavailable inside Lua and Functions.
 
 :::caution

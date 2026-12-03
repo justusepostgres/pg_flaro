@@ -15,7 +15,7 @@ def check_discovery(actual, reference, protocol):
         current, oracle = peers
         advertised = set(current.cmd('COMMAND','LIST'))
         known = set(oracle.cmd('COMMAND','LIST'))
-        assert advertised - known == {b'pgcache.stats'}
+        assert advertised - known == {b'pgflaro.stats'}
         assert len(current.cmd('COMMAND')) == current.cmd('COMMAND','COUNT')
         assert current.cmd('COMMAND','INFO') == current.cmd('COMMAND')
         checks += 3
@@ -27,7 +27,7 @@ def check_discovery(actual, reference, protocol):
         for pattern in ['*','*pop*','client|*','command|*','cluster|*','?get*','[hz]*','[!a]*','*BLOCK*',r'\*','[a-z]*','[Z-a]*','[a-Z]*',r'[\A]*','[A-Z]*']:
             ours = set(current.cmd('COMMAND','LIST','FILTERBY','PATTERN',pattern))
             native = set(oracle.cmd('COMMAND','LIST','FILTERBY','PATTERN',pattern))
-            assert (ours - {b'pgcache.stats'}) == native & advertised, (pattern, ours ^ (native & advertised))
+            assert (ours - {b'pgflaro.stats'}) == native & advertised, (pattern, ours ^ (native & advertised))
             checks += 1
         assert current.cmd('COMMAND','LIST','FILTERBY','MODULE','unknown') == []
         checks += 1
@@ -93,7 +93,7 @@ def check_discovery(actual, reference, protocol):
         assert not doc_mismatches, doc_mismatches
         ours, native = [mapping(p.cmd('COMMAND','DOCS')) for p in peers]
         assert set(ours) == {name for name in advertised if b'|' not in name}
-        assert b'summary' in document(ours[b'pgcache.stats'])
+        assert b'summary' in document(ours[b'pgflaro.stats'])
         for name in set(ours) & set(native):
             assert document(ours[name]) == document(native[name]), name
         checks += 1

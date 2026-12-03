@@ -11,8 +11,8 @@ use std::{
 };
 
 unsafe extern "C-unwind" {
-    fn lua_pgcache_load_library(state: *mut mlua::ffi::lua_State) -> std::ffi::c_int;
-    fn lua_pgcache_library_lookup(state: *mut mlua::ffi::lua_State) -> std::ffi::c_int;
+    fn lua_pgflaro_load_library(state: *mut mlua::ffi::lua_State) -> std::ffi::c_int;
+    fn lua_pgflaro_library_lookup(state: *mut mlua::ffi::lua_State) -> std::ffi::c_int;
 }
 
 #[derive(Clone)]
@@ -74,7 +74,7 @@ pub(super) fn stage_with_timeout(
     lookup.raw_set(1, api.clone())?;
     // SAFETY: both factories use the pinned Lua ABI under protected calls.
     let index: Function =
-        unsafe { lua.create_c_function(lua_pgcache_library_lookup)? }.call(lookup.clone())?;
+        unsafe { lua.create_c_function(lua_pgflaro_library_lookup)? }.call(lookup.clone())?;
     let meta = lua.create_table()?;
     meta.raw_set("__index", index)?;
     let env = lua.create_table()?;
@@ -83,7 +83,7 @@ pub(super) fn stage_with_timeout(
     redis_lookup.raw_set(1, redis.clone())?;
     let redis_meta = lua.create_table()?;
     let index: Function =
-        unsafe { lua.create_c_function(lua_pgcache_library_lookup)? }.call(redis_lookup)?;
+        unsafe { lua.create_c_function(lua_pgflaro_library_lookup)? }.call(redis_lookup)?;
     redis_meta.raw_set("__index", index)?;
     redis.set_metatable(Some(redis_meta))?;
     super::super::sandbox::freeze_table(lua, api)?;
@@ -102,7 +102,7 @@ pub(super) fn stage_with_timeout(
         }
         Err(error) => return Err(error),
     };
-    let runner = unsafe { lua.create_c_function(lua_pgcache_load_library)? };
+    let runner = unsafe { lua.create_c_function(lua_pgflaro_load_library)? };
     let cancel = AtomicBool::new(false);
     let result = super::super::limits::run_recorded(
         lua,
@@ -223,7 +223,7 @@ mod tests {
         let load = Load::parse(&[b"FUNCTION", b"LOAD", b"#!lua name=lib\nlocal register=redis.register_function; register('f',function() register('g',function() end) end)"]).unwrap();
         let staged = stage(&lua, &load).unwrap().unwrap();
         // Retaining the C registration closure cannot reopen a finished load.
-        let runner = unsafe { lua.create_c_function(lua_pgcache_load_library).unwrap() };
+        let runner = unsafe { lua.create_c_function(lua_pgflaro_load_library).unwrap() };
         let (ok, result): (bool, Table) = runner
             .call(staged.functions[b"f".as_slice()].callback.clone())
             .unwrap();

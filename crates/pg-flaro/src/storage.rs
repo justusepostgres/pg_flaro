@@ -1,6 +1,6 @@
 //! Tuple locations are disposable hints, never identities. Native updates validate
 //! the visible row's key; stale hints fall back to a serialized SQL MERGE.
-use pg_cache_core::{engine::Bytes, metrics::PersistenceMetrics, server::PendingWrites};
+use pg_flaro_core::{engine::Bytes, metrics::PersistenceMetrics, server::PendingWrites};
 use pgrx::{bgworkers::BackgroundWorker, prelude::*};
 use std::collections::HashMap;
 

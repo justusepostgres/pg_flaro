@@ -16,7 +16,7 @@ Streams and Pub/Sub are intentionally outside the compatibility target. Push not
 | **Connection** | `PING`, `ECHO`, `QUIT`, `HELLO`, `RESET`, `SELECT 0`, `TIME` | `HELLO` negotiates RESP2/RESP3, `SETNAME`, and `AUTH`, reporting Flaro's product/version. `RESET` restores RESP2. |
 | **Transactions** | `MULTI`, `EXEC`, `DISCARD`, `WATCH`, `UNWATCH` | Optimistic guards via key-local versions; up to 4,096 commands and 1 MiB queue storage per `MULTI`; atomic persistence admission. |
 | **Discovery** | `COMMAND`, `COMMAND COUNT`, `COMMAND INFO`, `COMMAND LIST`, `COMMAND GETKEYS`, `COMMAND GETKEYSANDFLAGS`, `COMMAND DOCS`, `COMMAND HELP` | Key extraction and command metadata for cluster-aware clients and Lua/ACLs; `LIST` filters by `PATTERN`, `ACLCAT`, or `MODULE`. |
-| **Telemetry** | `INFO [section ...]`, `PGCACHE.STATS`, `PGCACHE.IOSTATS` | `INFO` supports `Server`, `Clients`, `Memory`, `Stats`, `CPU`, `Cluster`, and `Keyspace` (with `DEFAULT`/`ALL`/`EVERYTHING`). `PGCACHE.IOSTATS` requires the `io-diagnostics` feature. |
+| **Telemetry** | `INFO [section ...]`, `PGFLARO.STATS`, `PGFLARO.IOSTATS` | `INFO` supports `Server`, `Clients`, `Memory`, `Stats`, `CPU`, `Cluster`, and `Keyspace` (with `DEFAULT`/`ALL`/`EVERYTHING`). `PGFLARO.IOSTATS` requires the `io-diagnostics` feature. |
 | **Client Control** | `CLIENT HELP`, `ID`, `INFO`, `LIST`, `KILL`, `PAUSE`, `UNPAUSE`, `SETNAME`, `GETNAME`, `SETINFO`, `REPLY`, `NO-TOUCH`, `NO-EVICT`, `UNBLOCK` | Local `WRITE`/`ALL` pauses, access-clock suppression (`NO-TOUCH`), client-eviction exemption (`NO-EVICT`), and blocking waiter cancellation (`UNBLOCK`). |
 
 ## Strings, Bitmaps & HyperLogLog

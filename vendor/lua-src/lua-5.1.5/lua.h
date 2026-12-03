@@ -107,13 +107,13 @@ typedef LUA_INTEGER lua_Integer;
 /*
 ** state manipulation
 */
-LUA_API int lua_pgcache_setpoll(lua_State *L,
+LUA_API int lua_pgflaro_setpoll(lua_State *L,
     unsigned int (*poll)(void *, unsigned int), void *context, unsigned int period,
     void (*interrupted)(void *, const char *, int), int native_kill);
-LUA_API void lua_pgcache_clearpoll(lua_State *L);
-LUA_API void lua_pgcache_report_interrupt(lua_State *L);
-LUA_API void lua_pgcache_freeze (lua_State *L, int index);
-LUA_API int lua_pgcache_setargs (lua_State *L);
+LUA_API void lua_pgflaro_clearpoll(lua_State *L);
+LUA_API void lua_pgflaro_report_interrupt(lua_State *L);
+LUA_API void lua_pgflaro_freeze (lua_State *L, int index);
+LUA_API int lua_pgflaro_setargs (lua_State *L);
 
 LUA_API lua_State *(lua_newstate) (lua_Alloc f, void *ud);
 LUA_API void       (lua_close) (lua_State *L);
@@ -332,7 +332,7 @@ LUA_API void lua_setlevel	(lua_State *from, lua_State *to);
 #define LUA_MASKCOUNT	(1 << LUA_HOOKCOUNT)
 
 typedef struct lua_Debug lua_Debug;  /* activation record */
-LUA_API void lua_pgcache_kill_hook(lua_State *L, lua_Debug *ar);
+LUA_API void lua_pgflaro_kill_hook(lua_State *L, lua_Debug *ar);
 
 
 /* Functions to be called by the debuger in specific events */

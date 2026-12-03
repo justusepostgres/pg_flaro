@@ -29,7 +29,7 @@ pub(super) fn check(registry: &Registry, args: &[&[u8]]) -> Reply {
     }
     // Match the bootstrap default-profile exception. Other profiles need an
     // explicit extension-command grant and the applicable key permissions.
-    if fullname.starts_with("pgcache.") && name == b"default" && registry.default_profile() {
+    if fullname.starts_with("pgflaro.") && name == b"default" && registry.default_profile() {
         return Reply::Simple("OK");
     }
     if user.allows(command) {
@@ -66,14 +66,14 @@ mod tests {
         assert_eq!(
             check(
                 &registry,
-                &[b"ACL", b"DRYRUN", b"default", b"PGCACHE.STATS"]
+                &[b"ACL", b"DRYRUN", b"default", b"PGFLARO.STATS"]
             ),
             Reply::Simple("OK")
         );
         assert!(matches!(
             check(
                 &registry,
-                &[b"ACL", b"DRYRUN", b"default", b"PGCACHE.STATS", b"extra"]
+                &[b"ACL", b"DRYRUN", b"default", b"PGFLARO.STATS", b"extra"]
             ),
             Reply::OwnedError(_)
         ));

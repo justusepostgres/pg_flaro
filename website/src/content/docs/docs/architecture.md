@@ -3,7 +3,7 @@ title: Architecture & Persistence
 description: How pg_flaro pairs a Rust RESP event loop with WAL-logged PostgreSQL storage, write-behind batching, and startup recovery.
 ---
 
-`pg_flaro` runs inside a single `pgrx` background worker (`pg_cache`) attached to the configured PostgreSQL database.
+`pg_flaro` runs inside a single `pgrx` background worker (`pg_flaro`) attached to the configured PostgreSQL database.
 
 ```text
 Redis client ──► TCP / RESP2·RESP3 ──► Rust event loop + in-memory map
@@ -43,13 +43,13 @@ Direct mode persists keys to `cache_store.entries` alongside `cache_store.checkp
 - **Hash indexes:** `cache_store.entries` uses a PostgreSQL hash index over the full binary key to avoid B-tree index-tuple size limits on large keys (PostgreSQL rechecks binary key equality on hash matches).
 - **Expiration sweep:** Direct mode deletes up to 1,000 expired persisted entries every minute in addition to lazy/1-second in-memory expiry sweeps.
 
-### Journal Mode (`pg_cache.journal = on`)
+### Journal Mode (`pg_flaro.journal = on`)
 
-Requires building with `FEATURES=journal-prototype` and running `CREATE EXTENSION pg_cache_journal;`:
+Requires building with `FEATURES=journal-prototype` and running `CREATE EXTENSION pg_flaro_journal;`:
 
 - **Bounded segments:** The persistence worker appends batches into two bounded, WAL-logged tables: `cache_journal.segment0` and `cache_journal.segment1`.
-- **Background compactor:** A second background worker (`pg_cache_compactor`) coalesces sealed segments and applies them to `cache_journal.entries` via batched SQL `MERGE`, advancing the materialized sequence and retiring the segment in the same transaction.
-- **Inspection & limits:** Inspect `cache_journal.state` for `materialized` vs. `committed` sequences and segment byte counts (`PGCACHE.STATS.committed_sequence` measures journal durability, not materialization). Toggling `pg_cache.journal` does not migrate data between `cache_store` and `cache_journal`.
+- **Background compactor:** A second background worker (`pg_flaro_compactor`) coalesces sealed segments and applies them to `cache_journal.entries` via batched SQL `MERGE`, advancing the materialized sequence and retiring the segment in the same transaction.
+- **Inspection & limits:** Inspect `cache_journal.state` for `materialized` vs. `committed` sequences and segment byte counts (`PGFLARO.STATS.committed_sequence` measures journal durability, not materialization). Toggling `pg_flaro.journal` does not migrate data between `cache_store` and `cache_journal`.
 
 :::note
 Storage tables are **logged** PostgreSQL tables (`not UNLOGGED`), ensuring committed state survives crashes via WAL. Direct SQL writes to `cache_store.*` or `cache_journal.*` are unsupported and do not invalidate the in-memory cache.
@@ -57,4 +57,4 @@ Storage tables are **logged** PostgreSQL tables (`not UNLOGGED`), ensuring commi
 
 ## Startup Recovery
 
-On startup (or restart after worker failure), the worker reads the full committed dataset into memory before opening the TCP listener, discarding entries whose absolute Unix-millisecond deadlines have already elapsed. Startup fails explicitly if the restored dataset exceeds `pg_cache.memory_mb`.
+On startup (or restart after worker failure), the worker reads the full committed dataset into memory before opening the TCP listener, discarding entries whose absolute Unix-millisecond deadlines have already elapsed. Startup fails explicitly if the restored dataset exceeds `pg_flaro.memory_mb`.

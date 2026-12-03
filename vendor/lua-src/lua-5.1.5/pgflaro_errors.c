@@ -4,19 +4,19 @@
 #include "lstate.h"
 static char internal_functions;
 static char error_fields;
-void lua_pgcache_kill_hook(lua_State *L, lua_Debug *ar) {
+void lua_pgflaro_kill_hook(lua_State *L, lua_Debug *ar) {
     (void)ar;
-    if (!G(L)->pgcache_native_kill || !G(L)->pgcache_kill_requested) return;
+    if (!G(L)->pgflaro_native_kill || !G(L)->pgflaro_kill_requested) return;
     /* Redis changes only the interrupted thread to a line hook. Other
      * coroutines keep their instruction-count hook and may still finish. */
-    lua_sethook(L, lua_pgcache_kill_hook, LUA_MASKLINE, 0);
+    lua_sethook(L, lua_pgflaro_kill_hook, LUA_MASKLINE, 0);
     lua_newtable(L);
     lua_pushliteral(L, "ERR Script killed by user with SCRIPT KILL...");
     lua_setfield(L, -2, "err");
     lua_error(L);
 }
 
-int lua_pgcache_set_error_fields(lua_State *L) {
+int lua_pgflaro_set_error_fields(lua_State *L) {
     luaL_checktype(L, 1, LUA_TFUNCTION);
     lua_pushlightuserdata(L, &error_fields);
     lua_pushvalue(L, 1);
@@ -26,7 +26,7 @@ int lua_pgcache_set_error_fields(lua_State *L) {
 
 /* Called only by the host during VM construction. No capability is exposed to
  * scripts. Identify wrapper functions by identity, not user-spoofable names. */
-int lua_pgcache_mark_internal(lua_State *L) {
+int lua_pgflaro_mark_internal(lua_State *L) {
     luaL_checktype(L, 1, LUA_TFUNCTION);
     lua_pushlightuserdata(L, &internal_functions);
     lua_rawget(L, LUA_REGISTRYINDEX);
@@ -55,10 +55,10 @@ static int is_internal(lua_State *L) {
     lua_pop(L, 1);
     return marked;
 }
-void lua_pgcache_report_interrupt(lua_State *L) {
+void lua_pgflaro_report_interrupt(lua_State *L) {
     lua_Debug frame;
     int level, top = lua_gettop(L);
-    if (!G(L)->pgcache_interrupt_location || !lua_checkstack(L, 8)) return;
+    if (!G(L)->pgflaro_interrupt_location || !lua_checkstack(L, 8)) return;
     /* Identify private helpers by function identity, never by a source name
      * that user code can spoof. No Lua code runs during this stack walk. */
     for (level = 0; lua_getstack(L, level, &frame); level++) {
@@ -73,7 +73,7 @@ void lua_pgcache_report_interrupt(lua_State *L) {
         found = frame.what[0] != 'C' && !fields_helper && !is_internal(L);
         lua_pop(L, 1);
         if (found) {
-            G(L)->pgcache_interrupt_location(G(L)->pgcache_poll_context,
+            G(L)->pgflaro_interrupt_location(G(L)->pgflaro_poll_context,
                                              frame.source, frame.currentline);
             break;
         }
@@ -113,7 +113,7 @@ static int capture(lua_State *L) {
     lua_settop(L, 1);
     return 1;
 }
-int lua_pgcache_run(lua_State *L) {
+int lua_pgflaro_run(lua_State *L) {
     int status;
     int nargs = lua_gettop(L) - 1;
     luaL_checktype(L, 1, LUA_TFUNCTION);
@@ -127,7 +127,7 @@ int lua_pgcache_run(lua_State *L) {
 }
 
 /* Library loading has no script error handler and discards return values. */
-int lua_pgcache_load_library(lua_State *L) {
+int lua_pgflaro_load_library(lua_State *L) {
     int status;
     luaL_checktype(L, 1, LUA_TFUNCTION);
     lua_settop(L, 1);
@@ -150,7 +150,7 @@ static int library_lookup(lua_State *L) {
     return luaL_error(L, "Script attempted to access nonexistent global variable '%s'",
                      name);
 }
-int lua_pgcache_library_lookup(lua_State *L) {
+int lua_pgflaro_library_lookup(lua_State *L) {
     luaL_checktype(L, 1, LUA_TTABLE);
     lua_pushvalue(L, 1);
     lua_pushcclosure(L, library_lookup, 1);
@@ -174,7 +174,7 @@ static int invoke(lua_State *L) {
     }
     return lua_toboolean(L, lua_upvalueindex(2)) ? 0 : 1;
 }
-int lua_pgcache_raising_wrapper(lua_State *L) {
+int lua_pgflaro_raising_wrapper(lua_State *L) {
     luaL_checktype(L, 1, LUA_TFUNCTION);
     lua_pushvalue(L, 1);
     lua_pushvalue(L, 2);

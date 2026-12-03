@@ -1,10 +1,10 @@
 [package]
-name = "pg-cache"
+name = "pg-flaro"
 version = "0.1.0"
 edition = "2021"
 
 [lib]
-name = "pg_cache"
+name = "pg_flaro"
 crate-type = ["cdylib", "lib"]
 
 [features]
@@ -12,9 +12,9 @@ default = ["pg17"]
 pg17 = ["pgrx/pg17"]
 pg_test = []
 journal-prototype = []
-io-diagnostics = ["pg-cache-core/io-diagnostics"]
+io-diagnostics = ["pg-flaro-core/io-diagnostics"]
 
 [dependencies]
-pg-cache-core = { path = "../cache-core" }
+pg-flaro-core = { path = "../cache-core" }
 pgrx = "=0.16.1"
 libc = "0.2"

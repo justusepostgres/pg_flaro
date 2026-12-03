@@ -58,7 +58,7 @@ impl Drop for Session {
     fn drop(&mut self) {
         COUNTERS.with(|c| {
             let c = c.borrow();
-            eprintln!("PG_CACHE_IO_DIAGNOSTICS read={:?} write={:?}", c[0], c[1]);
+            eprintln!("PG_FLARO_IO_DIAGNOSTICS read={:?} write={:?}", c[0], c[1]);
         });
     }
 }

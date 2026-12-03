@@ -4,11 +4,11 @@ use mlua::{Lua, LuaOptions, StdLib, Table, Value};
 use std::collections::HashSet;
 
 unsafe extern "C" {
-    fn lua_pgcache_freeze(state: *mut mlua::ffi::lua_State, index: i32);
-    fn lua_pgcache_setargs(state: *mut mlua::ffi::lua_State) -> i32;
+    fn lua_pgflaro_freeze(state: *mut mlua::ffi::lua_State, index: i32);
+    fn lua_pgflaro_setargs(state: *mut mlua::ffi::lua_State) -> i32;
 }
 unsafe extern "C-unwind" {
-    fn luaopen_pgcache_random(state: *mut mlua::ffi::lua_State) -> std::ffi::c_int;
+    fn luaopen_pgflaro_random(state: *mut mlua::ffi::lua_State) -> std::ffi::c_int;
     fn luaopen_bit(state: *mut mlua::ffi::lua_State) -> std::ffi::c_int;
     fn luaopen_cjson(state: *mut mlua::ffi::lua_State) -> std::ffi::c_int;
     fn luaopen_cmsgpack(state: *mut mlua::ffi::lua_State) -> std::ffi::c_int;
@@ -86,7 +86,7 @@ pub(super) fn new() -> mlua::Result<Lua> {
         globals.raw_set(name, library)?;
     }
     // SAFETY: this initializer installs Lua C closures sharing VM-owned state.
-    unsafe { lua.create_c_function(luaopen_pgcache_random)? }.call::<()>(())?;
+    unsafe { lua.create_c_function(luaopen_pgflaro_random)? }.call::<()>(())?;
     Ok(lua)
 }
 
@@ -97,7 +97,7 @@ fn freeze(lua: &Lua, table: Table, visited: &mut HashSet<usize>) -> mlua::Result
     // SAFETY: exec_raw pushes this VM's table on the protected Lua stack. The
     // pinned C API only sets its flag, without allocation, callbacks or longjmp.
     unsafe {
-        lua.exec_raw::<()>(table.clone(), |state| lua_pgcache_freeze(state, -1))?;
+        lua.exec_raw::<()>(table.clone(), |state| lua_pgflaro_freeze(state, -1))?;
     }
     for pair in table.clone().pairs::<Value, Value>() {
         if let (_, Value::Table(child)) = pair? {
@@ -144,7 +144,7 @@ pub(super) fn set_arguments(lua: &Lua, keys: &[&[u8]], args: &[&[u8]]) -> mlua::
     // host API updates existing slots only, without allocation or callbacks.
     unsafe {
         lua.exec_raw::<()>(("KEYS", "ARGV", keys, args), |state| {
-            installed = lua_pgcache_setargs(state) != 0;
+            installed = lua_pgflaro_setargs(state) != 0;
         })?;
     }
     if !installed {

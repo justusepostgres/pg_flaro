@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Disposable three-shard PostgreSQL test with redis-py RedisCluster.
 
-Run after building pg-cache (journal-prototype feature for --journal).
+Run after building pg-flaro (journal-prototype feature for --journal).
 Never connects to existing PostgreSQL instances. Requires redis==6.4.0.
 """
 import argparse
@@ -54,16 +54,16 @@ class Shard:
         self.running = False
         self.tool("initdb", "-D", self.data, "-A", "trust", "--no-locale", "-E", "UTF8")
         config = json.dumps({"local_id": self.id, "nodes": nodes})
-        cluster_config_line = f"pg_cache.cluster_config='{config}'\n" if cluster_mode else ""
+        cluster_config_line = f"pg_flaro.cluster_config='{config}'\n" if cluster_mode else ""
         with (self.data / "postgresql.conf").open("a") as file:
-            file.write(f"\nlisten_addresses='127.0.0.1'\nport={self.pgport}\nunix_socket_directories=''\nshared_preload_libraries='pg_cache'\ndynamic_library_path='{work / 'lib'}:$libdir'\npg_cache.port={self.port}\npg_cache.flush_ms=10\n{cluster_config_line}")
+            file.write(f"\nlisten_addresses='127.0.0.1'\nport={self.pgport}\nunix_socket_directories=''\nshared_preload_libraries='pg_flaro'\ndynamic_library_path='{work / 'lib'}:$libdir'\npg_flaro.port={self.port}\npg_flaro.flush_ms=10\n{cluster_config_line}")
             if journal:
-                file.write("pg_cache.journal=on\n")
+                file.write("pg_flaro.journal=on\n")
         try:
             self.start(wait=False)
-            schema=(ROOT / "crates/pg-cache/sql/pg_cache--0.1.0.sql").read_text()
+            schema=(ROOT / "crates/pg-flaro/sql/pg_flaro--0.1.0.sql").read_text()
             if journal:
-                schema += (ROOT / "crates/pg-cache/sql/journal-prototype.sql").read_text()
+                schema += (ROOT / "crates/pg-flaro/sql/journal-prototype.sql").read_text()
             if legacy:
                 schema=schema.replace(",\n    data_type smallint NOT NULL DEFAULT 0", "").replace(", data_type smallint NOT NULL DEFAULT 0", "")
                 table="cache_journal.entries" if journal else "cache_store.entries"
@@ -120,7 +120,7 @@ class Shard:
     def committed(self):
         c = self.client()
         try:
-            s = json.loads(c.cmd("PGCACHE.STATS"))
+            s = json.loads(c.cmd("PGFLARO.STATS"))
             return s["accepted_sequence"] == s["committed_sequence"]
         finally:
             c.close()
@@ -133,10 +133,10 @@ def main():
     parser.add_argument("--native-redis", type=Path, help="Compare transactions with a disposable native Redis cluster")
     options = parser.parse_args()
     bindir = Path(subprocess.check_output([os.environ.get("PGRX_PG_CONFIG_PATH", "pg_config"), "--bindir"], text=True).strip())
-    artifact = ROOT / "target" / os.environ.get("PG_CACHE_PROFILE", "debug") / ("libpg_cache.dylib" if os.uname().sysname == "Darwin" else "libpg_cache.so")
+    artifact = ROOT / "target" / os.environ.get("PG_FLARO_PROFILE", "debug") / ("libpg_flaro.dylib" if os.uname().sysname == "Darwin" else "libpg_flaro.so")
     work = Path(tempfile.mkdtemp(prefix="cluster-integration-", dir=ROOT / ".local"))
     (work / "lib").mkdir()
-    shutil.copy2(artifact, work / "lib" / ("pg_cache" + artifact.suffix))
+    shutil.copy2(artifact, work / "lib" / ("pg_flaro" + artifact.suffix))
     ports = set()
     while len(ports) < 3:
         ports.add(free_port())
@@ -485,7 +485,7 @@ def main():
         # leave the source available, with no durable pending intent.
         busykey = a.cmd("MIGRATE", "127.0.0.1", target.port, "{bar}copy", 0, 5000, "COPY")
         assert isinstance(busykey, RedisError) and str(busykey) == "ERR Target instance replied with error: BUSYKEY Target key name already exists.", busykey
-        assert a.cmd("PGCACHE.MIGRATION") is None
+        assert a.cmd("PGFLARO.MIGRATION") is None
         assert a.cmd("GET", "{bar}copy") == b"copy-value"
         for timeout in [0, -1, -9223372036854775808, 30001, 9223372036854775807]:
             result = a.cmd("MIGRATE", "127.0.0.1", target.port, "{bar}copy", 0, timeout, "COPY", "REPLACE")
@@ -506,14 +506,14 @@ def main():
         # Rejection of a retry cannot prove that an earlier uncertain request
         # will not arrive later, so this case retains the recovery fence.
         expect_error(a.cmd("MIGRATE", "127.0.0.1", target.port, "{bar}copy", 0, 5000, "COPY"), "ERR Target instance replied with error: BUSYKEY")
-        assert a.cmd("PGCACHE.MIGRATION") is not None
+        assert a.cmd("PGFLARO.MIGRATION") is not None
         expect_error(a.cmd("GET", "{bar}copy"), "TRYAGAIN")
         assert a.cmd("MIGRATE", "127.0.0.1", target.port, "", 0, 5000, "COPY", "REPLACE", "KEYS", "{bar}copy-second", "{bar}copy") == b"OK"
         assert a.cmd("GET", "{bar}copy-second") == b"second-copy-value"
         assert c.cmd("ASKING") == b"OK"
         assert c.cmd("GET", "{bar}copy-second") == b"second-copy-value"
         assert a.cmd("GET", "{bar}copy") == b"copy-value"
-        assert a.cmd("PGCACHE.MIGRATION") is None
+        assert a.cmd("PGFLARO.MIGRATION") is None
         assert a.cmd("MIGRATE", "127.0.0.1", target.port, "", 0, 5000, "REPLACE", "KEYS", "{bar}copy", "{bar}copy-second") == b"OK"
         assert cluster.get("{bar}copy") == b"copy-value"
         expect_error(a.cmd("MGET", "{bar}a", "{bar}missing"), "TRYAGAIN")
@@ -557,7 +557,7 @@ def main():
         expect_error(a.cmd("CLUSTER", "SETSLOT", slot, "STABLE"), "TRYAGAIN Resume pending key transfer")
         expect_error(a.cmd("FLUSHDB"), "TRYAGAIN Resume pending key transfer")
         expect_error(a.cmd("EVAL", "return redis.call('FLUSHALL')", 0), "ERR Unable to execute command")
-        assert a.cmd("PGCACHE.MIGRATION") == [slot, b"bar", target.id.encode()]
+        assert a.cmd("PGFLARO.MIGRATION") == [slot, b"bar", target.id.encode()]
         first_token = json.loads(source.sql("SELECT state FROM cache_store.cluster_state"))["pending"]["token"]
         a.close()
         source.crash_restart()
@@ -569,10 +569,10 @@ def main():
         target.start()
         c = target.client(); clients[2] = c
         assert a.cmd("MIGRATE", "127.0.0.1", target.port, "bar", 0, 5000, "REPLACE") == b"OK"
-        assert a.cmd("PGCACHE.MIGRATION") is None
+        assert a.cmd("PGFLARO.MIGRATION") is None
         assert cluster.get("bar") == b"left"
         assert cluster.set("bar", "newer-than-import")
-        assert c.cmd("PGCACHE.IMPORT", "bar", "stale-copy", -1, source.id, 1, first_token) == b"OK"
+        assert c.cmd("PGFLARO.IMPORT", "bar", "stale-copy", -1, source.id, 1, first_token) == b"OK"
         assert cluster.get("bar") == b"newer-than-import"
         assert cluster.set("bar", "left")
 
@@ -586,7 +586,7 @@ def main():
         target.start(); c = target.client(); clients[2] = c
         assert a.cmd("MIGRATE", "127.0.0.1", target.port, "{bar}late-expiry", 0, 5000, "REPLACE") == b"NOKEY"
         assert cluster.set("{bar}late-expiry", "new-live-value")
-        assert c.cmd("PGCACHE.IMPORT", "{bar}late-expiry", "old-expired-copy", 0, source.id, 1, expired_token) == b"OK"
+        assert c.cmd("PGFLARO.IMPORT", "{bar}late-expiry", "old-expired-copy", 0, source.id, 1, expired_token) == b"OK"
         assert cluster.get("{bar}late-expiry") == b"new-live-value"
 
         # Hold the destination writer so the source times out after sending its
@@ -641,7 +641,7 @@ def main():
         # Retry the interrupted batch in reverse order: recover the absent
         # pending key first, then finish the key that had not started transferring.
         assert a.cmd("MIGRATE", "127.0.0.1", target.port, "", 0, 5000, "REPLACE", "KEYS", "{bar}batch-after-crash", "{bar}b") == b"OK"
-        assert a.cmd("PGCACHE.MIGRATION") is None
+        assert a.cmd("PGFLARO.MIGRATION") is None
         assert a.cmd("MIGRATE", "127.0.0.1", target.port, "{bar}b", 0, 5000, "REPLACE") == b"NOKEY"
         assert cluster.get("{bar}b") == b"two"
         assert cluster.get("{bar}batch-after-crash") == b"remaining-batch-value"
@@ -675,7 +675,7 @@ def main():
         assert cluster.get("bar") == b"after-move"
         replay_client = target.client()
         try:
-            assert replay_client.cmd("PGCACHE.IMPORT", "bar", "stale-after-restart", -1, source.id, 1, first_token) == b"OK"
+            assert replay_client.cmd("PGFLARO.IMPORT", "bar", "stale-after-restart", -1, source.id, 1, first_token) == b"OK"
         finally:
             replay_client.close()
         assert cluster.get("bar") == b"after-move"

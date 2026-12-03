@@ -16,9 +16,9 @@ from function_client_compatibility import check
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--journal',action='store_true');parser.add_argument('--protocol',type=int,choices=[2,3],default=3);args=parser.parse_args()
     bindir=Path(subprocess.check_output([os.environ.get('PGRX_PG_CONFIG_PATH','pg_config'),'--bindir'],text=True).strip())
-    artifact=ROOT/'target'/os.environ.get('PG_CACHE_PROFILE','debug')/('libpg_cache.dylib' if os.uname().sysname=='Darwin' else 'libpg_cache.so')
+    artifact=ROOT/'target'/os.environ.get('PG_FLARO_PROFILE','debug')/('libpg_flaro.dylib' if os.uname().sysname=='Darwin' else 'libpg_flaro.so')
     work=Path(tempfile.mkdtemp(prefix='function-store-integration-',dir=ROOT/'.local'))
-    (work/'lib').mkdir();shutil.copy2(artifact,work/'lib'/('pg_cache'+artifact.suffix))
+    (work/'lib').mkdir();shutil.copy2(artifact,work/'lib'/('pg_flaro'+artifact.suffix))
     payload=json.loads((ROOT/'crates/cache-core/src/engine/scripting/function-dump-fixtures.json').read_text())['libraries'][2]['native']
     shard=None
     try:

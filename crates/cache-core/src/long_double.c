@@ -28,14 +28,14 @@ static int parse(const unsigned char *bytes, size_t len, locale_t locale,
 }
 
 /* 0: valid finite operand, 1: invalid float, 2: explicit infinity. */
-int pgcache_ld_validate(const unsigned char *bytes, size_t len, void *locale) {
+int pgflaro_ld_validate(const unsigned char *bytes, size_t len, void *locale) {
     long double value;
     if (!parse(bytes, len, (locale_t)locale, &value)) return 1;
     return isinf(value) ? 2 : 0;
 }
 
 /* Positive: output length; negative: old/increment/result/format error. */
-int pgcache_ld_add(const unsigned char *old, size_t old_len,
+int pgflaro_ld_add(const unsigned char *old, size_t old_len,
                   const unsigned char *incr, size_t incr_len,
                   void *locale, unsigned char *out, size_t capacity) {
     long double left, right;
@@ -62,7 +62,7 @@ int pgcache_ld_add(const unsigned char *old, size_t old_len,
 
 /* Redis blocking timeouts: native long double seconds, rounded up to ms.
    0 success; 1 invalid float; 2 range error; 3 negative timeout. */
-int pgcache_ld_timeout(const unsigned char *bytes, size_t len, void *locale,
+int pgflaro_ld_timeout(const unsigned char *bytes, size_t len, void *locale,
                        long long now, long long *deadline) {
     long double value;
     if (!parse(bytes, len, (locale_t)locale, &value)) return 1;
@@ -77,6 +77,6 @@ int pgcache_ld_timeout(const unsigned char *bytes, size_t len, void *locale,
 }
 
 /* Preserve the native estimator's integer rounding/overflow behavior. */
-long long pgcache_hll_round(double value) {
+long long pgflaro_hll_round(double value) {
     return llroundl((long double)value);
 }

@@ -312,7 +312,7 @@ discovery and geospatial crash recovery. The three-shard RESP3 journal suite als
 passes geospatial routing, online migration and recovery.
 
 ```sh
-PGRX_PG_CONFIG_PATH=/path/to/pg_config cargo build -p pg-cache --locked --features journal-prototype
+PGRX_PG_CONFIG_PATH=/path/to/pg_config cargo build -p pg-flaro --locked --features journal-prototype
 PGRX_PG_CONFIG_PATH=/path/to/pg_config python scripts/collections_integration.py --redis-server /path/to/redis-server
 PGRX_PG_CONFIG_PATH=/path/to/pg_config python scripts/collections_integration.py --journal --redis-server /path/to/redis-server
 PGRX_PG_CONFIG_PATH=/path/to/pg_config python scripts/collections_integration.py --protocol 3

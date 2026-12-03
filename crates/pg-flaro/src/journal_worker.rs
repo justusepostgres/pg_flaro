@@ -3,7 +3,7 @@
 use crate::journal_store::{
     append, journal_proto_compact, journal_proto_rotate, AppendBatch, AppendTiming,
 };
-use pg_cache_core::{metrics::PersistenceMetrics, server::PendingWrites};
+use pg_flaro_core::{metrics::PersistenceMetrics, server::PendingWrites};
 use pgrx::{
     bgworkers::{BackgroundWorker, SignalWakeFlags},
     prelude::*,
@@ -30,7 +30,7 @@ pub(crate) fn persist_with_catalog(
     assert!(!writes.is_empty());
     let started = Instant::now();
     let mutations: Vec<_> = writes.mutations().cloned().collect();
-    let batches: Vec<_> = pg_cache_core::journal::batch_ranges(&mutations)
+    let batches: Vec<_> = pg_flaro_core::journal::batch_ranges(&mutations)
         .expect("bounded snapshot records")
         .into_iter()
         .map(|range| AppendBatch::new(&mutations[range]))
@@ -120,7 +120,7 @@ pub(crate) fn persist_with_catalog(
 
 #[pg_guard]
 #[no_mangle]
-pub extern "C-unwind" fn pg_cache_compactor_main(_arg: pg_sys::Datum) {
+pub extern "C-unwind" fn pg_flaro_compactor_main(_arg: pg_sys::Datum) {
     BackgroundWorker::attach_signal_handlers(SignalWakeFlags::SIGTERM);
     let database = crate::DATABASE.get().expect("database");
     BackgroundWorker::connect_worker_to_spi(Some(database.to_str().expect("database UTF8")), None);

@@ -16,15 +16,15 @@ def check(source, target, target_shard):
         return source.cmd('MIGRATE','127.0.0.1',target_shard.port,key,0,5000,*options)
     def error(reply, prefix):
         assert isinstance(reply,RedisError) and str(reply).startswith(prefix), reply
-    grants = ('+pgcache.import','+pgcache.finish')
+    grants = ('+pgflaro.import','+pgflaro.finish')
     try:
         assert target.cmd('ACL','SETUSER',USER,'reset','on','>'+PASSWORD,*grants,'%W~{bar}auth-ok*') == b'OK'
         error(migrate(KEY,'AUTH2',USER,'wrong','COPY'), 'ERR Target instance replied with error: WRONGPASS')
-        assert source.cmd('PGCACHE.MIGRATION') is None
+        assert source.cmd('PGFLARO.MIGRATION') is None
         assert source.cmd('GET',KEY) == b'auth-value'
         assert target.cmd('ASKING') == b'OK' and target.cmd('GET',KEY) is None
         error(migrate(DENIED,'AUTH2',USER,PASSWORD), 'ERR Target instance replied with error: NOPERM')
-        assert source.cmd('PGCACHE.MIGRATION') is None
+        assert source.cmd('PGFLARO.MIGRATION') is None
         assert source.cmd('GET',DENIED) == b'auth-value'
         assert target.cmd('ACL','SETUSER',USER,'+@all') == b'OK'
         error(migrate(KEY,'AUTH2',USER,PASSWORD,'COPY'), 'ERR Target instance replied with error: NOPERM')
@@ -33,9 +33,9 @@ def check(source, target, target_shard):
         assert source.cmd('MIGRATE','127.0.0.1',target_shard.port,'',0,5000,'COPY','REPLACE','AUTH2',USER,PASSWORD,'KEYS',KEY,KEY+'-second') == b'OK'
         error(migrate(KEY,'AUTH'), 'ERR syntax error')
         error(migrate(KEY,'AUTH2',USER), 'ERR syntax error')
-        assert target.cmd('ACL','SETUSER',USER,'-pgcache.import') == b'OK'
+        assert target.cmd('ACL','SETUSER',USER,'-pgflaro.import') == b'OK'
         error(migrate(KEY,'AUTH2',USER,PASSWORD,'COPY','REPLACE'), 'ERR Target instance replied with error: NOPERM')
-        assert target.cmd('ACL','SETUSER',USER,'+pgcache.import') == b'OK'
+        assert target.cmd('ACL','SETUSER',USER,'+pgflaro.import') == b'OK'
         assert PASSWORD.encode() not in repr(target.cmd('ACL','LOG')).encode()
         # Credentials and explicit command grants survive destination restart.
         target.close(); target_shard.crash_restart(); target = target_shard.client()
@@ -48,7 +48,7 @@ def check(source, target, target_shard):
         time.sleep(1.1)
         target_shard.start(); target = target_shard.client()
         assert migrate(EXPIRING,'AUTH2',USER,PASSWORD,'REPLACE') == b'NOKEY'
-        assert source.cmd('PGCACHE.MIGRATION') is None
+        assert source.cmd('PGFLARO.MIGRATION') is None
         # Password-only AUTH to the default destination user.
         assert target.cmd('ACL','SETUSER','default','resetpass','>default-transfer-password',*grants) == b'OK'
         error(migrate(KEY,'COPY','REPLACE'), 'ERR Target instance replied with error: NOAUTH')
@@ -70,7 +70,7 @@ def check_native_auth(peers, ports, native=False):
     source, target = peers[2], peers[1]
     key = '{foo}native-auth'
     username, password = 'native-migration-user', 'native-migration-password'
-    grants = ('+select', '+restore', '+restore-asking') if native else ('+pgcache.import', '+pgcache.finish')
+    grants = ('+select', '+restore', '+restore-asking') if native else ('+pgflaro.import', '+pgflaro.finish')
     try:
         assert target.cmd('ACL', 'SETUSER', username, 'reset', 'on', '>'+password, '~'+key, *grants) == b'OK'
         cases = [
@@ -104,7 +104,7 @@ def check_authenticated_resharding(nodes, shards, source, target, slot, password
         shard.id: {'username': 'slot-operator', 'password': 'operator-'+shard.id}
         for shard in shards
     }
-    grants = ('+@all', '+pgcache.migration', '+pgcache.import', '+pgcache.finish', '~*')
+    grants = ('+@all', '+pgflaro.migration', '+pgflaro.import', '+pgflaro.finish', '~*')
     try:
         for shard in shards:
             peer = shard.client()
@@ -116,7 +116,7 @@ def check_authenticated_resharding(nodes, shards, source, target, slot, password
             credentials[target.id].pop('username')
             peer = target.client()
             try:
-                assert peer.cmd('ACL','SETUSER','default','resetpass','>'+credentials[target.id]['password'],'+pgcache.import','+pgcache.finish') == b'OK'
+                assert peer.cmd('ACL','SETUSER','default','resetpass','>'+credentials[target.id]['password'],'+pgflaro.import','+pgflaro.finish') == b'OK'
             finally:
                 peer.close()
         invalid = {key: dict(value) for key, value in credentials.items()}
@@ -138,7 +138,7 @@ def check_authenticated_resharding(nodes, shards, source, target, slot, password
             authentication = (['AUTH', credentials[target.id]['password']] if password_only else ['AUTH2', credentials[target.id]['username'], credentials[target.id]['password']])
             reply = a.cmd('MIGRATE','127.0.0.1',target.port,key,0,50,*authentication)
             assert isinstance(reply, RedisError) and str(reply).startswith('IOERR'), reply
-            assert a.cmd('PGCACHE.MIGRATION') is not None
+            assert a.cmd('PGFLARO.MIGRATION') is not None
         finally:
             a.close(); b.close()
             if not target.running:

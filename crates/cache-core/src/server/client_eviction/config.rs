@@ -1,6 +1,6 @@
 //! Numeric parsing for Redis's MEMORY_CONFIG | PERCENT_CONFIG setting.
 unsafe extern "C" {
-    fn pgcache_config_unsigned(bytes: *const u8, length: usize, value: *mut u64) -> libc::c_int;
+    fn pgflaro_config_unsigned(bytes: *const u8, length: usize, value: *mut u64) -> libc::c_int;
 }
 
 const INVALID: &str = "argument must be a memory or percent value";
@@ -55,7 +55,7 @@ fn memory(value: &[u8]) -> Option<i64> {
     let mut number = 0;
     // SAFETY: value points to at least count initialized bytes, count < 128,
     // and number is writable. The C helper owns its terminated stack buffer.
-    if unsafe { pgcache_config_unsigned(value.as_ptr(), count, &mut number) } == 0 {
+    if unsafe { pgflaro_config_unsigned(value.as_ptr(), count, &mut number) } == 0 {
         return None;
     }
     Some(number.wrapping_mul(multiplier) as i64)

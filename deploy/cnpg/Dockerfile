@@ -1,5 +1,5 @@
 # Build from the repository root:
-# docker build --platform linux/arm64 -f deploy/cnpg/Dockerfile -t REGISTRY/pg-cache:17.11-0.1.0 .
+# docker build --platform linux/arm64 -f deploy/cnpg/Dockerfile -t REGISTRY/pg-flaro:17.11-0.1.0 .
 FROM postgres:17.11-bookworm AS build
 USER root
 RUN apt-get update && apt-get install -y --no-install-recommends \

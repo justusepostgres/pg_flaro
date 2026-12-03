@@ -82,7 +82,7 @@ impl Context<'_> {
     }
 }
 unsafe extern "C" {
-    fn lua_pgcache_setpoll(
+    fn lua_pgflaro_setpoll(
         state: *mut mlua::ffi::lua_State,
         poll: unsafe extern "C" fn(*mut c_void, u32) -> u32,
         context: *mut c_void,
@@ -90,7 +90,7 @@ unsafe extern "C" {
         interrupted: unsafe extern "C" fn(*mut c_void, *const std::ffi::c_char, i32),
         native_kill: i32,
     ) -> i32;
-    fn lua_pgcache_clearpoll(state: *mut mlua::ffi::lua_State);
+    fn lua_pgflaro_clearpoll(state: *mut mlua::ffi::lua_State);
 }
 unsafe extern "C" fn interrupted(context: *mut c_void, source: *const std::ffi::c_char, line: i32) {
     // SAFETY: the installed context is live and Lua's frame metadata supplies a
@@ -162,7 +162,7 @@ impl Drop for Guard<'_> {
         // SAFETY: clearpoll does not allocate or raise and removes every stored
         // pointer before the boxed context is released, including on unwinding.
         self.lua
-            .exec_raw_lua(|lua| unsafe { lua_pgcache_clearpoll(lua.state()) });
+            .exec_raw_lua(|lua| unsafe { lua_pgflaro_clearpoll(lua.state()) });
     }
 }
 #[cfg(test)]
@@ -198,7 +198,7 @@ pub(super) fn run_recorded<T>(
     // SAFETY: the stable boxed context outlives Guard. Both host APIs only
     // access global-state fields: no Lua stack use, allocation or longjmp.
     let installed = lua.exec_raw_lua(|lua| unsafe {
-        lua_pgcache_setpoll(
+        lua_pgflaro_setpoll(
             lua.state(),
             poll,
             address,
@@ -261,7 +261,7 @@ mod tests {
     // unit-test process; the parent enforces a separate wall-clock watchdog.
     #[test]
     fn interruption_child_probe() {
-        let Ok(probe) = std::env::var("PG_CACHE_LUA_INTERRUPT_PROBE") else {
+        let Ok(probe) = std::env::var("PG_FLARO_LUA_INTERRUPT_PROBE") else {
             return;
         };
         let index: usize = probe.parse().unwrap();
@@ -343,7 +343,7 @@ mod tests {
                     "engine::scripting::limits::tests::interruption_child_probe",
                     "--nocapture",
                 ])
-                .env("PG_CACHE_LUA_INTERRUPT_PROBE", index.to_string())
+                .env("PG_FLARO_LUA_INTERRUPT_PROBE", index.to_string())
                 .stdout(Stdio::piped())
                 .stderr(Stdio::piped())
                 .spawn()

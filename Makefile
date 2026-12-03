@@ -9,18 +9,18 @@ SHAREDIR := $(shell $(PG_CONFIG) --sharedir)
 
 .PHONY: build test integration install
 build:
-	cargo build -p pg-cache --release --locked $(if $(FEATURES),--features $(FEATURES))
+	cargo build -p pg-flaro --release --locked $(if $(FEATURES),--features $(FEATURES))
 test:
 	cargo test --locked
 integration:
-	cargo build -p pg-cache --locked
+	cargo build -p pg-flaro --locked
 	python3 scripts/integration.py
 install: build
 	install -d "$(DESTDIR)$(PKGLIBDIR)" "$(DESTDIR)$(SHAREDIR)/extension"
-	install -m 755 target/release/libpg_cache.$(EXT) "$(DESTDIR)$(PKGLIBDIR)/pg_cache.$(EXT)"
-	install -m 644 crates/pg-cache/pg_cache.control crates/pg-cache/sql/pg_cache--0.1.0.sql "$(DESTDIR)$(SHAREDIR)/extension/"
+	install -m 755 target/release/libpg_flaro.$(EXT) "$(DESTDIR)$(PKGLIBDIR)/pg_flaro.$(EXT)"
+	install -m 644 crates/pg-flaro/pg_flaro.control crates/pg-flaro/sql/pg_flaro--0.1.0.sql "$(DESTDIR)$(SHAREDIR)/extension/"
 
 ifneq (,$(findstring journal-prototype,$(FEATURES)))
-	install -m 644 crates/pg-cache/pg_cache_journal.control "$(DESTDIR)$(SHAREDIR)/extension/"
-	install -m 644 crates/pg-cache/sql/journal-prototype.sql "$(DESTDIR)$(SHAREDIR)/extension/pg_cache_journal--0.1.0.sql"
+	install -m 644 crates/pg-flaro/pg_flaro_journal.control "$(DESTDIR)$(SHAREDIR)/extension/"
+	install -m 644 crates/pg-flaro/sql/journal-prototype.sql "$(DESTDIR)$(SHAREDIR)/extension/pg_flaro_journal--0.1.0.sql"
 endif

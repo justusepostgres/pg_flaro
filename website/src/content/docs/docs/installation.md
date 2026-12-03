@@ -23,13 +23,13 @@ make build PG_CONFIG=/path/to/postgresql17/bin/pg_config
 make install PG_CONFIG=/path/to/postgresql17/bin/pg_config
 ```
 
-To include journal-mode persistence (`pg_cache.journal = on`), pass `FEATURES=journal-prototype`:
+To include journal-mode persistence (`pg_flaro.journal = on`), pass `FEATURES=journal-prototype`:
 
 ```sh
 make install FEATURES=journal-prototype PG_CONFIG=/path/to/postgresql17/bin/pg_config
 ```
 
-`make install` copies the shared library (`pg_cache.so` on Linux, `pg_cache.dylib` on macOS), control files, and SQL scripts into the target PostgreSQL directories without editing `postgresql.conf` or restarting the server. Use `DESTDIR=/staging/path` to stage files for packaging.
+`make install` copies the shared library (`pg_flaro.so` on Linux, `pg_flaro.dylib` on macOS), control files, and SQL scripts into the target PostgreSQL directories without editing `postgresql.conf` or restarting the server. Use `DESTDIR=/staging/path` to stage files for packaging.
 
 ## Native ARM64 Archive
 
@@ -37,13 +37,13 @@ From an extracted native Linux ARM64 archive (verified on Debian 12 with Postgre
 
 ```sh
 PG_CONFIG=/path/to/postgresql17/bin/pg_config
-install -m 755 pg_cache.so "$("$PG_CONFIG" --pkglibdir)/pg_cache.so"
-install -m 644 pg_cache.control pg_cache_journal.control \
-  pg_cache--0.1.0.sql pg_cache_journal--0.1.0.sql \
+install -m 755 pg_flaro.so "$("$PG_CONFIG" --pkglibdir)/pg_flaro.so"
+install -m 644 pg_flaro.control pg_flaro_journal.control \
+  pg_flaro--0.1.0.sql pg_flaro_journal--0.1.0.sql \
   "$("$PG_CONFIG" --sharedir)/extension/"
 ```
 
-The native archive includes journal support. Enable `pg_cache.journal = on` and create both `pg_cache` and `pg_cache_journal` extensions in your database to use journal mode.
+The native archive includes journal support. Enable `pg_flaro.journal = on` and create both `pg_flaro` and `pg_flaro_journal` extensions in your database to use journal mode.
 
 :::note
 Schema revisions require a fresh installation; in-place upgrades across incompatible schema revisions are not supported yet.
@@ -53,7 +53,7 @@ Schema revisions require a fresh installation; in-place upgrades across incompat
 
 The repository includes a PostgreSQL 17 CloudNativePG container build and sample cluster manifests under `deploy/cnpg/`:
 
-- [`deploy/cnpg/Dockerfile`](https://github.com/justusepostgres/pg_flaro/blob/main/deploy/cnpg/Dockerfile) — builds both `pg_cache` and `pg_cache_journal` from source into a pinned PostgreSQL 17 CNPG base image.
+- [`deploy/cnpg/Dockerfile`](https://github.com/justusepostgres/pg_flaro/blob/main/deploy/cnpg/Dockerfile) — builds both `pg_flaro` and `pg_flaro_journal` from source into a pinned PostgreSQL 17 CNPG base image.
 - [`deploy/cnpg/cluster.yaml`](https://github.com/justusepostgres/pg_flaro/blob/main/deploy/cnpg/cluster.yaml) — two-instance CNPG `Cluster` with `shared_preload_libraries`, journal write-behind GUCs, a `managed.services.additional` primary Service on port `6380` (`selectorType: rw`), and an ingress `NetworkPolicy`.
 - [`deploy/cnpg/sharded.yaml`](https://github.com/justusepostgres/pg_flaro/blob/main/deploy/cnpg/sharded.yaml) — three independent CNPG clusters configured for [Redis Cluster Mode](../redis-cluster/) with synchronous replication.
 
@@ -64,5 +64,5 @@ Keep a PostgreSQL-version-prefixed image tag (such as `17.11-0.1.0`) when pinnin
 For rapid protocol testing without PostgreSQL, run the standalone in-memory RESP server:
 
 ```sh
-cargo run -p pg-cache-core --bin memory-server -- 6380
+cargo run -p pg-flaro-core --bin memory-server -- 6380
 ```

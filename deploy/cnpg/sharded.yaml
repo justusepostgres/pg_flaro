@@ -8,29 +8,29 @@ metadata:
   name: flaro-a
 spec:
   instances: 2
-  imageName: REGISTRY/pg-cache:cluster-build
+  imageName: REGISTRY/pg-flaro:cluster-build
   bootstrap:
     initdb:
       database: cache
       owner: cache_owner
       postInitApplicationSQL:
-        - CREATE EXTENSION pg_cache
-        - CREATE EXTENSION pg_cache_journal
+        - CREATE EXTENSION pg_flaro
+        - CREATE EXTENSION pg_flaro_journal
   postgresql:
     synchronous:
       method: any
       number: 1
       dataDurability: required
-    shared_preload_libraries: [pg_cache]
+    shared_preload_libraries: [pg_flaro]
     parameters:
-      pg_cache.cluster_config: '{"local_id":"1111111111111111111111111111111111111111","nodes":[{"id":"1111111111111111111111111111111111111111","host":"flaro-a-redis","port":6380,"slots":[[0,5460]]},{"id":"2222222222222222222222222222222222222222","host":"flaro-b-redis","port":6380,"slots":[[5461,10922]]},{"id":"3333333333333333333333333333333333333333","host":"flaro-c-redis","port":6380,"slots":[[10923,16383]]}]}'
-      pg_cache.database: cache
-      pg_cache.listen_address: 0.0.0.0
-      pg_cache.port: '6380'
-      pg_cache.journal: 'on'
-      pg_cache.journal_pending_mb: '128'
-      pg_cache.memory_mb: '512'
-      pg_cache.flush_ms: '25'
+      pg_flaro.cluster_config: '{"local_id":"1111111111111111111111111111111111111111","nodes":[{"id":"1111111111111111111111111111111111111111","host":"flaro-a-redis","port":6380,"slots":[[0,5460]]},{"id":"2222222222222222222222222222222222222222","host":"flaro-b-redis","port":6380,"slots":[[5461,10922]]},{"id":"3333333333333333333333333333333333333333","host":"flaro-c-redis","port":6380,"slots":[[10923,16383]]}]}'
+      pg_flaro.database: cache
+      pg_flaro.listen_address: 0.0.0.0
+      pg_flaro.port: '6380'
+      pg_flaro.journal: 'on'
+      pg_flaro.journal_pending_mb: '128'
+      pg_flaro.memory_mb: '512'
+      pg_flaro.flush_ms: '25'
   resources:
     requests:
       cpu: '1'
@@ -61,29 +61,29 @@ metadata:
   name: flaro-b
 spec:
   instances: 2
-  imageName: REGISTRY/pg-cache:cluster-build
+  imageName: REGISTRY/pg-flaro:cluster-build
   bootstrap:
     initdb:
       database: cache
       owner: cache_owner
       postInitApplicationSQL:
-        - CREATE EXTENSION pg_cache
-        - CREATE EXTENSION pg_cache_journal
+        - CREATE EXTENSION pg_flaro
+        - CREATE EXTENSION pg_flaro_journal
   postgresql:
     synchronous:
       method: any
       number: 1
       dataDurability: required
-    shared_preload_libraries: [pg_cache]
+    shared_preload_libraries: [pg_flaro]
     parameters:
-      pg_cache.cluster_config: '{"local_id":"2222222222222222222222222222222222222222","nodes":[{"id":"1111111111111111111111111111111111111111","host":"flaro-a-redis","port":6380,"slots":[[0,5460]]},{"id":"2222222222222222222222222222222222222222","host":"flaro-b-redis","port":6380,"slots":[[5461,10922]]},{"id":"3333333333333333333333333333333333333333","host":"flaro-c-redis","port":6380,"slots":[[10923,16383]]}]}'
-      pg_cache.database: cache
-      pg_cache.listen_address: 0.0.0.0
-      pg_cache.port: '6380'
-      pg_cache.journal: 'on'
-      pg_cache.journal_pending_mb: '128'
-      pg_cache.memory_mb: '512'
-      pg_cache.flush_ms: '25'
+      pg_flaro.cluster_config: '{"local_id":"2222222222222222222222222222222222222222","nodes":[{"id":"1111111111111111111111111111111111111111","host":"flaro-a-redis","port":6380,"slots":[[0,5460]]},{"id":"2222222222222222222222222222222222222222","host":"flaro-b-redis","port":6380,"slots":[[5461,10922]]},{"id":"3333333333333333333333333333333333333333","host":"flaro-c-redis","port":6380,"slots":[[10923,16383]]}]}'
+      pg_flaro.database: cache
+      pg_flaro.listen_address: 0.0.0.0
+      pg_flaro.port: '6380'
+      pg_flaro.journal: 'on'
+      pg_flaro.journal_pending_mb: '128'
+      pg_flaro.memory_mb: '512'
+      pg_flaro.flush_ms: '25'
   resources:
     requests:
       cpu: '1'
@@ -114,29 +114,29 @@ metadata:
   name: flaro-c
 spec:
   instances: 2
-  imageName: REGISTRY/pg-cache:cluster-build
+  imageName: REGISTRY/pg-flaro:cluster-build
   bootstrap:
     initdb:
       database: cache
       owner: cache_owner
       postInitApplicationSQL:
-        - CREATE EXTENSION pg_cache
-        - CREATE EXTENSION pg_cache_journal
+        - CREATE EXTENSION pg_flaro
+        - CREATE EXTENSION pg_flaro_journal
   postgresql:
     synchronous:
       method: any
       number: 1
       dataDurability: required
-    shared_preload_libraries: [pg_cache]
+    shared_preload_libraries: [pg_flaro]
     parameters:
-      pg_cache.cluster_config: '{"local_id":"3333333333333333333333333333333333333333","nodes":[{"id":"1111111111111111111111111111111111111111","host":"flaro-a-redis","port":6380,"slots":[[0,5460]]},{"id":"2222222222222222222222222222222222222222","host":"flaro-b-redis","port":6380,"slots":[[5461,10922]]},{"id":"3333333333333333333333333333333333333333","host":"flaro-c-redis","port":6380,"slots":[[10923,16383]]}]}'
-      pg_cache.database: cache
-      pg_cache.listen_address: 0.0.0.0
-      pg_cache.port: '6380'
-      pg_cache.journal: 'on'
-      pg_cache.journal_pending_mb: '128'
-      pg_cache.memory_mb: '512'
-      pg_cache.flush_ms: '25'
+      pg_flaro.cluster_config: '{"local_id":"3333333333333333333333333333333333333333","nodes":[{"id":"1111111111111111111111111111111111111111","host":"flaro-a-redis","port":6380,"slots":[[0,5460]]},{"id":"2222222222222222222222222222222222222222","host":"flaro-b-redis","port":6380,"slots":[[5461,10922]]},{"id":"3333333333333333333333333333333333333333","host":"flaro-c-redis","port":6380,"slots":[[10923,16383]]}]}'
+      pg_flaro.database: cache
+      pg_flaro.listen_address: 0.0.0.0
+      pg_flaro.port: '6380'
+      pg_flaro.journal: 'on'
+      pg_flaro.journal_pending_mb: '128'
+      pg_flaro.memory_mb: '512'
+      pg_flaro.flush_ms: '25'
   resources:
     requests:
       cpu: '1'
@@ -180,7 +180,7 @@ spec:
     - from:
         - podSelector:
             matchLabels:
-              pg-cache-client: 'true'
+              pg-flaro-client: 'true'
         - podSelector:
             matchExpressions:
               - key: cnpg.io/cluster

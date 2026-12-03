@@ -104,7 +104,7 @@ pub fn parse(buf: &[u8]) -> Parsed<'_> {
             .and_then(|v| v.checked_add(2))
             .ok_or("frame too large")?;
         let limit = if args.first().is_some_and(|name: &&[u8]| {
-            name.eq_ignore_ascii_case(b"PGCACHE.IMPORT") || name.eq_ignore_ascii_case(b"MIGRATE")
+            name.eq_ignore_ascii_case(b"PGFLARO.IMPORT") || name.eq_ignore_ascii_case(b"MIGRATE")
         }) {
             MAX_TRANSFER_FRAME
         } else {
@@ -310,7 +310,7 @@ mod tests {
     fn transfer_envelope_reserve_is_not_available_to_data_commands() {
         let payload = vec![b'x'; MAX_FRAME - 10];
         let mut frame = b"*2\r\n".to_vec();
-        bulk(Some(b"PGCACHE.IMPORT"), &mut frame);
+        bulk(Some(b"PGFLARO.IMPORT"), &mut frame);
         bulk(Some(&payload), &mut frame);
         assert!(frame.len() > MAX_FRAME && frame.len() <= MAX_TRANSFER_FRAME);
         assert!(parse(&frame).unwrap().is_some());

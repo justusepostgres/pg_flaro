@@ -20,7 +20,7 @@ def connect(host, port):
 def barrier(client):
     deadline = time.monotonic() + 30
     while time.monotonic() < deadline:
-        stats = json.loads(client.execute_command('PGCACHE.STATS'))
+        stats = json.loads(client.execute_command('PGFLARO.STATS'))
         if stats['accepted_sequence'] == stats['committed_sequence'] and stats['pending_bytes'] == 0:
             return stats['committed_sequence']
         time.sleep(.025)

@@ -26,7 +26,7 @@ pub(super) fn categories() -> &'static [String] {
     &catalog().categories
 }
 fn extension(command: &str) -> bool {
-    command.starts_with("pgcache.")
+    command.starts_with("pgflaro.")
         && crate::cluster::probe_identity(&[command.as_bytes()]).is_some()
 }
 fn known(command: &str) -> bool {
@@ -311,7 +311,7 @@ mod tests {
         let mut commands = Commands::default();
         commands.update(&[b"+@all"]).unwrap();
         let import: &[&[u8]] = &[
-            b"PGCACHE.IMPORT",
+            b"PGFLARO.IMPORT",
             b"key",
             b"value",
             b"-1",
@@ -321,19 +321,19 @@ mod tests {
         ];
         assert!(!commands.allows(import));
         commands
-            .update(&[b"+pgcache.import", b"+pgcache.finish"])
+            .update(&[b"+pgflaro.import", b"+pgflaro.finish"])
             .unwrap();
         assert!(commands.allows(import));
         assert!(commands.all_commands());
         let mut restored = Commands::recover(commands.snapshot()).unwrap();
         assert!(restored.allows(import));
         assert_eq!(restored.description(), commands.description());
-        restored.update(&[b"-pgcache.import"]).unwrap();
+        restored.update(&[b"-pgflaro.import"]).unwrap();
         assert!(!restored.allows(import));
-        assert!(restored.allows(&[b"PGCACHE.FINISH", b"source", b"1", b"0"]));
+        assert!(restored.allows(&[b"PGFLARO.FINISH", b"source", b"1", b"0"]));
         restored.update(&[b"+@all"]).unwrap();
-        assert!(!restored.allows(&[b"PGCACHE.FINISH", b"source", b"1", b"0"]));
-        assert!(restored.update(&[b"+pgcache.unknown"]).is_err());
+        assert!(!restored.allows(&[b"PGFLARO.FINISH", b"source", b"1", b"0"]));
+        assert!(restored.update(&[b"+pgflaro.unknown"]).is_err());
     }
     #[test]
     fn recovery_rejects_history_that_disagrees_with_grants_or_normalization() {

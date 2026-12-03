@@ -28,7 +28,7 @@ WRITES = {"hset", "lset", "set-churn", "zincrby"}
 
 
 def stats(client):
-    return json.loads(client.execute_command("PGCACHE.STATS"))
+    return json.loads(client.execute_command("PGFLARO.STATS"))
 
 
 def drain(client):
@@ -130,7 +130,7 @@ def main():
     )
     work = Path(tempfile.mkdtemp(prefix="collection-bench-", dir=ROOT / ".local"))
     (work / "lib").mkdir()
-    shutil.copy2(a.library, work / "lib" / ("pg_cache" + a.library.suffix))
+    shutil.copy2(a.library, work / "lib" / ("pg_flaro" + a.library.suffix))
     shard = None
     server = None
     clients = {}
@@ -182,7 +182,7 @@ def main():
         shard.stop()
         with (shard.data / "postgresql.conf").open("a") as f:
             f.write(
-                "\npg_cache.memory_mb=512\npg_cache.journal_pending_mb=128\npg_cache.flush_ms=100\nshared_buffers='512MB'\nmax_wal_size='4GB'\ncheckpoint_timeout='1h'\n"
+                "\npg_flaro.memory_mb=512\npg_flaro.journal_pending_mb=128\npg_flaro.flush_ms=100\nshared_buffers='512MB'\nmax_wal_size='4GB'\ncheckpoint_timeout='1h'\n"
             )
         shard.start()
         rp = free_port()

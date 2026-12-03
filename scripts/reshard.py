@@ -58,7 +58,7 @@ def move_slot(nodes, source_id, target_id, slot, timeout=5000, credentials=None)
             if owner(client, slot) not in (source_id, target_id):
                 raise RuntimeError(f"unexpected slot owner at {node_id}; stop concurrent controllers")
         source, target = clients[source_id], clients[target_id]
-        pending = command(source, "PGCACHE.MIGRATION")
+        pending = command(source, "PGFLARO.MIGRATION")
         if pending is not None:
             if pending[0] != slot or pending[2].decode() != target_id:
                 raise RuntimeError("source has another pending transfer; resume that move first")

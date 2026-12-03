@@ -139,7 +139,7 @@ void luaV_settable (lua_State *L, const TValue *t, TValue *key, StkId val) {
     if (ttistable(t)) {  /* `t' is a table? */
       Table *h = hvalue(t);
       TValue *oldval;
-      if (h->pgcache_readonly)
+      if (h->pgflaro_readonly)
         luaG_runerror(L, "Attempt to modify a readonly table");
       oldval = luaH_set(L, h, key); /* do a primitive set */
       if (!ttisnil(oldval) ||  /* result is no nil? */
@@ -394,27 +394,27 @@ void luaV_execute (lua_State *L, int nexeccalls) {
     StkId ra;
     /* Hard stops remain sticky across protected calls and coroutines. Serviced
      * SCRIPT KILL instead uses per-thread hooks, matching native Redis. */
-    if (G(L)->pgcache_poll) {
-      if (!G(L)->pgcache_interrupted && G(L)->pgcache_remaining == 0) {
-        unsigned int next = G(L)->pgcache_poll(G(L)->pgcache_poll_context,
-                                               G(L)->pgcache_period);
-        if (next == (unsigned int)-1 && G(L)->pgcache_native_kill) {
-          G(L)->pgcache_remaining = G(L)->pgcache_period;
-          G(L)->pgcache_kill_requested = 1;
+    if (G(L)->pgflaro_poll) {
+      if (!G(L)->pgflaro_interrupted && G(L)->pgflaro_remaining == 0) {
+        unsigned int next = G(L)->pgflaro_poll(G(L)->pgflaro_poll_context,
+                                               G(L)->pgflaro_period);
+        if (next == (unsigned int)-1 && G(L)->pgflaro_native_kill) {
+          G(L)->pgflaro_remaining = G(L)->pgflaro_period;
+          G(L)->pgflaro_kill_requested = 1;
           L->savedpc = pc + 1;
           /* The normal hook boundary disables recursive hooks while its error
            * handler runs, just as Redis's count hook does. */
           luaD_callhook(L, LUA_HOOKCOUNT, -1);
-          next = G(L)->pgcache_period;
+          next = G(L)->pgflaro_period;
         }
-        G(L)->pgcache_period = G(L)->pgcache_remaining = next;
-        if (!next) G(L)->pgcache_interrupted = 1;
+        G(L)->pgflaro_period = G(L)->pgflaro_remaining = next;
+        if (!next) G(L)->pgflaro_interrupted = 1;
       }
-      if (G(L)->pgcache_interrupted) {
+      if (G(L)->pgflaro_interrupted) {
         L->savedpc = pc + 1;
         /* Report each forced unwind, skipping private error helpers. Protected
          * calls may catch an earlier interruption and expose a new caller. */
-        lua_pgcache_report_interrupt(L);
+        lua_pgflaro_report_interrupt(L);
         /* Do not invoke a user-supplied xpcall handler after interruption,
          * especially a C function that can run without another VM check. */
         luaD_checkstack(L, 1);
@@ -424,7 +424,7 @@ void luaV_execute (lua_State *L, int nexeccalls) {
         L->top++;
         luaD_throw(L, LUA_ERRRUN);
       }
-      G(L)->pgcache_remaining--;
+      G(L)->pgflaro_remaining--;
     }
     i = *pc++;
     if ((L->hookmask & (LUA_MASKLINE | LUA_MASKCOUNT)) &&

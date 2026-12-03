@@ -3,7 +3,7 @@
 use mlua::{Lua, Table, Value, Variadic};
 use std::{collections::HashMap, sync::OnceLock};
 
-pub(super) const POLICY: &str = "pgcache.script.acl_policy";
+pub(super) const POLICY: &str = "pgflaro.script.acl_policy";
 
 type Commands = HashMap<String, (i64, HashMap<String, i64>)>;
 fn arity(args: &[Vec<u8>]) -> Option<i64> {

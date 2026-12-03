@@ -353,7 +353,7 @@ Median nanoseconds per operation:
 These measure core execution only, with no network, reply encoding, actual sink,
 PostgreSQL persistence or Redis reference process. The clone comparator excludes
 old command execution and is not an end-to-end before/after benchmark. Reproduce
-with `CARGO_INCREMENTAL=0 cargo test -p pg-cache-core --release --lib --locked
+with `CARGO_INCREMENTAL=0 cargo test -p pg-flaro-core --release --lib --locked
 transaction_scaling_report -- --ignored --nocapture` (as one shell command).
 Raw local output is in `.local/transaction-scaling-repeat.log`.
 All four live protocol/persistence combinations passed 17,870 checks after the
@@ -958,7 +958,7 @@ The workspace now pins the Lua 5.1 source used by mlua under vendor/lua-src.
 A small VM/C API patch provides host-controlled read-only tables, enforced for
 normal assignment, rawset/rawseti, table-library writes and metatable replacement.
 The source parser also rejects binary chunks through all load paths. License
-notices and the upstream build logic are retained; PGCACHE.md describes the source
+notices and the upstream build logic are retained; PGFLARO.md describes the source
 pin and modifications. CNPG image inputs now include the vendored source.
 
 The internal sandbox builder exposes the allowed core Lua libraries, restricts
@@ -2812,7 +2812,7 @@ unrestricted users have a permission fast path; command validation still runs.
 The default-profile listener now uses the shared ACL connection state. The startup
 gate still rejects restricted stored catalogs: indirect key access (notably SORT
 BY/GET), complete revocation/disconnection semantics and management commands need
-completion before exposing restricted users. PGCACHE extension commands temporarily
+completion before exposing restricted users. PGFLARO extension commands temporarily
 remain available only under the exact unrestricted default catalog; they need
 explicit command/category ACL metadata rather than inheriting guessed native rules.
 
@@ -2912,7 +2912,7 @@ is performed, and no catalog or data changes occur. This distinction includes SO
 indirect-read restrictions, which apply during execution but not DRYRUN.
 
 The exact unrestricted default profile retains its temporary permission for
-PGCACHE commands, and DRYRUN mirrors that listener rule after validating command
+PGFLARO commands, and DRYRUN mirrors that listener rule after validating command
 identity and arity. Other profiles remain denied pending extension ACL metadata.
 Native Redis commands absent from this server return Command not found, consistent
 with introspecting the executable subset rather than pretending they can execute.
@@ -2932,7 +2932,7 @@ an explicit edge-case compatibility difference.
 
 Final live comparisons passed in RESP2 and RESP3, including ordinary and EXEC
 DRYRUN non-mutation checks, command discovery, the existing inspection/GENPASS
-cases, and the default-profile PGCACHE probe. The extension build, formatting and
+cases, and the default-profile PGFLARO probe. The extension build, formatting and
 whitespace checks passed. User-management commands and the restricted-profile
 startup gate remain pending.
 
@@ -3170,7 +3170,7 @@ responses while completing the remaining commands under the appropriate policy.
 The startup restriction on valid user policies is removed. Persisted passwords,
 command/category rules, key permissions and selectors load before accepting clients;
 invalid or legacy catalog formats still prevent startup. The exact-bootstrap-policy
-check remains only for PGCACHE extension commands, which lack explicit ACL grants.
+check remains only for PGFLARO extension commands, which lack explicit ACL grants.
 ACLs are local to each shard, and TLS plus remaining ACL administration are pending.
 
 Live tests in direct RESP2 and journal RESP3 cover restricted redis-py authentication,
@@ -4267,7 +4267,7 @@ and RESP3/journal persistence passed against the locally built pgrx extension.
 
 The same runs verify crash recovery after an explicit durability barrier: values
 and ACL users survive, while resident access clocks reset. The barrier is the
-existing durable ACL update path, which drains preceding data writes; PGCACHE.STATS
+existing durable ACL update path, which drains preceding data writes; PGFLARO.STATS
 is currently unavailable once custom ACL users exist. The initial harness tried
 that restricted stats endpoint and was corrected before the successful runs.
 
@@ -4396,8 +4396,8 @@ username behavior: AUTH after AUTH2 replaces the password and retains the user.
 Credentials are ephemeral and are not serialized into durable transfer intents;
 retries must supply them again. A rejected AUTH cannot send an import frame.
 
-Registered PGCACHE commands now accept explicit, durable, revocable ACL grants.
-Destination transfer users need +pgcache.import and +pgcache.finish; imports also
+Registered PGFLARO commands now accept explicit, durable, revocable ACL grants.
+Destination transfer users need +pgflaro.import and +pgflaro.finish; imports also
 check write-key permissions. Native +@all does not implicitly grant these
 extension commands. The exact initial default ACL profile retains bootstrap
 access. These extension-specific rules do not claim native module ACL parity.

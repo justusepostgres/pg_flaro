@@ -680,7 +680,7 @@ LUA_API void lua_rawset (lua_State *L, int idx) {
   api_checknelems(L, 2);
   t = index2adr(L, idx);
   api_check(L, ttistable(t));
-  if (hvalue(t)->pgcache_readonly)
+  if (hvalue(t)->pgflaro_readonly)
     luaG_runerror(L, "Attempt to modify a readonly table");
   setobj2t(L, luaH_set(L, hvalue(t), L->top-2), L->top-1);
   luaC_barriert(L, hvalue(t), L->top-1);
@@ -695,7 +695,7 @@ LUA_API void lua_rawseti (lua_State *L, int idx, int n) {
   api_checknelems(L, 1);
   o = index2adr(L, idx);
   api_check(L, ttistable(o));
-  if (hvalue(o)->pgcache_readonly)
+  if (hvalue(o)->pgflaro_readonly)
     luaG_runerror(L, "Attempt to modify a readonly table");
   setobj2t(L, luaH_setnum(L, hvalue(o), n), L->top-1);
   luaC_barriert(L, hvalue(o), L->top-1);
@@ -719,7 +719,7 @@ LUA_API int lua_setmetatable (lua_State *L, int objindex) {
   }
   switch (ttype(obj)) {
     case LUA_TTABLE: {
-      if (hvalue(obj)->pgcache_readonly)
+      if (hvalue(obj)->pgflaro_readonly)
         luaG_runerror(L, "Attempt to modify a readonly table");
       hvalue(obj)->metatable = mt;
       if (mt)
@@ -1099,19 +1099,19 @@ LUA_API const char *lua_setupvalue (lua_State *L, int funcindex, int n) {
 
 
 /* Host-only API: scripts cannot toggle this flag. Does not allocate or raise. */
-LUA_API void lua_pgcache_freeze (lua_State *L, int index) {
+LUA_API void lua_pgflaro_freeze (lua_State *L, int index) {
   TValue *value;
   lua_lock(L);
   value = index2adr(L, index);
   api_check(L, ttistable(value));
-  hvalue(value)->pgcache_readonly = 1;
+  hvalue(value)->pgflaro_readonly = 1;
   lua_unlock(L);
 }
 
 /* Replace pre-existing argument slots without opening global write access.
  * Names and tables are prepared on the protected host stack first. No
  * allocation or failure is possible after the first assignment. */
-LUA_API int lua_pgcache_setargs(lua_State *L) {
+LUA_API int lua_pgflaro_setargs(lua_State *L) {
   Table *globals = hvalue(gt(L));
   const TValue *keys = luaH_get(globals, index2adr(L, -4));
   const TValue *args = luaH_get(globals, index2adr(L, -3));
@@ -1128,25 +1128,25 @@ LUA_API int lua_pgcache_setargs(lua_State *L) {
 
 /* Host-only execution context. Callbacks must not invoke Lua, unwind, or
  * outlive their context. Lua raises only after they return to C. */
-LUA_API int lua_pgcache_setpoll(lua_State *L,
+LUA_API int lua_pgflaro_setpoll(lua_State *L,
     unsigned int (*poll)(void *, unsigned int), void *context, unsigned int period,
     void (*interrupted)(void *, const char *, int), int native_kill) {
-  if (G(L)->pgcache_poll || !poll || !period) return 0;
-  G(L)->pgcache_poll_context = context;
-  G(L)->pgcache_interrupt_location = interrupted;
-  G(L)->pgcache_period = G(L)->pgcache_remaining = period;
-  G(L)->pgcache_interrupted = 0;
-  G(L)->pgcache_native_kill = native_kill;
-  G(L)->pgcache_kill_requested = 0;
-  if (native_kill) lua_sethook(L, lua_pgcache_kill_hook, LUA_MASKCOUNT, 100000);
-  G(L)->pgcache_poll = poll;
+  if (G(L)->pgflaro_poll || !poll || !period) return 0;
+  G(L)->pgflaro_poll_context = context;
+  G(L)->pgflaro_interrupt_location = interrupted;
+  G(L)->pgflaro_period = G(L)->pgflaro_remaining = period;
+  G(L)->pgflaro_interrupted = 0;
+  G(L)->pgflaro_native_kill = native_kill;
+  G(L)->pgflaro_kill_requested = 0;
+  if (native_kill) lua_sethook(L, lua_pgflaro_kill_hook, LUA_MASKCOUNT, 100000);
+  G(L)->pgflaro_poll = poll;
   return 1;
 }
-LUA_API void lua_pgcache_clearpoll(lua_State *L) {
-  if (G(L)->pgcache_native_kill) lua_sethook(L, NULL, 0, 0);
-  G(L)->pgcache_native_kill = G(L)->pgcache_kill_requested = 0;
-  G(L)->pgcache_poll = NULL;
-  G(L)->pgcache_poll_context = NULL;
-  G(L)->pgcache_interrupt_location = NULL;
-  G(L)->pgcache_interrupted = 0;
+LUA_API void lua_pgflaro_clearpoll(lua_State *L) {
+  if (G(L)->pgflaro_native_kill) lua_sethook(L, NULL, 0, 0);
+  G(L)->pgflaro_native_kill = G(L)->pgflaro_kill_requested = 0;
+  G(L)->pgflaro_poll = NULL;
+  G(L)->pgflaro_poll_context = NULL;
+  G(L)->pgflaro_interrupt_location = NULL;
+  G(L)->pgflaro_interrupted = 0;
 }

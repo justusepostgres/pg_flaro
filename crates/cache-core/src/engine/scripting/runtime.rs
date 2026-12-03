@@ -16,7 +16,7 @@ enum Program<'a> {
     Registered(Function, crate::engine::Bytes),
 }
 
-const DISPATCH: &str = "pgcache.script.dispatch";
+const DISPATCH: &str = "pgflaro.script.dispatch";
 pub(super) struct Runtime {
     lua: Lua,
     resp: Rc<Cell<Resp>>,
@@ -24,7 +24,7 @@ pub(super) struct Runtime {
     runner: Function,
 }
 unsafe extern "C" {
-    fn pgcache_fpconv_dtoa(value: f64, output: *mut std::ffi::c_char) -> i32;
+    fn pgflaro_fpconv_dtoa(value: f64, output: *mut std::ffi::c_char) -> i32;
 }
 fn number(value: f64) -> Vec<u8> {
     // Redis's double2ll intentionally uses half the signed integer range.
@@ -34,7 +34,7 @@ fn number(value: f64) -> Vec<u8> {
     }
     let mut buffer = [0u8; 24];
     // SAFETY: pinned fpconv writes at most 24 bytes, has no allocation/callbacks.
-    let length = unsafe { pgcache_fpconv_dtoa(value, buffer.as_mut_ptr().cast()) };
+    let length = unsafe { pgflaro_fpconv_dtoa(value, buffer.as_mut_ptr().cast()) };
     buffer[..length as usize].to_vec()
 }
 pub(super) fn arguments(values: Variadic<Value>) -> Result<Vec<Vec<u8>>, &'static str> {

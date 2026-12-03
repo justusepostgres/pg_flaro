@@ -9,7 +9,7 @@ const DENSE_SIZE: usize = HEADER + N * 6 / 8;
 const INVALID: Reply = Reply::Error("INVALIDOBJ Corrupted HLL object detected");
 const NOT_HLL: Reply = Reply::Error("WRONGTYPE Key is not a valid HyperLogLog string value.");
 unsafe extern "C" {
-    fn pgcache_hll_round(value: f64) -> i64;
+    fn pgflaro_hll_round(value: f64) -> i64;
 }
 
 pub(super) fn execute(
@@ -328,7 +328,7 @@ fn estimate(registers: &[u8]) -> i64 {
     z += m * sigma(histogram[0] as f64 / m);
     // SAFETY: scalar double input, scalar integer output; native llroundl matches
     // Redis's rounding, including platform overflow behavior for forged sketches.
-    unsafe { pgcache_hll_round(std::f64::consts::LOG2_E * 0.5 * m * m / z) }
+    unsafe { pgflaro_hll_round(std::f64::consts::LOG2_E * 0.5 * m * m / z) }
 }
 fn sigma(mut x: f64) -> f64 {
     if x == 1.0 {

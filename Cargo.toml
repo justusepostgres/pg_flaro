@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/cache-core", "crates/pg-cache"]
+members = ["crates/cache-core", "crates/pg-flaro"]
 default-members = ["crates/cache-core"]
 resolver = "2"
 

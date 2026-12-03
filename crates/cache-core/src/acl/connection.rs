@@ -232,7 +232,7 @@ impl Connection {
         // profiles must explicitly grant them; native +@all does not imply them.
         if args[0]
             .get(..8)
-            .is_some_and(|prefix| prefix.eq_ignore_ascii_case(b"PGCACHE."))
+            .is_some_and(|prefix| prefix.eq_ignore_ascii_case(b"PGFLARO."))
             && self.authenticated()
             && store.require_unrestricted().is_ok()
         {
@@ -243,7 +243,7 @@ impl Connection {
         };
         let extension = args[0]
             .get(..8)
-            .is_some_and(|prefix| prefix.eq_ignore_ascii_case(b"PGCACHE."));
+            .is_some_and(|prefix| prefix.eq_ignore_ascii_case(b"PGFLARO."));
         if (!extension && store.registry.unrestricted(principal))
             || store.registry.allows(principal, args)
         {

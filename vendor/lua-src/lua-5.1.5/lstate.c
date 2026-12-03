@@ -154,12 +154,12 @@ LUA_API lua_State *lua_newstate (lua_Alloc f, void *ud) {
   L->marked = luaC_white(g);
   set2bits(L->marked, FIXEDBIT, SFIXEDBIT);
   preinit_state(L, g);
-  g->pgcache_poll = NULL;
-  g->pgcache_poll_context = NULL;
-  g->pgcache_interrupt_location = NULL;
-  g->pgcache_period = g->pgcache_remaining = 0;
-  g->pgcache_interrupted = 0;
-  g->pgcache_native_kill = g->pgcache_kill_requested = 0;
+  g->pgflaro_poll = NULL;
+  g->pgflaro_poll_context = NULL;
+  g->pgflaro_interrupt_location = NULL;
+  g->pgflaro_period = g->pgflaro_remaining = 0;
+  g->pgflaro_interrupted = 0;
+  g->pgflaro_native_kill = g->pgflaro_kill_requested = 0;
   g->frealloc = f;
   g->ud = ud;
   g->mainthread = L;

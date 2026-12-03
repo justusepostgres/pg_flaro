@@ -15,7 +15,7 @@ fn worker() -> Result<&'static Sender<Vec<Entry>>, &'static str> {
         .get_or_init(|| {
             let (sender, receiver) = mpsc::channel::<Vec<Entry>>();
             std::thread::Builder::new()
-                .name("pg-cache-lazyfree".into())
+                .name("pg-flaro-lazyfree".into())
                 .spawn(move || {
                     for entries in receiver {
                         drop(entries);

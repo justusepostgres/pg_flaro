@@ -34,16 +34,16 @@ def main():
     try:
         pg("initdb", "-D", data, "-A", "trust", "--no-locale", "-E", "UTF8")
         with (data / "postgresql.conf").open("a") as f:
-            f.write(f"\nlisten_addresses='127.0.0.1'\nport={pg_port}\nunix_socket_directories=''\nshared_preload_libraries='pg_cache'\npg_cache.journal=on\npg_cache.journal_pending_mb=128\npg_cache.listen_address='0.0.0.0'\npg_cache.port={resp_port}\npg_cache.flush_ms=25\n")
+            f.write(f"\nlisten_addresses='127.0.0.1'\nport={pg_port}\nunix_socket_directories=''\nshared_preload_libraries='pg_flaro'\npg_flaro.journal=on\npg_flaro.journal_pending_mb=128\npg_flaro.listen_address='0.0.0.0'\npg_flaro.port={resp_port}\npg_flaro.flush_ms=25\n")
         pg("pg_ctl", "-D", data, "-l", log, "-w", "start")
         running = True
-        sql("CREATE EXTENSION pg_cache; CREATE EXTENSION pg_cache_journal")
-        assert sql("SELECT count(*) FROM pg_extension WHERE extname IN ('pg_cache','pg_cache_journal')") == "2"
+        sql("CREATE EXTENSION pg_flaro; CREATE EXTENSION pg_flaro_journal")
+        assert sql("SELECT count(*) FROM pg_extension WHERE extname IN ('pg_flaro','pg_flaro_journal')") == "2"
         assert sql("SELECT count(*)=6 AND bool_and(relpersistence='p') FROM pg_class WHERE relnamespace IN ('cache_store'::regnamespace,'cache_journal'::regnamespace) AND relkind='r'") == "t"
-        assert sql("SHOW pg_cache.listen_address") == "0.0.0.0"
+        assert sql("SHOW pg_flaro.listen_address") == "0.0.0.0"
 
         def connect():
-            c = Client(resp_port, host=os.environ.get("PG_CACHE_TEST_HOST", "127.0.0.1"))
+            c = Client(resp_port, host=os.environ.get("PG_FLARO_TEST_HOST", "127.0.0.1"))
             try:
                 assert c.cmd("PING") == b"PONG"
                 return c
@@ -59,7 +59,7 @@ def main():
         assert client.cmd("DEL", b"deleted") == 1
 
         def drained():
-            s = json.loads(client.cmd("PGCACHE.STATS"))
+            s = json.loads(client.cmd("PGFLARO.STATS"))
             return s["accepted_sequence"] == s["committed_sequence"] and s["pending_bytes"] == 0 and sql("SELECT materialized=committed FROM cache_journal.state") == "t"
 
         eventually(drained)

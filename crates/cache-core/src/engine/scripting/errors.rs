@@ -18,14 +18,14 @@ pub(super) fn killed(sha: &[u8], location: super::limits::Location) -> Reply {
     Reply::BinaryError(message)
 }
 unsafe extern "C-unwind" {
-    fn lua_pgcache_mark_internal(state: *mut mlua::ffi::lua_State) -> std::ffi::c_int;
-    fn lua_pgcache_raising_wrapper(state: *mut mlua::ffi::lua_State) -> std::ffi::c_int;
-    fn lua_pgcache_set_error_fields(state: *mut mlua::ffi::lua_State) -> std::ffi::c_int;
-    fn lua_pgcache_run(state: *mut mlua::ffi::lua_State) -> std::ffi::c_int;
+    fn lua_pgflaro_mark_internal(state: *mut mlua::ffi::lua_State) -> std::ffi::c_int;
+    fn lua_pgflaro_raising_wrapper(state: *mut mlua::ffi::lua_State) -> std::ffi::c_int;
+    fn lua_pgflaro_set_error_fields(state: *mut mlua::ffi::lua_State) -> std::ffi::c_int;
+    fn lua_pgflaro_run(state: *mut mlua::ffi::lua_State) -> std::ffi::c_int;
 }
 pub(super) fn mark(lua: &Lua, function: &Function) -> mlua::Result<()> {
     // SAFETY: host-only pinned ABI; Function::call supplies the protected boundary.
-    unsafe { lua.create_c_function(lua_pgcache_mark_internal)? }.call(function.clone())
+    unsafe { lua.create_c_function(lua_pgflaro_mark_internal)? }.call(function.clone())
 }
 pub(super) fn runner(lua: &Lua) -> mlua::Result<Function> {
     // Assigning fields must honor __newindex and readonly tables. Redis's own
@@ -34,13 +34,13 @@ pub(super) fn runner(lua: &Lua) -> mlua::Result<Function> {
     let fields: Function = lua.load("return function(err, source, line)\n\n\n\n\n\n\n\n\nerr.source = source\nerr.line = line\nreturn err\nend")
         .set_name("@err_handler_def").eval()?;
     // SAFETY: registry installation runs at a protected Lua call boundary.
-    unsafe { lua.create_c_function(lua_pgcache_set_error_fields)? }.call::<()>(fields)?;
+    unsafe { lua.create_c_function(lua_pgflaro_set_error_fields)? }.call::<()>(fields)?;
     // SAFETY: the pinned implementation catches errors wholly within Lua/C.
-    unsafe { lua.create_c_function(lua_pgcache_run) }
+    unsafe { lua.create_c_function(lua_pgflaro_run) }
 }
 pub(super) fn raising(lua: &Lua, function: Function, no_result: bool) -> mlua::Result<Function> {
     // SAFETY: host factory uses the pinned ABI under Function::call protection.
-    unsafe { lua.create_c_function(lua_pgcache_raising_wrapper)? }.call((function, no_result))
+    unsafe { lua.create_c_function(lua_pgflaro_raising_wrapper)? }.call((function, no_result))
 }
 fn c_string(lua: &Lua, value: Value) -> mlua::Result<Option<Vec<u8>>> {
     Ok(lua.coerce_string(value)?.map(|text| {

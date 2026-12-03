@@ -4,14 +4,14 @@ const snippets = [
     id: 'configure',
     label: 'Configure',
     code: `-- postgresql.conf (restart required)
-shared_preload_libraries = 'pg_cache'
-pg_cache.database = 'postgres'
-pg_cache.port = 6380
-pg_cache.memory_mb = 256
-pg_cache.flush_ms = 100
+shared_preload_libraries = 'pg_flaro'
+pg_flaro.database = 'postgres'
+pg_flaro.port = 6380
+pg_flaro.memory_mb = 256
+pg_flaro.flush_ms = 100
 
--- Enable in pg_cache.database
-CREATE EXTENSION pg_cache;`,
+-- Enable in pg_flaro.database
+CREATE EXTENSION pg_flaro;`,
   },
   {
     id: 'resp',
@@ -23,7 +23,7 @@ OK
 (integer) 2
 > ZADD leaderboard 980 "player:1" 1120 "player:2"
 (integer) 2
-> PGCACHE.STATS
+> PGFLARO.STATS
 {"accepted_sequence":3,"committed_sequence":3,"pending_bytes":0}`,
   },
   {

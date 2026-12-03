@@ -825,7 +825,7 @@ impl Client {
                         continue;
                     }
                     #[cfg(feature = "io-diagnostics")]
-                    if args.len() == 1 && args[0].eq_ignore_ascii_case(b"PGCACHE.IOSTATS") {
+                    if args.len() == 1 && args[0].eq_ignore_ascii_case(b"PGFLARO.IOSTATS") {
                         self.state.command_counter.completed();
                         self.state.encode(
                             &args,
@@ -876,7 +876,7 @@ impl Client {
                         } else {
                             crate::engine::blocking::null(args[0])
                         }
-                    } else if args[0].eq_ignore_ascii_case(b"PGCACHE.STATS") && args.len() == 1 {
+                    } else if args[0].eq_ignore_ascii_case(b"PGFLARO.STATS") && args.len() == 1 {
                         sink.stats()
                     } else if args[0].eq_ignore_ascii_case(b"QUIT") {
                         self.closing = true;

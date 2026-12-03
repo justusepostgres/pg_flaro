@@ -580,7 +580,7 @@ fn exec(
                                 ))
                         },
                     )
-                } else if a[0].eq_ignore_ascii_case(b"PGCACHE.STATS") {
+                } else if a[0].eq_ignore_ascii_case(b"PGFLARO.STATS") {
                     shadow.command_counter.completed();
                     if !shadow.close_after_reply {
                         shadow.encode_current(&a, &stats, &mut output);

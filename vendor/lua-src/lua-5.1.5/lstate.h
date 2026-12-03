@@ -66,12 +66,12 @@ typedef struct CallInfo {
 ** `global state', shared by all threads of this state
 */
 typedef struct global_State {
-  unsigned int (*pgcache_poll)(void *, unsigned int);
-  void *pgcache_poll_context;
-  void (*pgcache_interrupt_location)(void *, const char *, int);
-  unsigned int pgcache_period, pgcache_remaining;
-  int pgcache_interrupted;
-  int pgcache_native_kill, pgcache_kill_requested;
+  unsigned int (*pgflaro_poll)(void *, unsigned int);
+  void *pgflaro_poll_context;
+  void (*pgflaro_interrupt_location)(void *, const char *, int);
+  unsigned int pgflaro_period, pgflaro_remaining;
+  int pgflaro_interrupted;
+  int pgflaro_native_kill, pgflaro_kill_requested;
   stringtable strt;  /* hash table for strings */
   lua_Alloc frealloc;  /* function to reallocate memory */
   void *ud;         /* auxiliary data to `frealloc' */

@@ -3,7 +3,7 @@ name = "lua-src"
 version = "551.0.2"
 edition = "2024"
 license = "MIT"
-description = "Pinned Lua 5.1 source with pg_cache readonly-table enforcement"
+description = "Pinned Lua 5.1 source with pg_flaro readonly-table enforcement"
 repository = "https://github.com/mlua-rs/lua-src-rs"
 
 [features]

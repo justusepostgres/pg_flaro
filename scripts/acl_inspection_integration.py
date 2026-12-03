@@ -14,8 +14,8 @@ from integration import Client, free_port
 def main():
     parser = argparse.ArgumentParser(); parser.add_argument('--protocol', type=int, choices=[2,3], default=2); parser.add_argument('--journal', action='store_true'); options = parser.parse_args()
     bindir = Path(subprocess.check_output([os.environ.get('PGRX_PG_CONFIG_PATH','pg_config'),'--bindir'],text=True).strip())
-    artifact = ROOT/'target'/os.environ.get('PG_CACHE_PROFILE','debug')/('libpg_cache.dylib' if os.uname().sysname=='Darwin' else 'libpg_cache.so')
-    work = Path(tempfile.mkdtemp(prefix='acl-inspection-',dir=ROOT/'.local')); (work/'lib').mkdir(); shutil.copy2(artifact,work/'lib'/('pg_cache'+artifact.suffix))
+    artifact = ROOT/'target'/os.environ.get('PG_FLARO_PROFILE','debug')/('libpg_flaro.dylib' if os.uname().sysname=='Darwin' else 'libpg_flaro.so')
+    work = Path(tempfile.mkdtemp(prefix='acl-inspection-',dir=ROOT/'.local')); (work/'lib').mkdir(); shutil.copy2(artifact,work/'lib'/('pg_flaro'+artifact.suffix))
     shard = None; process = None; clients = []
     try:
         node = dict(id='1'*40,host='127.0.0.1',port=free_port(),slots=[[0,16383]])
@@ -57,7 +57,7 @@ def main():
         # known-name + NUL lookup can succeed only on a random bucket collision.
         # This server consistently rejects the malformed command identity.
         assert call(actual,('ACL','WHOAMI\0')) == ('error',"unknown subcommand 'WHOAMI'. Try ACL HELP.")
-        assert actual.execute_command('ACL','DRYRUN','default','PGCACHE.STATS') == b'OK'
+        assert actual.execute_command('ACL','DRYRUN','default','PGFLARO.STATS') == b'OK'
         actual.set_response_callback('COMMAND', lambda response: response)
         for bits in [None,1,2,3,4,5,7,8,9,255,256,257,4095,4096]:
             args = ('ACL','GENPASS') if bits is None else ('ACL','GENPASS',bits)

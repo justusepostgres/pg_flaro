@@ -791,16 +791,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "pg-cache"
+name = "pg-flaro"
 version = "0.1.0"
 dependencies = [
  "libc",
- "pg-cache-core",
+ "pg-flaro-core",
  "pgrx",
 ]
 
 [[package]]
-name = "pg-cache-core"
+name = "pg-flaro-core"
 version = "0.1.0"
 dependencies = [
  "cc",

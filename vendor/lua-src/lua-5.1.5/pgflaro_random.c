@@ -10,7 +10,7 @@
 static uint64_t *random_state(lua_State *l) {
     return (uint64_t *)lua_touserdata(l, lua_upvalueindex(1));
 }
-static int pgcache_random(lua_State *l) {
+static int pgflaro_random(lua_State *l) {
     uint64_t *state = random_state(l);
     uint32_t sample;
     lua_Number unit;
@@ -43,21 +43,21 @@ static int pgcache_random(lua_State *l) {
     }
     return 1;
 }
-static int pgcache_randomseed(lua_State *l) {
+static int pgflaro_randomseed(lua_State *l) {
     int seed = luaL_checkint(l, 1);
     *random_state(l) = ((uint64_t)(uint32_t)seed << 16) | UINT64_C(0x330e);
     return 0;
 }
-LUALIB_API int luaopen_pgcache_random(lua_State *l) {
+LUALIB_API int luaopen_pgflaro_random(lua_State *l) {
     uint64_t *state;
     lua_getglobal(l, "math");
     state = (uint64_t *)lua_newuserdata(l, sizeof(*state));
     *state = UINT64_C(0x1234abcd330e);
     lua_pushvalue(l, -1);
-    lua_pushcclosure(l, pgcache_random, 1);
+    lua_pushcclosure(l, pgflaro_random, 1);
     lua_setfield(l, -3, "random");
     lua_pushvalue(l, -1);
-    lua_pushcclosure(l, pgcache_randomseed, 1);
+    lua_pushcclosure(l, pgflaro_randomseed, 1);
     lua_setfield(l, -3, "randomseed");
     return 0;
 }

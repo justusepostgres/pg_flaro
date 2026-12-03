@@ -13,7 +13,7 @@ The previous single-shard Redis performance results do not measure cluster mode.
 
 ## Bootstrap
 
-Set `pg_cache.cluster_config` to a single-line JSON object in each shard's
+Set `pg_flaro.cluster_config` to a single-line JSON object in each shard's
 `postgresql.conf`, then restart PostgreSQL. Use the same ordered `nodes` array on
 all shards, and a different `local_id` matching the local node. For example:
 
@@ -117,7 +117,7 @@ Discovery and administration:
   `GETKEYSANDFLAGS` understand those Redis argument forms, including authentication
   operands, and ACL key checks use the same discovery. The internal transfer format is Flaro-specific,
   not Redis RDB/DUMP/RESTORE; migration to/from Redis servers is unsupported.
-- `PGCACHE.MIGRATION`: null when no transfer is pending; otherwise
+- `PGFLARO.MIGRATION`: null when no transfer is pending; otherwise
   `[slot, binary-key, target-node-id]` for recovery tooling.
 
 `CLUSTER INFO`/`SHARDS` report the configured topology, not peer reachability or
@@ -141,8 +141,8 @@ cache.mget("{customer:42}name", "{customer:42}email")
 ```
 
 The RESP listener supports AUTH and ACLs; PostgreSQL connection authentication
-does not cover RESP. TLS remains unsupported. A destination migration user needs explicit `+pgcache.import` and
-`+pgcache.finish` grants, plus write-key permissions for imported keys (for example,
+does not cover RESP. TLS remains unsupported. A destination migration user needs explicit `+pgflaro.import` and
+`+pgflaro.finish` grants, plus write-key permissions for imported keys (for example,
 `%W~{tenant}:*`). These grants survive recovery and can be revoked. Native `+@all`
 does not implicitly grant extension commands; the exact initial default profile
 retains bootstrap access. The resharding CLI supports per-shard credentials as
@@ -180,7 +180,7 @@ The destination credentials are supplied again on pending-transfer recovery. Kee
 this file private; the tool does not place passwords in command-line arguments or
 bootstrap configuration. Credentials are sent over the RESP connection without
 TLS. Operator users need the cluster discovery/slot-management commands, MIGRATE,
-explicit `+pgcache.migration`, `+pgcache.import`, `+pgcache.finish` permissions and
+explicit `+pgflaro.migration`, `+pgflaro.import`, `+pgflaro.finish` permissions and
 key access for the slot being moved. Authentication and endpoint identity are
 checked on all nodes before topology is changed.
 
@@ -235,7 +235,7 @@ standby, sacrificing write availability when that standby is unavailable.
 ## Verification
 
 ```sh
-PGRX_PG_CONFIG_PATH=/path/to/pg_config cargo build -p pg-cache --locked --features journal-prototype
+PGRX_PG_CONFIG_PATH=/path/to/pg_config cargo build -p pg-flaro --locked --features journal-prototype
 PGRX_PG_CONFIG_PATH=/path/to/pg_config python scripts/cluster_integration.py
 PGRX_PG_CONFIG_PATH=/path/to/pg_config python scripts/cluster_integration.py --journal
 cargo test --locked

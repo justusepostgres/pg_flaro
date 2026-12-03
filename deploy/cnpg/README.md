@@ -12,7 +12,7 @@ Production readiness remains open.
 ## Packaging
 
 Build with `make install FEATURES=journal-prototype` to install both extensions.
-The listener defaults to loopback; set `pg_cache.listen_address` explicitly for
+The listener defaults to loopback; set `pg_flaro.listen_address` explicitly for
 private pod access.
 
 ## Deployment artifacts and current validation
@@ -77,7 +77,7 @@ Use database 0, RESP2 and no AUTH/TLS. For redis-py:
 
 ```python
 import redis
-cache = redis.Redis(host="pg-cache-redis", port=6380, protocol=2)
+cache = redis.Redis(host="pg-flaro-redis", port=6380, protocol=2)
 cache.set(b"key", b"value", px=60000)
 assert cache.get(b"key") == b"value"
 pipe = cache.pipeline(transaction=False)  # MULTI/EXEC unsupported

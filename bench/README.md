@@ -11,10 +11,10 @@ mkdir -p .local
 python3 -m venv .local/bench-venv
 .local/bench-venv/bin/pip install redis==6.4.0
 export PGRX_PG_CONFIG_PATH=/path/to/postgresql17/bin/pg_config
-cargo build -p pg-cache --release --features journal-prototype --locked
-cargo build -p pg-cache-core --release --bin collection-bench --locked
+cargo build -p pg-flaro --release --features journal-prototype --locked
+cargo build -p pg-flaro-core --release --bin collection-bench --locked
 .local/bench-venv/bin/python bench/collection_benchmark.py \
-  --library "$PWD/target/release/libpg_cache.so" \
+  --library "$PWD/target/release/libpg_flaro.so" \
   --redis-server /path/to/redis-server \
   --output .local/collections.json \
   --revision "$(git rev-parse HEAD)" \

@@ -156,17 +156,17 @@ def eventually(fn, timeout=15):
 def main():
     config = os.environ.get("PGRX_PG_CONFIG_PATH", "pg_config")
     bindir = Path(subprocess.check_output([config, "--bindir"], text=True).strip())
-    artifact = ROOT / "target" / os.environ.get("PG_CACHE_PROFILE", "debug") / ("libpg_cache.dylib" if os.uname().sysname == "Darwin" else "libpg_cache.so")
-    assert artifact.exists(), "build pg-cache first"
+    artifact = ROOT / "target" / os.environ.get("PG_FLARO_PROFILE", "debug") / ("libpg_flaro.dylib" if os.uname().sysname == "Darwin" else "libpg_flaro.so")
+    assert artifact.exists(), "build pg-flaro first"
     base = ROOT / ".local"
     base.mkdir(exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix="integration-", dir=base))
     sources = sorted((ROOT / "crates").rglob("*.json")) + sorted((ROOT / "crates").rglob("*.c")) + sorted((ROOT / "crates").rglob("*.rs")) + sorted((ROOT / "crates").rglob("*.sql")) + sorted((ROOT / "crates").rglob("Cargo.toml")) + sorted((ROOT / "scripts").glob("*.py")) + [ROOT / "Cargo.toml", ROOT / "Cargo.lock"]
-    disable_nestloop = os.environ.get("PG_CACHE_DISABLE_NESTLOOP", "0")
+    disable_nestloop = os.environ.get("PG_FLARO_DISABLE_NESTLOOP", "0")
     assert disable_nestloop in ("0", "1")
-    value_storage = os.environ.get("PG_CACHE_VALUE_STORAGE", "EXTENDED").upper()
+    value_storage = os.environ.get("PG_FLARO_VALUE_STORAGE", "EXTENDED").upper()
     assert value_storage in ("EXTENDED", "EXTERNAL", "MAIN")
-    fast_autovacuum = os.environ.get("PG_CACHE_FAST_AUTOVACUUM", "0")
+    fast_autovacuum = os.environ.get("PG_FLARO_FAST_AUTOVACUUM", "0")
     assert fast_autovacuum in ("0", "1")
     metadata = {
         "library_sha256": hashlib.sha256(artifact.read_bytes()).hexdigest(),
@@ -174,10 +174,10 @@ def main():
         "rustc": subprocess.check_output(["rustc", "--version"], text=True).strip(),
         "postgres": subprocess.check_output([str(bindir / "postgres"), "--version"], text=True).strip(),
         "machine": os.uname().machine,
-        "profile": os.environ.get("PG_CACHE_PROFILE", "debug"),
+        "profile": os.environ.get("PG_FLARO_PROFILE", "debug"),
         "flush_ms": 25,
         "memory_mb": 64,
-        "fillfactor_override": os.environ.get("PG_CACHE_FILLFACTOR"),
+        "fillfactor_override": os.environ.get("PG_FLARO_FILLFACTOR"),
         "disable_nestloop": disable_nestloop == "1",
         "value_storage": value_storage,
         "fast_autovacuum": fast_autovacuum == "1",
@@ -185,7 +185,7 @@ def main():
     (work / "build.json").write_text(json.dumps(metadata, indent=2))
     data, lib, log = work / "data", work / "lib", work / "postgres.log"
     lib.mkdir()
-    shutil.copy2(artifact, lib / ("pg_cache" + artifact.suffix))
+    shutil.copy2(artifact, lib / ("pg_flaro" + artifact.suffix))
     pg_port, redis_port = free_port(), free_port()
     while redis_port == pg_port: redis_port = free_port()
 
@@ -201,7 +201,7 @@ def main():
         return c
 
     def drained(c):
-        stats = json.loads(c.cmd("PGCACHE.STATS"))
+        stats = json.loads(c.cmd("PGFLARO.STATS"))
         return stats["accepted_sequence"] == stats["committed_sequence"] and stats["pending_bytes"] == 0
 
     def lock_table(table):
@@ -217,19 +217,19 @@ def main():
     try:
         tool("initdb", "-D", data, "-A", "trust", "--no-locale", "-E", "UTF8")
         with (data / "postgresql.conf").open("a") as f:
-            f.write(f"\nlisten_addresses='127.0.0.1'\nport={pg_port}\nunix_socket_directories=''\nshared_preload_libraries='pg_cache'\ndynamic_library_path='{lib}:$libdir'\npg_cache.port={redis_port}\npg_cache.flush_ms=25\n")
+            f.write(f"\nlisten_addresses='127.0.0.1'\nport={pg_port}\nunix_socket_directories=''\nshared_preload_libraries='pg_flaro'\ndynamic_library_path='{lib}:$libdir'\npg_flaro.port={redis_port}\npg_flaro.flush_ms=25\n")
             if disable_nestloop == "1":
                 f.write("enable_nestloop=off\n")
             if fast_autovacuum == "1":
                 f.write("autovacuum_naptime='1s'\nautovacuum_vacuum_cost_delay=0\nlog_autovacuum_min_duration=0\n")
         tool("pg_ctl", "-D", data, "-l", log, "-w", "start")
         running = True
-        sql((ROOT / "crates/pg-cache/sql/pg_cache--0.1.0.sql").read_text())
+        sql((ROOT / "crates/pg-flaro/sql/pg_flaro--0.1.0.sql").read_text())
         sql(f"ALTER TABLE cache_store.entries ALTER COLUMN value SET STORAGE {value_storage}")
         if fast_autovacuum == "1":
             sql("ALTER TABLE cache_store.entries SET (autovacuum_vacuum_scale_factor=0.02, toast.autovacuum_vacuum_scale_factor=0.02)")
-        if os.environ.get("PG_CACHE_FILLFACTOR"):
-            fillfactor = int(os.environ["PG_CACHE_FILLFACTOR"])
+        if os.environ.get("PG_FLARO_FILLFACTOR"):
+            fillfactor = int(os.environ["PG_FLARO_FILLFACTOR"])
             assert 10 <= fillfactor <= 100
             sql(f"ALTER TABLE cache_store.entries SET (fillfactor={fillfactor})")
         c = eventually(connect)
@@ -284,11 +284,11 @@ def main():
         assert sql("SET enable_seqscan=off; SELECT count(*) FROM cache_store.entries WHERE key >= convert_to('shrink:000','UTF8') AND key <= convert_to('shrink:099','UTF8') AND value=convert_to('new','UTF8')").splitlines()[-1] == "100"
         assert c.cmd("SET", "native-probe", "first") == b"OK"
         eventually(lambda: drained(c))
-        before_native = json.loads(c.cmd("PGCACHE.STATS")).get("native_rows")
+        before_native = json.loads(c.cmd("PGFLARO.STATS")).get("native_rows")
         assert c.cmd("SET", "native-probe", "second") == b"OK"
         eventually(lambda: drained(c))
         if before_native is not None:
-            assert json.loads(c.cmd("PGCACHE.STATS"))["native_rows"] > before_native
+            assert json.loads(c.cmd("PGFLARO.STATS"))["native_rows"] > before_native
         move_keys = [f"move:{n:03}" for n in range(100)]
         assert c.cmd("MSET", *(part for key in move_keys for part in (key, "s"))) == b"OK"
         eventually(lambda: drained(c))
@@ -346,7 +346,7 @@ def main():
         future = None
         try:
             assert c.cmd("SET", "backlog-barrier", "blocked") == b"OK"
-            eventually(lambda: sql("SELECT count(*) FROM pg_stat_activity WHERE backend_type='pg_cache' AND wait_event_type='Lock'") == "1")
+            eventually(lambda: sql("SELECT count(*) FROM pg_stat_activity WHERE backend_type='pg_flaro' AND wait_event_type='Lock'") == "1")
             def pipeline():
                 c.socket.settimeout(30)
                 c.socket.sendall(b"".join(frame("SET", "backpressure", str(n).encode() + b"x" * 4096) for n in range(6000)))
@@ -354,10 +354,10 @@ def main():
             future = executor.submit(pipeline)
             reader = Client(redis_port)
             try:
-                eventually(lambda: json.loads(reader.cmd("PGCACHE.STATS"))["pending_bytes"] > 16 * 1024**2 - 8192)
-                before = json.loads(reader.cmd("PGCACHE.STATS"))
+                eventually(lambda: json.loads(reader.cmd("PGFLARO.STATS"))["pending_bytes"] > 16 * 1024**2 - 8192)
+                before = json.loads(reader.cmd("PGFLARO.STATS"))
                 time.sleep(.3)
-                after = json.loads(reader.cmd("PGCACHE.STATS"))
+                after = json.loads(reader.cmd("PGFLARO.STATS"))
                 assert not future.done(), "blocked pipeline completed before persistence resumed"
                 assert before["accepted_sequence"] == after["accepted_sequence"]
                 assert after["pending_bytes"] <= 16 * 1024**2

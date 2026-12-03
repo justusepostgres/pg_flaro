@@ -10,7 +10,7 @@ use std::{
 fn frame(args: &[&[u8]], out: &mut Vec<u8>) {
     out.extend_from_slice(format!("*{}\r\n", args.len()).as_bytes());
     for a in args {
-        pg_cache_core::protocol::bulk(Some(a), out);
+        pg_flaro_core::protocol::bulk(Some(a), out);
     }
 }
 fn value(n: u64) -> Vec<u8> {

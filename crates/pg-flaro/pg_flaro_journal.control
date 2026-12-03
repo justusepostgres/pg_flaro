@@ -1,0 +1,5 @@
+comment = 'WAL-logged journal tables for pg_flaro write-behind persistence'
+default_version = '0.1.0'
+requires = 'pg_flaro'
+relocatable = false
+superuser = true

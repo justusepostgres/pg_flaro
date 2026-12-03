@@ -112,7 +112,7 @@ ERROR_SCRIPTS = [
     "error({err='ERR a\\r\\nb\\000ignored'})",
     "local function f() error('nested') end; f()",
     "local function f() error('nested') end; return f()",
-    "loadstring(\"error('inner')\",'@pgcache_fake')()",
+    "loadstring(\"error('inner')\",'@pgflaro_fake')()",
     "loadstring(\"error('inner')\",'@global_guard')()",
     "return missing_global", "return nil + 1",
     "redis.call('GET')", "redis.call('SET','key','value');redis.call('LPUSH','key','x')",

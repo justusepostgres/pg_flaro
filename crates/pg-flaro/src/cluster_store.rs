@@ -1,5 +1,5 @@
 //! Cluster metadata shares the shard's WAL and promotion/recovery boundary.
-use pg_cache_core::cluster::{Config, Save, Topology};
+use pg_flaro_core::cluster::{Config, Save, Topology};
 use pgrx::{bgworkers::BackgroundWorker, prelude::*};
 
 pub fn load(config: Config) -> Topology {

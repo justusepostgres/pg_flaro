@@ -8,8 +8,8 @@ use crate::{
 use std::sync::OnceLock;
 
 unsafe extern "C" {
-    fn pgcache_ld_validate(bytes: *const u8, len: usize, locale: libc::locale_t) -> libc::c_int;
-    fn pgcache_ld_add(
+    fn pgflaro_ld_validate(bytes: *const u8, len: usize, locale: libc::locale_t) -> libc::c_int;
+    fn pgflaro_ld_add(
         old: *const u8,
         old_len: usize,
         incr: *const u8,
@@ -57,7 +57,7 @@ fn run(
     let increment = a[if hash { 3 } else { 2 }];
     if hash {
         // HINCRBYFLOAT validates its increment before looking up the hash.
-        match unsafe { pgcache_ld_validate(increment.as_ptr(), increment.len(), locale) } {
+        match unsafe { pgflaro_ld_validate(increment.as_ptr(), increment.len(), locale) } {
             0 => {}
             2 => return Err(Reply::Error("ERR value is NaN or Infinity")),
             _ => return Err(INVALID),
@@ -81,7 +81,7 @@ fn run(
     };
     let mut value = vec![0u8; 5120];
     let length = unsafe {
-        pgcache_ld_add(
+        pgflaro_ld_add(
             previous.as_ptr(),
             previous.len(),
             increment.as_ptr(),

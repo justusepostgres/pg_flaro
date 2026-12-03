@@ -11,7 +11,7 @@ This is a client-routing protocol subset, not the Redis cluster bus. Gossip, Red
 
 ## Bootstrap Configuration
 
-Set `pg_cache.cluster_config` to a single-line JSON object in each shard's `postgresql.conf`, then restart PostgreSQL. Every shard must use the exact same ordered `nodes` array and a distinct `local_id`:
+Set `pg_flaro.cluster_config` to a single-line JSON object in each shard's `postgresql.conf`, then restart PostgreSQL. Every shard must use the exact same ordered `nodes` array and a distinct `local_id`:
 
 ```json
 {
@@ -25,14 +25,14 @@ Set `pg_cache.cluster_config` to a single-line JSON object in each shard's `post
 ```
 
 - **Requirements:** 1–64 nodes, unique 40-character lowercase hexadecimal IDs, reachable DNS/IP endpoints, and all `16,384` slots assigned exactly once.
-- **Persistent state:** On bootstrap, the worker creates a private WAL-logged table `cache_store.cluster_state` recording live slot ownership, import/export markers, and pending transfer intents. **Do not edit `pg_cache.cluster_config` after moving slots**; changing IDs, endpoints, or ordering—or removing the GUC from a clustered database—fails closed.
+- **Persistent state:** On bootstrap, the worker creates a private WAL-logged table `cache_store.cluster_state` recording live slot ownership, import/export markers, and pending transfer intents. **Do not edit `pg_flaro.cluster_config` after moving slots**; changing IDs, endpoints, or ordering—or removing the GUC from a clustered database—fails closed.
 - **CNPG example:** [`deploy/cnpg/sharded.yaml`](https://github.com/justusepostgres/pg_flaro/blob/main/deploy/cnpg/sharded.yaml) configures three independent 2-instance CNPG clusters with synchronous replication and stable primary Services.
 
 ## Client Routing & Compatibility
 
 - **Slot hashing:** CRC16/XMODEM with nonempty `{hash tags}` and binary keys. Multi-key commands (`MGET`, `MSET`, `DEL`, `EXISTS`, set algebra including `*STORE` destinations) and `MULTI`/`EXEC` transactions require all keys to resolve to the same hash slot (`CROSSSLOT` otherwise).
 - **Redirections:** `MOVED` for stable remote slots, `ASK` / per-connection `ASKING` (for the next command or transaction) during migration, and `TRYAGAIN` for multi-key requests hitting split migrating state.
-- **Cluster commands:** `CLUSTER SLOTS`, `SHARDS`, `NODES`, `MYID`, `INFO`, `KEYSLOT`, `COUNTKEYSINSLOT`, `GETKEYSINSLOT`, `CLUSTER SETSLOT` (`IMPORTING`, `MIGRATING`, `NODE`, `STABLE`), `ASKING`, `MIGRATE`, and `PGCACHE.MIGRATION`.
+- **Cluster commands:** `CLUSTER SLOTS`, `SHARDS`, `NODES`, `MYID`, `INFO`, `KEYSLOT`, `COUNTKEYSINSLOT`, `GETKEYSINSLOT`, `CLUSTER SETSLOT` (`IMPORTING`, `MIGRATING`, `NODE`, `STABLE`), `ASKING`, `MIGRATE`, and `PGFLARO.MIGRATION`.
 - **Client usage (`redis-py 6.4.0`):**
 
 ```python
@@ -58,7 +58,7 @@ python3 scripts/reshard.py --config cluster.json \
   --slot 5061
 ```
 
-For authenticated shards, pass `--credentials-file credentials.json` mapping node IDs to `username`/`password` (`AUTH2`) or `password` (`AUTH`). Destination operator accounts need `+pgcache.import`, `+pgcache.finish`, and write-key permissions; source operator accounts need `+pgcache.migration` and cluster management permissions.
+For authenticated shards, pass `--credentials-file credentials.json` mapping node IDs to `username`/`password` (`AUTH2`) or `password` (`AUTH`). Destination operator accounts need `+pgflaro.import`, `+pgflaro.finish`, and write-key permissions; source operator accounts need `+pgflaro.migration` and cluster management permissions.
 
 ### Crash & Timeout Guarantees
 

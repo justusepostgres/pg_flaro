@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-int pgcache_config_unsigned(const unsigned char *bytes, size_t length,
+int pgflaro_config_unsigned(const unsigned char *bytes, size_t length,
                             unsigned long long *value) {
     if (length >= 128) return 0;
     char text[128];

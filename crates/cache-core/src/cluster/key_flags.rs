@@ -11,7 +11,7 @@ pub(super) fn flags(name: &str, args: &[&[u8]], ordinal: usize) -> &'static [&'s
         // The native fallback getkeys callback supplies positions without flags.
         return &[];
     }
-    if name == "pgcache.import" {
+    if name == "pgflaro.import" {
         return &["OW", "update"];
     }
     if name == "migrate" {

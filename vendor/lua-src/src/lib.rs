@@ -95,7 +95,7 @@ impl Build {
 
     /// Builds the Lua artifacts for the specified version.
     pub fn build(&self, version: Version) -> Artifacts {
-        assert_eq!(version, Version::Lua51, "pg_cache vendors only Lua 5.1");
+        assert_eq!(version, Version::Lua51, "pg_flaro vendors only Lua 5.1");
         match self.try_build(version) {
             Ok(artifacts) => artifacts,
             Err(err) => panic!("{err}"),

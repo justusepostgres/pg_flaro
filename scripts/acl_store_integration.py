@@ -19,11 +19,11 @@ def main():
     args = parser.parse_args()
     bindir = Path(subprocess.check_output([
         os.environ.get('PGRX_PG_CONFIG_PATH', 'pg_config'), '--bindir'], text=True).strip())
-    artifact = ROOT / 'target' / os.environ.get('PG_CACHE_PROFILE', 'debug') / (
-        'libpg_cache.dylib' if os.uname().sysname == 'Darwin' else 'libpg_cache.so')
+    artifact = ROOT / 'target' / os.environ.get('PG_FLARO_PROFILE', 'debug') / (
+        'libpg_flaro.dylib' if os.uname().sysname == 'Darwin' else 'libpg_flaro.so')
     work = Path(tempfile.mkdtemp(prefix='acl-store-integration-', dir=ROOT / '.local'))
     (work / 'lib').mkdir()
-    shutil.copy2(artifact, work / 'lib' / ('pg_cache' + artifact.suffix))
+    shutil.copy2(artifact, work / 'lib' / ('pg_flaro' + artifact.suffix))
     commands = json.loads((ROOT / 'crates/cache-core/src/acl/command-catalog.json').read_text())
     payload = dict(version=2, command_catalog='redis-8.2.11', users=[dict(
         name=list(b'default'), user=dict(enabled=True, nopass=True, sanitize_payload=True,

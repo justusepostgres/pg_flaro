@@ -338,7 +338,7 @@ typedef struct Node {
 typedef struct Table {
   CommonHeader;
   lu_byte flags;  /* 1<<p means tagmethod(p) is not present */ 
-  lu_byte pgcache_readonly; /* host-controlled table write protection */
+  lu_byte pgflaro_readonly; /* host-controlled table write protection */
   lu_byte lsizenode;  /* log2 of size of `node' array */
   struct Table *metatable;
   TValue *array;  /* array part */

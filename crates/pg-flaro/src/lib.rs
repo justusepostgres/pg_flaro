@@ -10,7 +10,7 @@ mod journal_store;
 mod journal_worker;
 mod point_lookup;
 mod storage;
-use pg_cache_core::{
+use pg_flaro_core::{
     engine::{Engine, Entry},
     now_ms,
     server::{self, PendingWrites},
@@ -48,7 +48,7 @@ static FLUSH_MS: GucSetting<i32> = GucSetting::<i32>::new(100);
 #[pg_guard]
 pub extern "C-unwind" fn _PG_init() {
     GucRegistry::define_string_guc(
-        c"pg_cache.cluster_config",
+        c"pg_flaro.cluster_config",
         c"Redis Cluster bootstrap JSON",
         c"Requires restart; persisted slot ownership takes precedence",
         &CLUSTER_CONFIG,
@@ -57,7 +57,7 @@ pub extern "C-unwind" fn _PG_init() {
     );
     #[cfg(feature = "journal-prototype")]
     GucRegistry::define_int_guc(
-        c"pg_cache.journal_pending_mb",
+        c"pg_flaro.journal_pending_mb",
         c"Experimental journal pending accounting limit",
         c"Requires restart; must fit one journal segment",
         &JOURNAL_PENDING_MB,
@@ -68,7 +68,7 @@ pub extern "C-unwind" fn _PG_init() {
     );
     #[cfg(feature = "journal-prototype")]
     GucRegistry::define_bool_guc(
-        c"pg_cache.journal",
+        c"pg_flaro.journal",
         c"Experimental journal persistence",
         c"Requires restart and prototype schema",
         &JOURNAL,
@@ -76,7 +76,7 @@ pub extern "C-unwind" fn _PG_init() {
         GucFlags::default(),
     );
     GucRegistry::define_string_guc(
-        c"pg_cache.database",
+        c"pg_flaro.database",
         c"Persistence database",
         c"Requires restart",
         &DATABASE,
@@ -84,7 +84,7 @@ pub extern "C-unwind" fn _PG_init() {
         GucFlags::default(),
     );
     GucRegistry::define_string_guc(
-        c"pg_cache.listen_address",
+        c"pg_flaro.listen_address",
         c"IP address for the RESP listener",
         c"Requires restart; defaults to loopback",
         &LISTEN_ADDRESS,
@@ -92,16 +92,16 @@ pub extern "C-unwind" fn _PG_init() {
         GucFlags::default(),
     );
     for (name, description, setting, default_min, max) in [
-        (c"pg_cache.port", c"RESP port", &PORT, 1024, 65535),
+        (c"pg_flaro.port", c"RESP port", &PORT, 1024, 65535),
         (
-            c"pg_cache.memory_mb",
+            c"pg_flaro.memory_mb",
             c"Cache accounting limit in MiB",
             &MEMORY_MB,
             1,
             16384,
         ),
         (
-            c"pg_cache.flush_ms",
+            c"pg_flaro.flush_ms",
             c"Target write-behind flush interval",
             &FLUSH_MS,
             1,
@@ -122,16 +122,16 @@ pub extern "C-unwind" fn _PG_init() {
     if unsafe { pg_sys::process_shared_preload_libraries_in_progress } {
         #[cfg(feature = "journal-prototype")]
         if JOURNAL.get() {
-            BackgroundWorkerBuilder::new("pg_cache_compactor")
-                .set_library("pg_cache")
-                .set_function("pg_cache_compactor_main")
+            BackgroundWorkerBuilder::new("pg_flaro_compactor")
+                .set_library("pg_flaro")
+                .set_function("pg_flaro_compactor_main")
                 .enable_spi_access()
                 .set_restart_time(Some(Duration::from_secs(5)))
                 .load();
         }
-        BackgroundWorkerBuilder::new("pg_cache")
-            .set_library("pg_cache")
-            .set_function("pg_cache_main")
+        BackgroundWorkerBuilder::new("pg_flaro")
+            .set_library("pg_flaro")
+            .set_function("pg_flaro_main")
             .enable_spi_access()
             .set_restart_time(Some(Duration::from_secs(5)))
             .load();
@@ -140,7 +140,7 @@ pub extern "C-unwind" fn _PG_init() {
 
 #[pg_guard]
 #[no_mangle]
-pub extern "C-unwind" fn pg_cache_main(_arg: pg_sys::Datum) {
+pub extern "C-unwind" fn pg_flaro_main(_arg: pg_sys::Datum) {
     BackgroundWorker::attach_signal_handlers(SignalWakeFlags::SIGTERM);
     let database = DATABASE.get().expect("database");
     BackgroundWorker::connect_worker_to_spi(Some(database.to_str().expect("database UTF8")), None);
@@ -194,7 +194,7 @@ pub extern "C-unwind" fn pg_cache_main(_arg: pg_sys::Datum) {
                         .restore(
                             row.get::<Vec<u8>>(1).unwrap().unwrap(),
                             Entry {
-                                value: pg_cache_core::value::Value::from_stored(
+                                value: pg_flaro_core::value::Value::from_stored(
                                     row.get::<i16>(4)
                                         .unwrap()
                                         .unwrap()
@@ -237,21 +237,21 @@ pub extern "C-unwind" fn pg_cache_main(_arg: pg_sys::Datum) {
         });
         assert!(
             !has_cluster_state,
-            "pg_cache.cluster_config is required for a database with persisted cluster state"
+            "pg_flaro.cluster_config is required for a database with persisted cluster state"
         );
     }
     let (cluster_tx, cluster_rx) = std::sync::mpsc::sync_channel(1);
-    let (functions, functions_rx) = pg_cache_core::function_store::channel(function_store::load());
-    let (acl, acl_rx) = pg_cache_core::acl_store::channel(acl_store::load());
+    let (functions, functions_rx) = pg_flaro_core::function_store::channel(function_store::load());
+    let (acl, acl_rx) = pg_flaro_core::acl_store::channel(acl_store::load());
     let cluster = CLUSTER_CONFIG.get().map(|json| {
         let config =
-            pg_cache_core::cluster::Config::parse(json.to_str().expect("cluster config UTF8"))
+            pg_flaro_core::cluster::Config::parse(json.to_str().expect("cluster config UTF8"))
                 .expect("invalid cluster config");
         let topology = cluster_store::load(config);
         engine
             .validate_cluster_ownership(&topology)
             .expect("dataset does not match cluster slot ownership");
-        pg_cache_core::cluster::Cluster::new(topology, cluster_tx)
+        pg_flaro_core::cluster::Cluster::new(topology, cluster_tx)
     });
     let committed = sink.committed.clone();
     let metrics = sink.metrics.clone();
@@ -262,7 +262,7 @@ pub extern "C-unwind" fn pg_cache_main(_arg: pg_sys::Datum) {
         .to_str()
         .expect("listen address UTF8")
         .parse()
-        .expect("pg_cache.listen_address must be an IPv4 or IPv6 address");
+        .expect("pg_flaro.listen_address must be an IPv4 or IPv6 address");
     let address = std::net::SocketAddr::new(ip, PORT.get() as u16);
     // Inherit a blocked signal mask in the Rust thread. PostgreSQL's asynchronous
     // signal handlers must run on the worker's main thread, never the network thread.
@@ -281,7 +281,7 @@ pub extern "C-unwind" fn pg_cache_main(_arg: pg_sys::Datum) {
             0
         );
         let result = std::thread::Builder::new()
-            .name("pg-cache-resp".into())
+            .name("pg-flaro-resp".into())
             .spawn(move || {
                 server::serve_catalogs(
                     address,
