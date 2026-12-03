@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title">
+  <title id="title">pg_flaro avatar</title>
+  <rect width="512" height="512" rx="112" fill="#11161F"/>
+  <g transform="translate(64 73) scale(1.5)">
+    <path fill="#FAFAFA" d="M132 38L158 76L96 164L112 206H86L54 146Z"/>
+    <path fill="#FAFAFA" opacity="0.54" d="M168 90L202 146L170 206H144L170 154L148 118Z"/>
+    <path fill="#F04F47" d="M136 126L160 162L134 206L108 162Z"/>
+  </g>
+</svg>

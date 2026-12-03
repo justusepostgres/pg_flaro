@@ -1,0 +1,38 @@
+<section class="dark-band" id="architecture" data-reveal>
+  <div class="dark-band-head">
+    <span class="band-eyebrow">Architecture</span>
+    <h2>Built for PostgreSQL, not beside it.</h2>
+    <p>In-memory RESP2/RESP3 execution, WAL-logged persistence, and cluster sharding in one extension.</p>
+  </div>
+
+  <div class="dark-cards">
+    <article class="dark-card">
+      <span class="dark-card-tag">01 / ENGINE</span>
+      <h3>In-Memory RESP2 &amp; RESP3</h3>
+      <p>
+        A dedicated Rust event loop serves strings, hashes, lists, sets, sorted sets, geospatial
+        indexes, HyperLogLog, <code class="mono">MULTI</code>/<code class="mono">EXEC</code>, and Lua 5.1 over TCP.
+      </p>
+    </article>
+
+    <article class="dark-card">
+      <span class="dark-card-tag">02 / DURABILITY</span>
+      <h3>WAL-Logged Write-Behind</h3>
+      <p>
+        Mutations coalesce in a bounded FIFO and commit via <code class="mono">synchronous_commit=on</code>{' '}
+        into ordinary WAL-logged PostgreSQL tables (<code class="mono">cache_store.entries</code> or{' '}
+        <code class="mono">cache_journal.*</code>).
+      </p>
+    </article>
+
+    <article class="dark-card">
+      <span class="dark-card-tag">03 / SCALE</span>
+      <h3>ACLs &amp; Cluster Mode</h3>
+      <p>
+        PostgreSQL-backed <code class="mono">ACL SETUSER</code> catalogs, per-client memory limits,
+        and opt-in Redis Cluster routing (<code class="mono">MOVED</code>/<code class="mono">ASK</code>) with
+        online slot migration.
+      </p>
+    </article>
+  </div>
+</section>

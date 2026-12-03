@@ -125,3 +125,8 @@ __pycache__/
 !scripts/migration_batch_compatibility.py
 
 !scripts/migration_auth_compatibility.py
+
+# Website build artifacts and dependencies
+/website/node_modules/
+/website/dist/
+/website/.astro/

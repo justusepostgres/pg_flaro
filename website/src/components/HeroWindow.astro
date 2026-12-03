@@ -1,0 +1,84 @@
+---
+const snippets = [
+  {
+    id: 'configure',
+    label: 'Configure',
+    code: `-- postgresql.conf (restart required)
+shared_preload_libraries = 'pg_cache'
+pg_cache.database = 'postgres'
+pg_cache.port = 6380
+pg_cache.memory_mb = 256
+pg_cache.flush_ms = 100
+
+-- Enable in pg_cache.database
+CREATE EXTENSION pg_cache;`,
+  },
+  {
+    id: 'resp',
+    label: 'RESP',
+    code: `$ redis-cli -h 127.0.0.1 -p 6380
+> SET session:42 "Ada" PX 60000
+OK
+> HSET user:42 role admin visits 1
+(integer) 2
+> ZADD leaderboard 980 "player:1" 1120 "player:2"
+(integer) 2
+> PGCACHE.STATS
+{"accepted_sequence":3,"committed_sequence":3,"pending_bytes":0}`,
+  },
+  {
+    id: 'lua',
+    label: 'Lua & Functions',
+    code: `-- Ephemeral Lua 5.1 script execution
+EVAL "redis.call('INCR', KEYS[1]); return redis.call('GET', KEYS[1])" 1 hits
+
+-- Durable Lua Function library persisted to PostgreSQL
+FUNCTION LOAD "#!lua name=counters\nserver.register_function('bump', function(keys, args)\n  return redis.call('INCRBY', keys[1], args[1])\nend)"
+FCALL bump 1 hits 5`,
+  },
+  {
+    id: 'cluster',
+    label: 'Cluster',
+    code: `from redis.cluster import RedisCluster
+
+cache = RedisCluster(host="flaro-a-redis", port=6380, protocol=3)
+cache.set("{tenant:42}profile", "active")
+cache.hset("{tenant:42}limits", mapping={"rpm": "1200", "burst": "60"})
+cache.mget("{tenant:42}profile", "{tenant:42}limits")`,
+  },
+];
+---
+
+<div class="sql-window">
+  <div class="sql-window-bar">
+    <div class="win-dots" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="win-tabs" role="tablist" aria-label="Workflow examples">
+      {snippets.map((item, idx) => (
+        <button
+          type="button"
+          role="tab"
+          class="win-tab"
+          data-term-tab={item.id}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+        >
+          {item.label}
+        </button>
+      ))}
+    </div>
+
+    <button type="button" class="win-copy" id="hero-copy-btn" aria-label="Copy snippet">
+      Copy
+    </button>
+  </div>
+
+  <div class="sql-window-body">
+    {snippets.map((item, idx) => (
+      <pre class:list={['sql-panel', { active: idx === 0 }]} data-term-panel={item.id}><code>{item.code}</code></pre>
+    ))}
+  </div>
+</div>

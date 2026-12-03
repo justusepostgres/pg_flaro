@@ -1,0 +1,60 @@
+---
+import { withBase } from '../utils/paths';
+---
+
+<section class="summary-band" id="benchmarks" data-reveal>
+  <div class="summary-top">
+    <h2>Linux ARM64 Throughput (memtier 2.5.2)</h2>
+    <span>1M keys · 50/50 SET/GET · pipeline 10 · 4-CPU OCI ARM64</span>
+  </div>
+
+  <div class="bench-list" id="bench-chart">
+    <div class="bench-item">
+      <div class="bench-name">
+        pg_flaro
+        <small>PG 17.11 · WAL journal</small>
+      </div>
+      <div class="bench-track" aria-hidden="true">
+        <div class="bench-fill flaro" data-width="100"></div>
+      </div>
+      <div class="bench-time">
+        586,618 ops/s
+        <span>1.50× · p99 5.471 ms</span>
+      </div>
+    </div>
+
+    <div class="bench-item">
+      <div class="bench-name">
+        Redis 8.2.11
+        <small>AOF everysec · baseline</small>
+      </div>
+      <div class="bench-track" aria-hidden="true">
+        <div class="bench-fill redis" data-width="67"></div>
+      </div>
+      <div class="bench-time">
+        390,423 ops/s
+        <span>1.00× · p99 7.551 ms</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="bench-note">
+    In separate Linux ARM64 collection runs, <code class="mono">pg_flaro</code> also outperformed
+    Redis in 31 of 32 cases (up to 2.33×) and up to 3.60× on stock <code class="mono">redis-benchmark</code>{' '}
+    pipelined <code class="mono">SET</code>, while 1,024-element collection write p99 remained 1.04–1.98× Redis.{' '}
+    <a href={withBase('/docs/benchmarks/')}>See full methodology &amp; caveats</a>.
+  </p>
+
+  <div class="install-divider">
+    <div class="install-snippet">
+      <span>CREATE EXTENSION pg_cache;</span>
+    </div>
+
+    <div class="install-actions">
+      <a class="pill-btn pill-coral" href={withBase('/docs/quick-start/')}>Quick Start</a>
+      <a class="pill-btn pill-outline" href={withBase('/docs/installation/')}>
+        Installation Guide
+      </a>
+    </div>
+  </div>
+</section>
