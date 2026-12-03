@@ -1,9 +1,6 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/pg-flaro-logo-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/pg-flaro-logo.svg">
-    <img alt="pg_flaro" src="assets/pg-flaro-logo.svg" width="460">
-  </picture>
+  <img alt="pg_flaro" src="assets/pg-flaro-logo-dark.svg#gh-dark-mode-only" width="460">
+  <img alt="pg_flaro" src="assets/pg-flaro-logo.svg#gh-light-mode-only" width="460">
 </p>
 
 <p align="center">
