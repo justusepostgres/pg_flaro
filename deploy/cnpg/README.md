@@ -17,9 +17,7 @@ private pod access.
 
 ## Deployment artifacts and current validation
 
-`Dockerfile` builds both extensions from source and copies them into a pinned
-PostgreSQL 17 CNPG base image. The root `.dockerignore` excludes benchmark
-clusters, build output and local credentials from the build context. Build from
+`Dockerfile` builds both extensions from source and copies them into a CloudNativePG base image. By default it targets the pinned PostgreSQL 17 CNPG image; pass `--build-arg PG_MAJOR=18` (or `19`), `PG_BUILD_IMAGE`, and `CNPG_BASE_IMAGE` (see the examples at the top of `Dockerfile`) to build for PostgreSQL 18 or 19. The root `.dockerignore` excludes benchmark clusters, build output and local credentials from the build context. Build from
 the repository root and push to your private registry. `cluster.yaml` shows two instances, extension bootstrap,
 write-behind configuration, a managed primary Service on 6380, and an ingress
 NetworkPolicy. Replace the image reference and configure imagePullSecrets for
@@ -113,9 +111,9 @@ The private listener has no Redis authentication; restrict network reachability.
    comparable hardware/storage/client conditions; report throughput and tails,
    client CPU, throttling, backlog and durable completion separately.
 
-The existing pgrx 0.16.1 `enable_spi_access()` builder selects
-`RecoveryFinished`, which is promising for promotion-only worker startup; this
-was verified on the actual CNPG planned-promotion test.
+The `pgrx` 0.20.1 `enable_spi_access()` builder selects
+`RecoveryFinished`, which keeps standby workers inactive until promotion; this
+was verified on the PG 17 CNPG planned-promotion test.
 
 ## Primary documentation
 

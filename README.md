@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://justusepostgres.github.io/pg_flaro/"><img alt="Docs" src="https://img.shields.io/badge/Docs-pg__flaro-F04F47"></a>
-  <img alt="PostgreSQL 17" src="https://img.shields.io/badge/PostgreSQL-17-336791">
+  <img alt="PostgreSQL 17 | 18 | 19" src="https://img.shields.io/badge/PostgreSQL-17%20|%2018%20|%2019-336791">
   <img alt="RESP2 | RESP3" src="https://img.shields.io/badge/Protocol-RESP2%20|%20RESP3-F04F47">
   <img alt="Rust + pgrx" src="https://img.shields.io/badge/Engine-Rust%20%2B%20pgrx-11161F">
 </p>
@@ -26,7 +26,7 @@
 
 ## Why pg_flaro?
 
-`pg_flaro` embeds an in-memory, Redis-compatible RESP2/RESP3 server directly inside **PostgreSQL 17** using Rust and `pgrx`, eliminating a separate Redis cluster for workloads that fit in memory and persist to PostgreSQL.
+`pg_flaro` embeds an in-memory, Redis-compatible RESP2/RESP3 server directly inside **PostgreSQL 17, 18, and 19** using Rust and `pgrx`, eliminating a separate Redis cluster for workloads that fit in memory and persist to PostgreSQL.
 
 - **WAL-logged PostgreSQL persistence** — Mutations flush asynchronously into ordinary WAL-logged PostgreSQL tables (`cache_store.entries` or `cache_journal.*`), preserving values, types, and absolute Unix-millisecond TTLs across restarts, streaming replication, and CloudNativePG promotion.
 - **In-memory RESP2 & RESP3 speed** — A dedicated Rust event loop serves TCP clients directly from an in-memory map with pipelining, `MULTI`/`EXEC` transactions, optimistic `WATCH`/`UNWATCH` guards, and nonblocking `UNLINK` reclamation.
@@ -35,7 +35,7 @@
 - **No separate cache tier to operate** — Preload the shared library in PostgreSQL, run `CREATE EXTENSION pg_flaro;`, and connect standard Redis clients (`redis-cli`, `redis-py`).
 
 > [!NOTE]
-> `pg_flaro` targets **PostgreSQL 17** on **Linux ARM64**. Extension-specific commands use the `PGFLARO.*` prefix. Ordinary write acknowledgments precede PostgreSQL WAL commit (uncommitted writes can be lost on crash), and Streams and Pub/Sub are intentionally outside the compatibility target.
+> `pg_flaro` supports **PostgreSQL 17, 18, and 19** on **Linux ARM64** and **macOS**. Extension-specific commands use the `PGFLARO.*` prefix. Ordinary write acknowledgments precede PostgreSQL WAL commit (uncommitted writes can be lost on crash), and Streams and Pub/Sub are intentionally outside the compatibility target.
 
 ---
 
@@ -145,21 +145,24 @@ assert cache.get("greeting") == b"hello"
 
 ### Build from Source
 
-**Prerequisites:** Rust `1.92+`, a C/C++ compiler and `libclang`, Python 3 (for integration scripts), and **PostgreSQL 17** server development headers and binaries (`pgrx` is pinned to `0.16.1`; `cargo-pgrx` is not required).
+**Prerequisites:** Rust `1.99.1+`, a C/C++ compiler toolchain (`clang`, `libclang`, and `llvm-ar`), Python 3 (for integration scripts), and **PostgreSQL 17, 18, or 19** server development headers and binaries (`pgrx` is pinned to `0.20.1`; `cargo-pgrx` is not required).
 
 ```sh
 git clone https://github.com/justusepostgres/pg_flaro.git
 cd pg_flaro
 
 cargo test --locked
-make build PG_CONFIG=/path/to/postgresql17/bin/pg_config
-make install PG_CONFIG=/path/to/postgresql17/bin/pg_config
+# Makefile auto-detects PG 17, 18, or 19 from PG_CONFIG:
+make build PG_CONFIG=/path/to/postgresql/bin/pg_config
+make install PG_CONFIG=/path/to/postgresql/bin/pg_config
 ```
+
+To target a specific PostgreSQL major version directly with Cargo, pass `--no-default-features --features pg17` (or `pg18`, `pg19`) alongside `PGRX_PG_CONFIG_PATH`.
 
 To include journal-mode persistence (`pg_flaro.journal = on`):
 
 ```sh
-make install FEATURES=journal-prototype PG_CONFIG=/path/to/postgresql17/bin/pg_config
+make install FEATURES=journal-prototype PG_CONFIG=/path/to/postgresql/bin/pg_config
 ```
 
 Use `DESTDIR=/staging/path` to stage a package.
@@ -169,7 +172,7 @@ Use `DESTDIR=/staging/path` to stage a package.
 From an extracted native Linux ARM64 archive (tested on Debian 12, PostgreSQL 17.11; see `manifest.json` for checksums):
 
 ```sh
-PG_CONFIG=/path/to/postgresql17/bin/pg_config
+PG_CONFIG=/path/to/postgresql/bin/pg_config
 install -m 755 pg_flaro.so "$("$PG_CONFIG" --pkglibdir)/pg_flaro.so"
 install -m 644 pg_flaro.control pg_flaro_journal.control \
   pg_flaro--0.1.0.sql pg_flaro_journal--0.1.0.sql \
@@ -178,7 +181,7 @@ install -m 644 pg_flaro.control pg_flaro_journal.control \
 
 ### Container Image & CloudNativePG
 
-Build and deploy the PostgreSQL 17 CloudNativePG image from [`deploy/cnpg/Dockerfile`](deploy/cnpg/Dockerfile) using [`deploy/cnpg/cluster.yaml`](deploy/cnpg/cluster.yaml) (single-shard HA with planned promotion) or [`deploy/cnpg/sharded.yaml`](deploy/cnpg/sharded.yaml) (3-shard synchronous cluster). See the [CNPG deployment guide](deploy/cnpg/README.md) for image tagging, `NetworkPolicy` isolation notes, and promotion verification.
+Build and deploy the CloudNativePG image (defaults to PostgreSQL 17; override `PG_MAJOR`, `PG_BUILD_IMAGE`, and `CNPG_BASE_IMAGE` for PostgreSQL 18 or 19) from [`deploy/cnpg/Dockerfile`](deploy/cnpg/Dockerfile) using [`deploy/cnpg/cluster.yaml`](deploy/cnpg/cluster.yaml) (single-shard HA with planned promotion) or [`deploy/cnpg/sharded.yaml`](deploy/cnpg/sharded.yaml) (3-shard synchronous cluster). See the [CNPG deployment guide](deploy/cnpg/README.md) for image tagging, `NetworkPolicy` isolation notes, and promotion verification.
 
 ### Non-persistent local harness
 
@@ -266,8 +269,8 @@ See the detailed guides for [Collections, Hashes, Geo & HyperLogLog](docs/data-t
 # Rust unit tests
 cargo test --locked
 
-# Isolated local PostgreSQL integration & recovery suite
-make integration PG_CONFIG=/path/to/postgresql17/bin/pg_config
+# Isolated local PostgreSQL integration & recovery suite (PG 17, 18, or 19)
+make integration PG_CONFIG=/path/to/postgresql/bin/pg_config
 
 # Collection, cluster & function differential suites (with Redis 8.2.11 reference)
 PGRX_PG_CONFIG_PATH=/path/to/pg_config python3 scripts/collections_integration.py --redis-server /path/to/redis-server

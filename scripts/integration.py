@@ -125,10 +125,10 @@ def hash_collision_keys(sql, schema="cache_store"):
     """Find distinct bytea keys sharing PostgreSQL's actual 32-bit index hash."""
     assert schema in ("cache_store", "cache_journal")
     implementation = sql("SELECT p.prosrc FROM pg_amproc a JOIN pg_opclass c ON c.opcfamily=a.amprocfamily JOIN pg_am m ON m.oid=c.opcmethod JOIN pg_proc p ON p.oid=a.amproc WHERE m.amname='hash' AND c.opcintype='bytea'::regtype AND a.amprocnum=1")
-    assert implementation == 'hashvarlena', implementation
+    assert implementation in ('hashvarlena', 'hashbytea'), implementation
     # The built-in support function is not exposed with a bytea SQL signature.
     # This alias exists only in this disposable test database and is removed.
-    sql(f"CREATE FUNCTION {schema}.test_hash_bytea(bytea) RETURNS integer LANGUAGE internal IMMUTABLE STRICT AS 'hashvarlena'")
+    sql(f"CREATE FUNCTION {schema}.test_hash_bytea(bytea) RETURNS integer LANGUAGE internal IMMUTABLE STRICT AS '{implementation}'")
     try:
         for count in (200000, 1000000):
             result = sql(f"WITH hashes AS MATERIALIZED (SELECT int8send(n) AS key, {schema}.test_hash_bytea(int8send(n)) AS h FROM generate_series(1,{count}::bigint) n), collision AS (SELECT h FROM hashes GROUP BY h HAVING count(*)>1 LIMIT 1) SELECT json_agg(encode(key,'hex')) FROM (SELECT key FROM hashes WHERE h=(SELECT h FROM collision) LIMIT 2) pair")

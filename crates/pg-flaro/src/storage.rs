@@ -152,8 +152,8 @@ impl Store {
             if !missing_keys.is_empty() {
                 super::point_lookup::run(|| {
                     Spi::connect_mut(|client| {
-                        // A SELECT around MERGE RETURNING avoids SPI status19,
-                        // which pgrx0.16.1 does not yet recognize.
+                        // A SELECT around MERGE RETURNING avoids SPI_OK_MERGE_RETURNING
+                        // (status 19) handling differences across callers.
                         let rows = client.update(
                         "WITH changed AS (MERGE INTO cache_store.entries AS target USING (SELECT * FROM unnest($1::bytea[], $2::bytea[], $3::bigint[], $4::smallint[])) AS source(key,value,expires_at_ms,data_type) ON target.key=source.key WHEN MATCHED THEN UPDATE SET value=source.value,expires_at_ms=source.expires_at_ms,data_type=source.data_type WHEN NOT MATCHED THEN INSERT(key,value,expires_at_ms,data_type) VALUES(source.key,source.value,source.expires_at_ms,source.data_type) RETURNING target.key,target.ctid) SELECT key,ctid FROM changed",
                         None, &[missing_keys.into(), missing_values.into(), missing_expirations.into(), missing_types.into()],
