@@ -53,9 +53,9 @@ Schema revisions require a fresh installation; in-place upgrades across incompat
 
 ## CloudNativePG & Container Image
 
-The repository includes a CloudNativePG container build (defaulting to PostgreSQL 17; override `PG_MAJOR`, `PG_BUILD_IMAGE`, and `CNPG_BASE_IMAGE` for PostgreSQL 18 or 19) and sample cluster manifests under `deploy/cnpg/`:
+Multi-arch (`linux/amd64` and `linux/arm64`) CloudNativePG images for PostgreSQL 17, 18, and 19 are published to GHCR by CI (`ghcr.io/justusepostgres/pg_flaro:17`, `:18`, `:19`, plus versioned tags on releases). The repository also includes the container build and sample cluster manifests under `deploy/cnpg/`:
 
-- [`deploy/cnpg/Dockerfile`](https://github.com/justusepostgres/pg_flaro/blob/main/deploy/cnpg/Dockerfile) — builds both `pg_flaro` and `pg_flaro_journal` from source into a CNPG base image (defaulting to the pinned PostgreSQL 17 image).
+- [`deploy/cnpg/Dockerfile`](https://github.com/justusepostgres/pg_flaro/blob/main/deploy/cnpg/Dockerfile) — builds both `pg_flaro` and `pg_flaro_journal` from source into a multi-arch (`amd64` + `arm64`) CNPG base image (defaults to PostgreSQL 17; override `PG_MAJOR`, `PG_BUILD_IMAGE`, and `CNPG_BASE_IMAGE` for PostgreSQL 18 or 19).
 - [`deploy/cnpg/cluster.yaml`](https://github.com/justusepostgres/pg_flaro/blob/main/deploy/cnpg/cluster.yaml) — two-instance CNPG `Cluster` with `shared_preload_libraries`, journal write-behind GUCs, a `managed.services.additional` primary Service on port `6380` (`selectorType: rw`), and an ingress `NetworkPolicy`.
 - [`deploy/cnpg/sharded.yaml`](https://github.com/justusepostgres/pg_flaro/blob/main/deploy/cnpg/sharded.yaml) — three independent CNPG clusters configured for [Redis Cluster Mode](../redis-cluster/) with synchronous replication.
 

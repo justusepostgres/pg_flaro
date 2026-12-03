@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_TOOLCHAIN: '1.99.1'
+
+jobs:
+  unit-tests:
+    name: Unit tests (${{ matrix.arch.name }})
+    runs-on: ${{ matrix.arch.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        arch:
+          - name: amd64
+            runner: ubuntu-latest
+          - name: arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust ${{ env.RUST_TOOLCHAIN }}
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Run unit tests
+        run: make test
+
+  postgres-integration:
+    name: PG ${{ matrix.pg_major }} integration (${{ matrix.arch.name }})
+    runs-on: ${{ matrix.arch.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        pg_major: [17, 18, 19]
+        arch:
+          - name: amd64
+            runner: ubuntu-latest
+          - name: arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build tools and PostgreSQL ${{ matrix.pg_major }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential clang libclang-dev llvm libssl-dev pkg-config \
+            curl ca-certificates gnupg lsb-release
+          sudo install -d /usr/share/postgresql-common/pgdg
+          curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc \
+            | sudo tee /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc >/dev/null
+          codename="$(lsb_release -cs)"
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt ${codename}-pgdg main" \
+            | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            "postgresql-${{ matrix.pg_major }}" \
+            "postgresql-server-dev-${{ matrix.pg_major }}"
+          sudo systemctl stop postgresql || true
+
+      - name: Install Rust ${{ env.RUST_TOOLCHAIN }}
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          components: clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: pg${{ matrix.pg_major }}-${{ matrix.arch.name }}
+
+      - name: Run PostgreSQL ${{ matrix.pg_major }} integration suite
+        run: |
+          make integration PG_CONFIG="/usr/lib/postgresql/${{ matrix.pg_major }}/bin/pg_config"
+
+      - name: Build journal-prototype release and run clippy
+        env:
+          PGRX_PG_CONFIG_PATH: /usr/lib/postgresql/${{ matrix.pg_major }}/bin/pg_config
+        run: |
+          cargo clippy -p pg-flaro --locked --no-default-features --features "pg${{ matrix.pg_major }},journal-prototype"
+          make build FEATURES=journal-prototype PG_CONFIG="$PGRX_PG_CONFIG_PATH"

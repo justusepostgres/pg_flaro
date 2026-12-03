@@ -35,7 +35,7 @@
 - **No separate cache tier to operate** — Preload the shared library in PostgreSQL, run `CREATE EXTENSION pg_flaro;`, and connect standard Redis clients (`redis-cli`, `redis-py`).
 
 > [!NOTE]
-> `pg_flaro` supports **PostgreSQL 17, 18, and 19** on **Linux ARM64** and **macOS**. Extension-specific commands use the `PGFLARO.*` prefix. Ordinary write acknowledgments precede PostgreSQL WAL commit (uncommitted writes can be lost on crash), and Streams and Pub/Sub are intentionally outside the compatibility target.
+> `pg_flaro` supports **PostgreSQL 17, 18, and 19** on **Linux (`amd64`/`x86_64` and `arm64`)** and **macOS**. Extension-specific commands use the `PGFLARO.*` prefix. Ordinary write acknowledgments precede PostgreSQL WAL commit (uncommitted writes can be lost on crash), and Streams and Pub/Sub are intentionally outside the compatibility target.
 
 ---
 
@@ -181,7 +181,15 @@ install -m 644 pg_flaro.control pg_flaro_journal.control \
 
 ### Container Image & CloudNativePG
 
-Build and deploy the CloudNativePG image (defaults to PostgreSQL 17; override `PG_MAJOR`, `PG_BUILD_IMAGE`, and `CNPG_BASE_IMAGE` for PostgreSQL 18 or 19) from [`deploy/cnpg/Dockerfile`](deploy/cnpg/Dockerfile) using [`deploy/cnpg/cluster.yaml`](deploy/cnpg/cluster.yaml) (single-shard HA with planned promotion) or [`deploy/cnpg/sharded.yaml`](deploy/cnpg/sharded.yaml) (3-shard synchronous cluster). See the [CNPG deployment guide](deploy/cnpg/README.md) for image tagging, `NetworkPolicy` isolation notes, and promotion verification.
+Multi-arch (`linux/amd64` and `linux/arm64`) CloudNativePG images for PostgreSQL 17, 18, and 19 are built and published by CI to GitHub Container Registry:
+
+```text
+ghcr.io/justusepostgres/pg_flaro:17
+ghcr.io/justusepostgres/pg_flaro:18
+ghcr.io/justusepostgres/pg_flaro:19
+```
+
+You can also build from source using [`deploy/cnpg/Dockerfile`](deploy/cnpg/Dockerfile) (defaults to PostgreSQL 17; override `PG_MAJOR`, `PG_BUILD_IMAGE`, and `CNPG_BASE_IMAGE` for PostgreSQL 18 or 19) and deploy with [`deploy/cnpg/cluster.yaml`](deploy/cnpg/cluster.yaml) (single-shard HA with planned promotion) or [`deploy/cnpg/sharded.yaml`](deploy/cnpg/sharded.yaml) (3-shard synchronous cluster). See the [CNPG deployment guide](deploy/cnpg/README.md) for image tagging, `NetworkPolicy` isolation notes, and promotion verification.
 
 ### Non-persistent local harness
 
