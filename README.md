@@ -35,7 +35,7 @@
 - **No separate cache tier to operate** — Preload the shared library in PostgreSQL, run `CREATE EXTENSION pg_cache;`, and connect standard Redis clients (`redis-cli`, `redis-py`).
 
 > [!NOTE]
-> `pg_flaro` is an experimental first version targeting **PostgreSQL 17** on **Linux ARM64**. The SQL extension, shared library, and configuration prefix currently remain named `pg_cache`, and extension-specific commands use the `PGCACHE.*` prefix. Ordinary write acknowledgments precede PostgreSQL WAL commit (uncommitted writes can be lost on crash), and Streams and Pub/Sub are intentionally outside the compatibility target.
+> `pg_flaro` targets **PostgreSQL 17** on **Linux ARM64**. The SQL extension, shared library, and configuration prefix currently remain named `pg_cache`, and extension-specific commands use the `PGCACHE.*` prefix. Ordinary write acknowledgments precede PostgreSQL WAL commit (uncommitted writes can be lost on crash), and Streams and Pub/Sub are intentionally outside the compatibility target.
 
 ---
 
@@ -156,7 +156,7 @@ make build PG_CONFIG=/path/to/postgresql17/bin/pg_config
 make install PG_CONFIG=/path/to/postgresql17/bin/pg_config
 ```
 
-To include experimental journal-mode persistence (`pg_cache.journal = on`):
+To include journal-mode persistence (`pg_cache.journal = on`):
 
 ```sh
 make install FEATURES=journal-prototype PG_CONFIG=/path/to/postgresql17/bin/pg_config

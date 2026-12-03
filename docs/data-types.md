@@ -129,7 +129,7 @@ the column in their extension SQL. Existing string journal records remain readab
 Upgrade the binaries on every shard and standby before using collections or
 migrating them. Do not downgrade to a string-only binary after storing typed data:
 older binaries do not understand the new journal flags or typed payloads. This is
-an experimental startup migration, not a general rolling-upgrade framework.
+a startup migration, not a general rolling-upgrade framework.
 
 Ordinary writes retain the chosen write-behind contract: acknowledgment precedes
 commit. Committed snapshots recover through PostgreSQL WAL; recent uncommitted

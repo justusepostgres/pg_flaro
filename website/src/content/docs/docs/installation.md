@@ -23,7 +23,7 @@ make build PG_CONFIG=/path/to/postgresql17/bin/pg_config
 make install PG_CONFIG=/path/to/postgresql17/bin/pg_config
 ```
 
-To include experimental journal-mode persistence (`pg_cache.journal = on`), pass `FEATURES=journal-prototype`:
+To include journal-mode persistence (`pg_cache.journal = on`), pass `FEATURES=journal-prototype`:
 
 ```sh
 make install FEATURES=journal-prototype PG_CONFIG=/path/to/postgresql17/bin/pg_config

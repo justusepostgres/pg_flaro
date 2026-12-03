@@ -5,7 +5,7 @@ PostgreSQL cluster per shard. Each shard holds its own in-memory dataset and
 WAL-logged persistence. CNPG can replicate and promote PostgreSQL instances within
 that shard. Advertise a stable primary Service endpoint for each shard.
 
-This is an experimental Redis Cluster **protocol subset**. It does not implement
+This is a Redis Cluster **protocol subset**. It does not implement
 the Redis cluster bus, gossip, Redis replication, Sentinel, automatic shard
 membership, or Redis-native elections. It cannot join a cluster of Redis servers.
 Membership is configured at bootstrap; slots can move online between those members.
