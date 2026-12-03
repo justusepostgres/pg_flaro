@@ -17,7 +17,7 @@ private pod access.
 
 ## Deployment artifacts and current validation
 
-`Dockerfile` builds both extensions from source and copies them into a CloudNativePG base image. By default it targets the pinned PostgreSQL 17 CNPG image; pass `--build-arg PG_MAJOR=18` (or `19`), `PG_BUILD_IMAGE`, and `CNPG_BASE_IMAGE` (see the examples at the top of `Dockerfile`) to build for PostgreSQL 18 or 19. The root `.dockerignore` excludes benchmark clusters, build output and local credentials from the build context. Build from
+`Dockerfile` builds both extensions from source for `linux/amd64` and `linux/arm64` and copies them into a multi-arch CloudNativePG base image. CI publishes multi-arch images to `ghcr.io/justusepostgres/pg_flaro:{17,18,19}` (and `:{17,18,19}-<version>` on release tags). Locally, `Dockerfile` defaults to PostgreSQL 17; pass `--build-arg PG_MAJOR=18` (or `19`), `PG_BUILD_IMAGE`, and `CNPG_BASE_IMAGE` (see the examples at the top of `Dockerfile`) to build for PostgreSQL 18 or 19. The root `.dockerignore` excludes benchmark clusters, build output and local credentials from the build context. Build from
 the repository root and push to your private registry. `cluster.yaml` shows two instances, extension bootstrap,
 write-behind configuration, a managed primary Service on 6380, and an ingress
 NetworkPolicy. Replace the image reference and configure imagePullSecrets for

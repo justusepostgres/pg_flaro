@@ -1,0 +1,186 @@
+name: Build and Publish Images
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+    paths:
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'Makefile'
+      - 'crates/**'
+      - 'vendor/**'
+      - 'deploy/cnpg/Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/images.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: images-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    name: Build PG ${{ matrix.pg.major }} (${{ matrix.arch.name }})
+    runs-on: ${{ matrix.arch.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        pg:
+          - major: '17'
+            build_image: postgres:17-bookworm
+            base_image: ghcr.io/cloudnative-pg/postgresql:17.12-system-bookworm
+          - major: '18'
+            build_image: postgres:18-trixie
+            base_image: ghcr.io/cloudnative-pg/postgresql:18-system-trixie
+          - major: '19'
+            build_image: postgres:19-trixie
+            base_image: ghcr.io/cloudnative-pg/postgresql:19-system-trixie
+        arch:
+          - name: amd64
+            platform: linux/amd64
+            runner: ubuntu-latest
+          - name: arm64
+            platform: linux/arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set lowercase image name
+        id: vars
+        run: echo "image=ghcr.io/$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push by digest
+        id: build-push
+        if: github.event_name != 'pull_request'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/cnpg/Dockerfile
+          platforms: ${{ matrix.arch.platform }}
+          build-args: |
+            PG_MAJOR=${{ matrix.pg.major }}
+            PG_BUILD_IMAGE=${{ matrix.pg.build_image }}
+            CNPG_BASE_IMAGE=${{ matrix.pg.base_image }}
+          outputs: type=image,name=${{ steps.vars.outputs.image }},push-by-digest=true,name-canonical=true,push=true
+          cache-from: type=gha,scope=pg${{ matrix.pg.major }}-${{ matrix.arch.name }}
+          cache-to: type=gha,mode=max,scope=pg${{ matrix.pg.major }}-${{ matrix.arch.name }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+
+      - name: Export image digest
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p /tmp/digests
+          digest="${{ steps.build-push.outputs.digest }}"
+          touch "/tmp/digests/${digest#sha256:}"
+
+      - name: Upload digest artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: digests-pg${{ matrix.pg.major }}-${{ matrix.arch.name }}
+          path: /tmp/digests/*
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Build image (PR verification)
+        if: github.event_name == 'pull_request'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/cnpg/Dockerfile
+          platforms: ${{ matrix.arch.platform }}
+          build-args: |
+            PG_MAJOR=${{ matrix.pg.major }}
+            PG_BUILD_IMAGE=${{ matrix.pg.build_image }}
+            CNPG_BASE_IMAGE=${{ matrix.pg.base_image }}
+          load: true
+          tags: pg-flaro-pr:${{ matrix.pg.major }}-${{ matrix.arch.name }}
+          cache-from: type=gha,scope=pg${{ matrix.pg.major }}-${{ matrix.arch.name }}
+          cache-to: type=gha,mode=max,scope=pg${{ matrix.pg.major }}-${{ matrix.arch.name }}
+
+      - name: Smoke test PR image
+        if: github.event_name == 'pull_request'
+        run: |
+          docker run --rm --user 26 --entrypoint /bin/sh "pg-flaro-pr:${{ matrix.pg.major }}-${{ matrix.arch.name }}" -c '
+            set -eu
+            PG="/usr/lib/postgresql/${{ matrix.pg.major }}/bin"
+            DATA="/tmp/pgdata"
+            "$PG/initdb" -D "$DATA" -A trust --no-locale -E UTF8
+            cat >> "$DATA/postgresql.conf" <<CONF
+          listen_addresses = '\''127.0.0.1'\''
+          unix_socket_directories = '\'''\''
+          shared_preload_libraries = '\''pg_flaro'\''
+          pg_flaro.journal = on
+          CONF
+            "$PG/pg_ctl" -D "$DATA" -l /tmp/pg.log -w start
+            "$PG/psql" -h 127.0.0.1 -d postgres -v ON_ERROR_STOP=1 -c "CREATE EXTENSION pg_flaro; CREATE EXTENSION pg_flaro_journal;"
+            "$PG/pg_ctl" -D "$DATA" -m fast -w stop
+          '
+
+  merge:
+    name: Publish multi-arch manifest (PG ${{ matrix.pg_major }})
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pg_major: ['17', '18', '19']
+    steps:
+      - name: Download digest artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: /tmp/digests
+          pattern: digests-pg${{ matrix.pg_major }}-*
+          merge-multiple: true
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Create and push multi-arch manifest list
+        run: |
+          set -euo pipefail
+          IMAGE="ghcr.io/$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')"
+          PG="${{ matrix.pg_major }}"
+          SHORT_SHA="${GITHUB_SHA::7}"
+
+          SOURCES=()
+          for f in /tmp/digests/*; do
+            SOURCES+=("${IMAGE}@sha256:$(basename "$f")")
+          done
+
+          TAGS=("-t" "${IMAGE}:${PG}-sha-${SHORT_SHA}")
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF#refs/tags/v}"
+            TAGS+=("-t" "${IMAGE}:${PG}-${VERSION}" "-t" "${IMAGE}:${PG}")
+          elif [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
+            TAGS+=("-t" "${IMAGE}:${PG}-main" "-t" "${IMAGE}:${PG}")
+          fi
+
+          docker buildx imagetools create "${TAGS[@]}" "${SOURCES[@]}"
+          docker buildx imagetools inspect "${IMAGE}:${PG}-sha-${SHORT_SHA}"

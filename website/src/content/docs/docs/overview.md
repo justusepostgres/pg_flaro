@@ -6,7 +6,7 @@ description: "What if Redis lived inside PostgreSQL? An in-memory RESP2/RESP3 ca
 `pg_flaro` embeds an in-memory, Redis-compatible RESP2/RESP3 server directly inside **PostgreSQL 17, 18, and 19** using Rust and `pgrx`. Live datasets stay in memory for fast client reads and writes while mutations flush asynchronously into ordinary WAL-logged PostgreSQL tables.
 
 :::note
-`pg_flaro` supports **PostgreSQL 17, 18, and 19** on **Linux ARM64** and **macOS**. The SQL extension, shared library, and configuration prefix currently remain named `pg_flaro`, and extension-specific commands use the `PGFLARO.*` prefix.
+`pg_flaro` supports **PostgreSQL 17, 18, and 19** on **Linux (`amd64`/`x86_64` and `arm64`)** and **macOS**. The SQL extension, shared library, and configuration prefix currently remain named `pg_flaro`, and extension-specific commands use the `PGFLARO.*` prefix.
 :::
 
 ## Why `pg_flaro`?
