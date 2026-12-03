@@ -211,6 +211,15 @@ void mp_encode_double(lua_State *L, mp_buf *buf, double d) {
     float f = d;
 
     assert(sizeof(f) == 4 && sizeof(d) == 8);
+    if (d != d) {
+        /* Canonicalize NaN sign/payload across x86_64 and arm64. */
+        uint64_t canonical_nan = UINT64_C(0x7ff8000000000000);
+        b[0] = 0xcb;    /* double IEEE 754 */
+        memcpy(b+1,&canonical_nan,8);
+        memrevifle(b+1,8);
+        mp_buf_append(L,buf,b,9);
+        return;
+    }
     if (d == (double)f) {
         b[0] = 0xca;    /* float IEEE 754 */
         memcpy(b+1,&f,4);

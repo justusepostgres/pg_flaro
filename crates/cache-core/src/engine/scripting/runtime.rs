@@ -27,6 +27,9 @@ unsafe extern "C" {
     fn pgflaro_fpconv_dtoa(value: f64, output: *mut std::ffi::c_char) -> i32;
 }
 fn number(value: f64) -> Vec<u8> {
+    if value.is_nan() {
+        return b"nan".to_vec();
+    }
     // Redis's double2ll intentionally uses half the signed integer range.
     let bound = (i64::MAX / 2) as f64;
     if value >= -bound && value <= bound && value.trunc() == value {

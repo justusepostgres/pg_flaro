@@ -66,10 +66,13 @@ pub(super) fn install(lua: &Lua, redis: &Table) -> mlua::Result<()> {
         }
         // lua_tolstring coerces numbers with Lua's own formatting. Other types
         // have a null pointer and zero length, so Redis hashes the empty string.
-        let text = lua.coerce_string(args[0].clone())?;
-        let digest = match text {
-            Some(text) => Sha1::digest(text.as_bytes()),
-            None => Sha1::digest([]),
+        // Canonicalize NaN across x86_64 (-nan) and arm64 (nan).
+        let digest = match &args[0] {
+            Value::Number(n) if n.is_nan() => Sha1::digest(b"nan"),
+            _ => match lua.coerce_string(args[0].clone())? {
+                Some(text) => Sha1::digest(text.as_bytes()),
+                None => Sha1::digest([]),
+            },
         };
         Ok(Value::String(lua.create_string(format!("{digest:x}"))?))
     })?;

@@ -23,7 +23,7 @@ ARG PG_MAJOR
 ARG RUST_TOOLCHAIN
 USER root
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential clang libclang-dev llvm libssl-dev pkg-config \
+    build-essential clang libclang-dev llvm libicu-dev libssl-dev pkg-config \
     postgresql-server-dev-${PG_MAJOR} curl ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o /tmp/rustup.sh \

@@ -44,8 +44,18 @@ static int pgflaro_random(lua_State *l) {
     return 1;
 }
 static int pgflaro_randomseed(lua_State *l) {
-    int seed = luaL_checkint(l, 1);
-    *random_state(l) = ((uint64_t)(uint32_t)seed << 16) | UINT64_C(0x330e);
+    lua_Number raw = luaL_checknumber(l, 1);
+    int64_t seed;
+    if (isnan(raw)) {
+        seed = 0;
+    } else if (raw >= 9223372036854775808.0) {
+        seed = INT64_MAX;
+    } else if (raw <= -9223372036854775808.0) {
+        seed = INT64_MIN;
+    } else {
+        seed = (int64_t)raw;
+    }
+    *random_state(l) = ((uint64_t)(uint32_t)(uint64_t)seed << 16) | UINT64_C(0x330e);
     return 0;
 }
 LUALIB_API int luaopen_pgflaro_random(lua_State *l) {
