@@ -2,12 +2,27 @@
 use pgrx::{pg_sys, FromDatum, IntoDatum, Spi};
 use std::ffi::CStr;
 
+unsafe fn tuple_desc_attr(
+    desc: pg_sys::TupleDesc,
+    index: usize,
+) -> *const pg_sys::FormData_pg_attribute {
+    #[cfg(feature = "pg17")]
+    {
+        (*desc).attrs.as_ptr().add(index)
+    }
+    #[cfg(any(feature = "pg18", feature = "pg19"))]
+    {
+        pg_sys::TupleDescAttr(desc, index as std::ffi::c_int)
+    }
+}
+
 // CatalogTupleUpdateWithInfo omits general executor constraints/triggers. Accept
 // exactly our plain heap and one-column hash index; otherwise SQL
 // handles every row. The caller holds a lock excluding DML and schema changes.
 unsafe fn compatible(relation: pg_sys::Relation, indexes: pg_sys::CatalogIndexState) -> bool {
     let class = &*(*relation).rd_rel;
-    let desc = &*(*relation).rd_att;
+    let desc_ptr = (*relation).rd_att;
+    let desc = &*desc_ptr;
     if class.relam != pg_sys::HEAP_TABLE_AM_OID
         || class.relkind != b'r' as std::ffi::c_char
         || class.relpersistence != b'p' as std::ffi::c_char
@@ -23,12 +38,16 @@ unsafe fn compatible(relation: pg_sys::Relation, indexes: pg_sys::CatalogIndexSt
     {
         return false;
     }
-    for (attr, (name, oid, not_null)) in desc.attrs.as_slice(4).iter().zip([
+    for (index, (name, oid, not_null)) in [
         (c"key", pg_sys::BYTEAOID, true),
         (c"value", pg_sys::BYTEAOID, true),
         (c"expires_at_ms", pg_sys::INT8OID, false),
         (c"data_type", pg_sys::INT2OID, true),
-    ]) {
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let attr = &*tuple_desc_attr(desc_ptr, index);
         if attr.atttypid != oid
             || attr.attnotnull != not_null
             || attr.attisdropped
@@ -89,16 +108,21 @@ pub fn update_existing(
             let snapshot = pg_sys::GetLatestSnapshot();
             let blocks =
                 pg_sys::RelationGetNumberOfBlocksInFork(relation, pg_sys::ForkNumber::MAIN_FORKNUM);
+            #[cfg(feature = "pg19")]
+            let mut vmbuffer: pg_sys::Buffer = pg_sys::InvalidBuffer as pg_sys::Buffer;
             for (index, location) in locations.iter().enumerate() {
                 let Some(tid) = location else {
                     continue;
                 };
-                let block = pgrx::itemptr::item_pointer_get_block_number(tid);
+                let (block, _) = pgrx::itemptr::item_pointer_get_both(*tid);
                 if block >= blocks {
                     continue;
                 }
                 let prune_buffer = pg_sys::ReadBuffer(relation, block);
+                #[cfg(any(feature = "pg17", feature = "pg18"))]
                 pg_sys::heap_page_prune_opt(relation, prune_buffer);
+                #[cfg(feature = "pg19")]
+                pg_sys::heap_page_prune_opt(relation, prune_buffer, &mut vmbuffer, false);
                 pg_sys::ReleaseBuffer(prune_buffer);
                 let mut old = pg_sys::HeapTupleData {
                     t_self: *tid,
@@ -128,11 +152,16 @@ pub fn update_existing(
                 ];
                 let mut nulls = [false, false, expirations[index].is_none(), false];
                 let new = pg_sys::heap_form_tuple(desc, datums.as_mut_ptr(), nulls.as_mut_ptr());
-                pg_sys::CatalogTupleUpdateWithInfo(relation, &mut old.t_self, new, indexes);
+                // PG 17/18 take `ItemPointer`; PG 19 takes `*const ItemPointerData`.
+                pg_sys::CatalogTupleUpdateWithInfo(relation, &raw mut old.t_self, new, indexes);
                 changed.push((index, (*new).t_self));
                 pg_sys::heap_freetuple(new);
                 pg_sys::pfree(key.cast_mut_ptr());
                 pg_sys::pfree(value.cast_mut_ptr());
+            }
+            #[cfg(feature = "pg19")]
+            if vmbuffer != pg_sys::InvalidBuffer as pg_sys::Buffer {
+                pg_sys::ReleaseBuffer(vmbuffer);
             }
             // Subsequent SQL fallback/checkpoint operations must see these writes.
             pg_sys::CommandCounterIncrement();

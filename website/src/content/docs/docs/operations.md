@@ -41,11 +41,11 @@ See [`deploy/cnpg/README.md`](https://github.com/justusepostgres/pg_flaro/blob/m
 # Rust unit tests
 cargo test --locked
 
-# Isolated local PostgreSQL integration & recovery test (logs kept in .local/)
-make integration PG_CONFIG=/path/to/postgresql17/bin/pg_config
+# Isolated local PostgreSQL integration & recovery test (PG 17, 18, or 19; logs kept in .local/)
+make integration PG_CONFIG=/path/to/postgresql/bin/pg_config
 
 # Differential suites against a local Redis 8.2.11 binary
-PGRX_PG_CONFIG_PATH=/path/to/pg_config cargo build -p pg-flaro --locked --features journal-prototype
+PGRX_PG_CONFIG_PATH=/path/to/pg_config cargo build -p pg-flaro --locked --no-default-features --features pg17,journal-prototype
 PGRX_PG_CONFIG_PATH=/path/to/pg_config python3 scripts/collections_integration.py --redis-server /path/to/redis-server
 PGRX_PG_CONFIG_PATH=/path/to/pg_config python3 scripts/collections_integration.py --protocol 3 --journal --redis-server /path/to/redis-server
 PGRX_PG_CONFIG_PATH=/path/to/pg_config python3 scripts/cluster_integration.py --journal

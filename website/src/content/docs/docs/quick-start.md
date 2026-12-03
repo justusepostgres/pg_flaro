@@ -1,6 +1,6 @@
 ---
 title: Quick Start
-description: Preload pg_flaro in PostgreSQL 17, enable the extension, and connect with redis-cli or redis-py.
+description: Preload pg_flaro in PostgreSQL 17, 18, or 19, enable the extension, and connect with redis-cli or redis-py.
 ---
 
 ## 1. Preload and configure PostgreSQL

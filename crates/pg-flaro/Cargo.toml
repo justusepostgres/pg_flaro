@@ -2,6 +2,7 @@
 name = "pg-flaro"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.99.1"
 
 [lib]
 name = "pg_flaro"
@@ -10,11 +11,13 @@ crate-type = ["cdylib", "lib"]
 [features]
 default = ["pg17"]
 pg17 = ["pgrx/pg17"]
+pg18 = ["pgrx/pg18"]
+pg19 = ["pgrx/pg19"]
 pg_test = []
 journal-prototype = []
 io-diagnostics = ["pg-flaro-core/io-diagnostics"]
 
 [dependencies]
 pg-flaro-core = { path = "../cache-core" }
-pgrx = "=0.16.1"
+pgrx = "=0.20.1"
 libc = "0.2"
