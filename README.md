@@ -4,8 +4,8 @@
 </p>
 
 <p align="center">
-  <strong>Redis-compatible in-memory cache inside PostgreSQL.</strong><br>
-  Serve RESP2 and RESP3 commands over TCP from a Rust background worker and persist writes asynchronously into ordinary WAL-logged PostgreSQL tables.
+  <strong>What if Redis lived inside PostgreSQL?</strong><br>
+  An in-memory RESP2/RESP3 cache backed by WAL-logged tables—so you don't need another cache database.
 </p>
 
 <p align="center">

@@ -17,24 +17,24 @@ const canonicalUrl = `${siteUrl}${withBase('/')}`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>pg_flaro — Redis-compatible cache inside PostgreSQL</title>
+    <title>pg_flaro — What if Redis lived inside PostgreSQL?</title>
     <meta
       name="description"
-      content="Experimental PostgreSQL 17 extension serving RESP2 and RESP3 over TCP with asynchronous WAL-logged PostgreSQL persistence."
+      content="What if Redis lived inside PostgreSQL? An in-memory RESP2/RESP3 cache backed by WAL-logged tables—so you don't need another cache database."
     />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={withBase('/brand/pg-flaro-avatar.svg')} />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="pg_flaro — Redis-compatible cache inside PostgreSQL" />
+    <meta property="og:title" content="pg_flaro — What if Redis lived inside PostgreSQL?" />
     <meta
       property="og:description"
-      content="Experimental PostgreSQL 17 extension serving RESP2 and RESP3 over TCP with asynchronous WAL-logged PostgreSQL persistence."
+      content="What if Redis lived inside PostgreSQL? An in-memory RESP2/RESP3 cache backed by WAL-logged tables—so you don't need another cache database."
     />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="pg_flaro — Redis-compatible cache inside PostgreSQL" />
+    <meta name="twitter:title" content="pg_flaro — What if Redis lived inside PostgreSQL?" />
     <meta name="twitter:image" content={ogImage} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -73,10 +73,10 @@ const canonicalUrl = `${siteUrl}${withBase('/')}`;
           <span>pg_flaro</span>
         </div>
 
-        <h1 class="hero-title">Redis-compatible cache inside PostgreSQL.</h1>
+        <h1 class="hero-title">What if Redis lived inside PostgreSQL?</h1>
 
         <p class="hero-sub">
-          Serve RESP2 and RESP3 over TCP from an in-memory Rust engine backed by ordinary WAL-logged PostgreSQL tables.
+          An in-memory RESP2/RESP3 cache backed by WAL-logged tables—so you don't need another cache database.
         </p>
 
         <div class="hero-actions">

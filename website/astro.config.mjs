@@ -14,7 +14,7 @@ export default defineConfig({
     starlight({
       title: 'pg_flaro',
       description:
-        'Redis-compatible in-memory cache inside PostgreSQL. Serve RESP2 and RESP3 over TCP with asynchronous WAL-logged PostgreSQL persistence.',
+        "What if Redis lived inside PostgreSQL? An in-memory RESP2/RESP3 cache backed by WAL-logged tables—so you don't need another cache database.",
       favicon: '/brand/pg-flaro-avatar.svg',
       logo: {
         light: './src/assets/pg-flaro-logo.svg',

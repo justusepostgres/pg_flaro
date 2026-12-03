@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="title">
-  <title id="title">pg_flaro — Redis-compatible in-memory cache inside PostgreSQL</title>
+  <title id="title">pg_flaro — What if Redis lived inside PostgreSQL?</title>
   <rect width="1280" height="640" fill="#11161F"/>
   <circle cx="1080" cy="80" r="340" fill="#F04F47" opacity=".10"/>
   <circle cx="180" cy="620" r="280" fill="#FAFAFA" opacity=".04"/>

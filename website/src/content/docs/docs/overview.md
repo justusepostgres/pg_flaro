@@ -1,6 +1,6 @@
 ---
 title: Overview
-description: Redis-compatible in-memory cache inside PostgreSQL 17, serving RESP2 and RESP3 over TCP with WAL-logged persistence.
+description: "What if Redis lived inside PostgreSQL? An in-memory RESP2/RESP3 cache backed by WAL-logged tables—so you don't need another cache database."
 ---
 
 `pg_flaro` embeds an in-memory, Redis-compatible RESP2/RESP3 server directly inside **PostgreSQL 17** using Rust and `pgrx`. Live datasets stay in memory for fast client reads and writes while mutations flush asynchronously into ordinary WAL-logged PostgreSQL tables.
