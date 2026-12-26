@@ -1,0 +1,2 @@
+:root[data-theme=dark]{color-scheme:dark;{{night}}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;{{night}}}}

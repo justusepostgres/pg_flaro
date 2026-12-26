@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>pg_flaro: an in-memory cache inside PostgreSQL</title>
+<meta name="description" content="A PostgreSQL extension that answers Redis clients from memory over RESP2 and RESP3, and keeps the data in WAL-logged tables. Write-around, write-through and write-behind for your own tables.">
+<meta name="theme-color" content="#f7f2ec">
+<link rel="canonical" href="{{site}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{site}}">
+<meta property="og:title" content="pg_flaro: an in-memory cache inside PostgreSQL">
+<meta property="og:description" content="Redis clients connect. Memory answers. WAL-logged PostgreSQL tables keep the data.">
+<meta property="og:image" content="{{site}}brand/pg-flaro-social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>{{head.js}}</script>
+<link rel="expect" href="#pin1" blocking="render">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>{{first.css}}</style>
+<script>{{fonts.js}}</script>
+</head>
+<body>
+<a class="skip" href="#use">Skip to the examples</a>
+<nav aria-label="Page"><a href="#stage">How it works</a><a href="#speed">Speed</a><a href="#run">Run it</a><a href="docs/overview/">Docs</a><button id="lamp" type="button" aria-label="Switch theme"><script>{{lamp.js}}</script></button></nav>
+
+<main>
+<section id="stage" aria-label="What it is and how it works">
+<h1>pg_flaro</h1>
+<div id="pin">
+  <canvas id="glass" aria-hidden="true"></canvas>
+  <header class="beat hero on">
+    <img class="pic" data-n="0" src="img/0.webp" alt="Blocks of amber glass in a lattice, hanging over a dark slab" width="{{w0}}" height="{{h0}}" loading="lazy">
+    <div class="say">
+      <p class="sub">An in-memory cache inside PostgreSQL</p>
+      <p class="lede">Redis clients connect and memory answers. WAL-logged tables keep the data. On four ARM cores it did <b>586,618</b> operations a second.</p>
+      <p class="do"><a class="main" href="#run">Run it</a><a href="https://github.com/justusepostgres/pg_flaro">Source on GitHub</a></p>
+      <p class="note">PostgreSQL 17–19, on Linux and macOS. <span>Written in Rust.</span></p>
+      <p class="hint">Drag the lattice to twist it. Scroll to see it work. <span aria-hidden="true">↓</span></p>
+    </div>
+  </header>
+  <script>{{first.js}}</script><i id="pin1" hidden></i>
+  <style>{{rest.css}}</style>
+  <div class="labels" aria-hidden="true"><span></span><span></span></div>
+
+  <div class="beat">
+    <img class="pic" data-n="1" src="img/1.webp" alt="The lattice from closer by; some of its blocks glow" width="{{w1}}" height="{{h1}}" loading="lazy">
+    <div class="say"><h2>Reads are answered from memory.</h2>
+    <p>Each block is a key. A thread inside PostgreSQL speaks RESP2 and RESP3, finds the key and replies. No SQL runs.</p>
+    <p class="fig"><b>0.587 ms</b> or less for 99 of 100 <code>HGET</code> replies, at 167,669 a second</p>
+    <p class="why">128-field hashes, 50 connections, one command at a time, four ARM cores.</p>
+    <p class="again"><button type="button" data-play="1">Read again</button></p></div>
+  </div>
+
+  <div class="beat">
+    <img class="pic" data-n="2" src="img/2.webp" alt="Glowing blocks leave the lattice and sink to the slab together" width="{{w2}}" height="{{h2}}" loading="lazy">
+    <div class="say"><h2>Writes reach the tables a moment later.</h2>
+    <p>A write changes memory and is answered. Changed keys then go down in batches, every 100 ms by default, and each batch is one WAL-logged commit.</p>
+    <p class="why">So a crash can lose writes that were answered but not yet committed. A clean shutdown writes them out first.</p>
+    <p class="again"><button type="button" data-play="2">Write again</button></p></div>
+  </div>
+
+  <div class="beat" id="policy">
+    <img class="pic" data-n="3" src="img/3.webp" alt="One level of blocks over a table; one block and its row glow" width="{{w3}}" height="{{h3}}" loading="lazy">
+    <div class="say"><h2>Your own tables, cached three ways.</h2>
+    <p class="long">Attach a table and each row is also a key. You choose who hears about a change first.</p>
+    <fieldset><legend class="sr">Caching policy</legend>
+      <label><input type="radio" name="policy" value="around" checked><span>Write-Around</span></label><label><input type="radio" name="policy" value="through"><span>Write-Through</span></label><label><input type="radio" name="policy" value="behind"><span>Write-Behind</span></label>
+    </fieldset>
+    <fieldset class="light"><legend class="sr">What happens</legend>
+      <label><input type="radio" name="event" value="sql" checked><span>SQL update</span></label><label><input type="radio" name="event" value="resp"><span>Redis write</span></label><label><input type="radio" name="event" value="miss"><span>Key not cached</span></label>
+    </fieldset>
+    <ol id="steps" aria-live="polite"><li>Your transaction commits to the table.</li><li>The commit removes the old key from memory.</li><li>The next read loads the new row.</li></ol></div>
+  </div>
+</div>
+</section>
+
+<section id="use" class="wrap">
+  <h2>One side speaks Redis, the other SQL</h2>
+  <ol class="calls">
+    <li><div><h3>Use the client you have</h3><p>Strings, hashes, lists, sets, sorted sets, <code>MULTI</code>, Lua scripts. Keys and their expiry times survive a restart.</p></div><pre tabindex="0"><code>redis-cli -p 6380 SET greeting "hello from postgres" PX 60000
+redis-cli -p 6380 GET greeting
+redis-cli -p 6380 HSET user:42 name "Ada" role "admin"</code></pre></li>
+    <li><div><h3>Or from Python</h3><p><code>redis-py</code> works with either protocol version.</p></div><pre tabindex="0"><code>import redis
+
+cache = redis.Redis(host="127.0.0.1", port=6380, protocol=3)
+cache.set("greeting", "hello", px=60000)
+assert cache.get("greeting") == b"hello"</code></pre></li>
+    <li><div><h3>Attach a table, Write-Around</h3><p>SQL writes, Redis reads. Row 42 of <code>users</code> becomes the hash <code>user:42</code>, for five minutes at a time.</p></div><pre tabindex="0"><code>SELECT flaro.attach_table(
+  'public.users'::regclass, 'user:',
+  policy =&gt; 'write_around',
+  value_format =&gt; 'hash',
+  pk_column =&gt; 'id', ttl_ms =&gt; 300000);</code></pre></li>
+    <li><div><h3>Attach a table, Write-Through</h3><p>Both sides may write, and each waits for the other. Here a row is a JSON string.</p></div><pre tabindex="0"><code>SELECT flaro.attach_table(
+  'public.products'::regclass, 'prod:',
+  policy =&gt; 'write_through',
+  value_format =&gt; 'json',
+  pk_column =&gt; 'id');</code></pre></li>
+    <li><div><h3>Attach a table, Write-Behind</h3><p>Redis writes return at once. Rows the table refuses are kept in <code>cache_store.write_behind_dlq</code>.</p></div><pre tabindex="0"><code>SELECT flaro.attach_table(
+  'public.profiles'::regclass, 'prof:',
+  policy =&gt; 'write_behind',
+  value_format =&gt; 'hash',
+  pk_column =&gt; 'id');</code></pre></li>
+  </ol>
+  <p class="more"><a href="docs/table-backed-caching/">How tables are kept in step</a>, with rollbacks, savepoints and eviction.</p>
+</section>
+
+<section id="speed" class="wrap">
+  <h2>1.5 times Redis, in this test</h2>
+  <p class="intro">Half <code>SET</code>, half <code>GET</code>, over a million keys with 32-byte values. Median of three rounds of 180 seconds with memtier: 100 connections, 10 commands per pipeline, 4 ARM cores. Each block is 10,000 operations a second.</p>
+  <div class="bars">
+    <div class="lane"><p><b class="clock">586,618</b><span class="who">pg_flaro, PostgreSQL 17.11, WAL journal mode</span></p><div class="bar" style="--n:58.6618"></div></div>
+    <div class="lane other"><p><b class="clock">390,423</b><span class="who">Redis 8.2.11, append-only file synced every second</span></p><div class="bar" style="--n:39.0423"></div></div>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="The same run in numbers"><table>
+    <thead><tr><th scope="col">In the same run</th><th scope="col">pg_flaro</th><th scope="col">Redis</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">99 of 100 replies within</th><td class="best">5.471 ms</td><td>7.551 ms</td></tr>
+    <tr><th scope="row">999 of 1,000 within</th><td>13.375 ms</td><td class="best">12.799 ms</td></tr>
+    <tr><th scope="row">Last write safe after</th><td class="best">124 ms</td><td>262 ms</td></tr>
+    <tr><th scope="row">Processor use, client included</th><td>3.04 cores</td><td class="best">1.87 cores</td></tr>
+    </tbody>
+  </table></div>
+  <div class="honest">
+    <h3>Not faster everywhere</h3>
+    <p>Sent one at a time, small commands are slightly quicker on Redis. The gain comes with pipelines and larger values. These are medians from the stock <code>redis-benchmark</code>, 50 connections, 10,000 keys.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="redis-benchmark results"><table class="ratio">
+      <thead><tr><th scope="col">Command</th><th scope="col">Pipeline</th><th scope="col">pg_flaro</th><th scope="col">Redis</th><th scope="col">Ratio</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GET 64 B</th><td>1</td><td>95,324</td><td>98,707</td><td>0.97×</td></tr>
+      <tr><th scope="row">SET 64 B</th><td>1</td><td>96,297</td><td>102,323</td><td>0.94×</td></tr>
+      <tr><th scope="row">GET 64 B</th><td>16</td><td>1,305,483</td><td>990,589</td><td class="best">1.32×</td></tr>
+      <tr><th scope="row">SET 64 B</th><td>16</td><td>839,983</td><td>518,135</td><td class="best">1.62×</td></tr>
+      <tr><th scope="row">GET 4 KB</th><td>1</td><td>85,970</td><td>90,510</td><td>0.95×</td></tr>
+      <tr><th scope="row">SET 4 KB</th><td>1</td><td>74,358</td><td>43,609</td><td class="best">1.71×</td></tr>
+      <tr><th scope="row">GET 4 KB</th><td>16</td><td>415,110</td><td>349,956</td><td class="best">1.19×</td></tr>
+      <tr><th scope="row">SET 4 KB</th><td>16</td><td>203,169</td><td>56,400</td><td class="best">3.60×</td></tr>
+      </tbody>
+    </table></div>
+    <p>Writing to collections of 1,024 elements has 1.04 to 1.98 times the p99 latency of Redis. <a href="docs/benchmarks/">All results and how they were measured</a></p>
+  </div>
+</section>
+
+<div class="wedge" aria-hidden="true"></div>
+<div class="deep">
+<section id="limits" class="wrap">
+  <h2>What to know before you use it</h2>
+  <dl class="facts">
+    <div><dt>Memory</dt><dd>The whole set of ordinary keys must fit in <code>pg_flaro.memory_mb</code>. When it is full, writes return <code>OOM</code>. Keys from attached tables make room for each other instead.</dd></div>
+    <div><dt>Failover</dt><dd>Keys travel with streaming replication. A standby opens the port once it is promoted and has loaded them.</dd></div>
+    <div><dt>Access</dt><dd>It listens on <code>127.0.0.1</code>, without a password and without TLS. Set a password with <code>ACL SETUSER</code> before you open it further.</dd></div>
+    <div><dt>Left out</dt><dd>Streams, Pub/Sub, Sentinel and Redis replication. There is one database, number <code>0</code>.</dd></div>
+  </dl>
+  <p class="more"><a href="docs/commands/">Every supported command</a></p>
+</section>
+
+<section id="run" class="wrap">
+  <h2>Run it</h2>
+  <p class="intro">Images for PostgreSQL 17, 18 and 19 are on GHCR as <code>ghcr.io/justusepostgres/<wbr>pg_flaro</code>, made for CloudNativePG. You can also <a href="docs/installation/">build it from source</a>.</p>
+  <ol>
+    <li><div class="head"><h3>Load it at start</h3><button class="copy" type="button" data-of="c1" aria-label="Copy the settings">Copy</button></div>
+    <div class="code"><pre tabindex="0"><code id="c1">shared_preload_libraries = 'pg_flaro'
+pg_flaro.database = 'postgres'
+pg_flaro.port = 6380
+pg_flaro.memory_mb = 64
+pg_flaro.flush_ms = 100</code></pre></div>
+    <p>In <code>postgresql.conf</code>, then restart.</p></li>
+    <li><div class="head"><h3>Create the extension</h3><button class="copy" type="button" data-of="c2" aria-label="Copy the SQL">Copy</button></div>
+    <div class="code"><pre tabindex="0"><code id="c2">CREATE EXTENSION pg_flaro;</code></pre></div>
+    <p>As a superuser, in the database named above.</p></li>
+    <li><div class="head"><h3>Connect</h3><button class="copy" type="button" data-of="c3" aria-label="Copy the shell commands">Copy</button></div>
+    <div class="code"><pre tabindex="0"><code id="c3">redis-cli -p 6380 SET greeting "hello"
+redis-cli -p 6380 GET greeting
+redis-cli -p 6380 PGFLARO.STATS</code></pre></div>
+    <p>The last one shows how many writes were accepted and how many are committed.</p></li>
+  </ol>
+</section>
+
+<footer class="wrap">
+  <p class="warn">One less database to run.</p>
+  <ul><li><a href="docs/overview/">Documentation</a></li><li><a href="https://github.com/justusepostgres/pg_flaro">Source on GitHub</a></li><li><a href="https://justusepostgres.github.io/">justusepostgres</a> the other extensions</li></ul>
+</footer>
+</div>
+</main>
+<script>{{more.js}}</script>
+</body>
+</html>
